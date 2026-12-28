@@ -4,13 +4,24 @@
 FROM maven:3.9.9-eclipse-temurin-21 AS build
 WORKDIR /build
 
-# Cache dependencies first for faster rebuilds
-COPY pom.xml .
-RUN mvn -B -q dependency:go-offline
-
-# Copy source and package executable JAR (tests run in CI/local)
+# Copy Maven config, POM, and source
+COPY pom.xml settings.xml ./
 COPY src ./src
-RUN mvn -B -DskipTests package && mv target/*.jar target/app.jar
+
+# Build with mirror and retry loop to avoid transient HTTP 429 rate limits
+RUN set -eu; \
+    for attempt in 1 2 3; do \
+        echo "Maven build attempt ${attempt}/3..."; \
+        if mvn -B -s settings.xml package -DskipTests -Dhttp.keepAlive=false; then \
+            break; \
+        fi; \
+        if [ "${attempt}" -eq 3 ]; then \
+            echo "Maven build failed after 3 attempts."; \
+            exit 1; \
+        fi; \
+        sleep $((attempt * 5)); \
+    done; \
+    mv target/*.jar target/app.jar
 
 # =====================================================================
 # Stage 2: Minimal Runtime Image with Eclipse Temurin JRE 21
