@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Civic Plus — Your Voice. Your Community. Your Change.</title>
+  <meta name="description" content="Civic Plus is a community problem reporting platform for animal welfare and public infrastructure issues.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+  <header class="navbar">
+    <div class="container navbar-inner">
+      <a href="index.html" class="brand">
+        <img src="assets/images/logo-mark.svg" alt="Civic Plus logo">
+        <span>Civic Plus<small>Community Reporting</small></span>
+      </a>
+      <button class="nav-toggle" id="navToggle" type="button" aria-label="Toggle navigation menu" aria-expanded="false">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+      </button>
+      <nav aria-label="Primary Navigation">
+        <ul class="nav-links" id="navLinks">
+          <li><a href="index.html" class="active">Home</a></li>
+          <li><a href="animal-issues.html">Animal Issues</a></li>
+          <li><a href="location-issues.html">Location Issues</a></li>
+          <li><a href="track-report.html">Track Report</a></li>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="contact.html">Contact</a></li>
+          <li><a href="admin-login.html" class="nav-admin">Admin Login</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="hero-tagline">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            Your Voice. Your Community. Your Change.
+          </span>
+          <h1>Together, Let's Build a Better Community</h1>
+          <p class="hero-description">
+            Report injured or stray animals and public infrastructure issues like potholes, broken streetlights, or garbage dumping. Attach a photograph, pin the exact location on a map, and track resolution status in real time.
+          </p>
+          <div class="hero-actions">
+            <a href="#report-categories" class="btn btn-primary btn-lg">Report an Issue</a>
+            <a href="track-report.html" class="btn btn-outline btn-lg">Track Your Report</a>
+          </div>
+          <div class="hero-trust">
+            <span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#16a34a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+              Live Status Tracking
+            </span>
+            <span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#16a34a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+              Photo &amp; Map Verification
+            </span>
+            <span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#16a34a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+              Privacy-Protected Tracking
+            </span>
+          </div>
+        </div>
+        <div class="hero-visual">
+          <img src="assets/images/hero-community.svg" alt="Civic Plus interactive community problem reporting illustration">
+        </div>
+      </div>
+    </section>
+
+    <!-- Problem Reporting Cards -->
+    <section class="section" id="report-categories">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">Report a Problem</span>
+          <h2>Choose a Reporting Category</h2>
+          <p>Select the type of community issue you would like to report. Every submission receives a unique tracking ID.</p>
+        </div>
+        <div class="grid-2">
+          <article class="card card-hover report-type-card animal">
+            <div class="icon-box icon-box-green">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="4" r="2"/><circle cx="18" cy="8" r="2"/><circle cx="20" cy="16" r="2"/><path d="M9 10a5 5 0 0 1 5 5v3.5a3.5 3.5 0 0 1-6.84 1.045Q6.52 17.48 4.46 16.84A3.5 3.5 0 0 1 5.5 10Z"/></svg>
+            </div>
+            <h3>Animal Issues</h3>
+            <p>Help protect vulnerable animals by reporting urgent welfare cases with photo evidence and exact location details.</p>
+            <ul class="report-type-list">
+              <li>Injured Animal</li>
+              <li>Stray Animal</li>
+              <li>Abandoned Animal</li>
+              <li>Animal Abuse / Cruelty</li>
+              <li>Other Animal Issues</li>
+            </ul>
+            <a href="animal-issues.html" class="btn btn-secondary">Report Animal Issue &rarr;</a>
+          </article>
+
+          <article class="card card-hover report-type-card">
+            <div class="icon-box icon-box-blue">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            </div>
+            <h3>Location &amp; Infrastructure Issues</h3>
+            <p>Alert municipal administrators about damaged public infrastructure, sanitation hazards, or safety issues in your area.</p>
+            <ul class="report-type-list">
+              <li>Potholes / Damaged Roads</li>
+              <li>Garbage Dumping</li>
+              <li>Broken Streetlights</li>
+              <li>Water Leakage</li>
+              <li>Drainage Problems</li>
+              <li>Damaged Public Property</li>
+            </ul>
+            <a href="location-issues.html" class="btn btn-primary">Report Location Issue &rarr;</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- How It Works -->
+    <section class="section section-muted">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">Simple 4-Step Process</span>
+          <h2>How Civic Plus Works</h2>
+          <p>From spotting a problem to verifying its resolution, every step is transparent and tracked.</p>
+        </div>
+        <div class="grid-4">
+          <div class="card step-card">
+            <span class="step-number">1</span>
+            <h3>Identify a Problem</h3>
+            <p>Notice an injured animal or a civic infrastructure issue affecting your neighborhood.</p>
+          </div>
+          <div class="card step-card">
+            <span class="step-number">2</span>
+            <h3>Submit a Report</h3>
+            <p>Upload a clear photo, describe the issue, pin it on the map, and receive your unique Report ID.</p>
+          </div>
+          <div class="card step-card">
+            <span class="step-number">3</span>
+            <h3>Administration Reviews</h3>
+            <p>Authorized administrators verify the submission and coordinate action with the appropriate team.</p>
+          </div>
+          <div class="card step-card">
+            <span class="step-number">4</span>
+            <h3>Track the Resolution</h3>
+            <p>Use your Report ID anytime on our Track Report page to view live status updates and remarks.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Live Statistics Section -->
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">Live Community Data</span>
+          <h2>Community Reporting Overview</h2>
+          <p>Figures below are fetched directly from the Civic Plus MySQL database in real time.</p>
+        </div>
+        <div id="statsNotice"></div>
+        <div class="grid-4">
+          <div class="card stat-card">
+            <span class="stat-label">Total Reports</span>
+            <span class="stat-value" id="statTotal">—</span>
+            <span class="stat-note">Animal &amp; location submissions</span>
+          </div>
+          <div class="card stat-card">
+            <span class="stat-label">Pending</span>
+            <span class="stat-value pending" id="statPending">—</span>
+            <span class="stat-note">Awaiting admin review</span>
+          </div>
+          <div class="card stat-card">
+            <span class="stat-label">In Progress</span>
+            <span class="stat-value progress" id="statProgress">—</span>
+            <span class="stat-note">Action currently underway</span>
+          </div>
+          <div class="card stat-card">
+            <span class="stat-label">Resolved</span>
+            <span class="stat-value resolved" id="statResolved">—</span>
+            <span class="stat-note">Verified as resolved</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Recent Reports Section -->
+    <section class="section section-muted">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-eyebrow">Public Transparency</span>
+          <h2>Recent Community Reports</h2>
+          <p>Latest public-safe report summaries loaded live from the backend API. Personal details are never exposed.</p>
+        </div>
+        <div class="grid-3" id="recentReportsGrid">
+          <div class="empty-state">
+            <p>Loading recent reports from server...</p>
+          </div>
+        </div>
+        <div class="text-center mt-4">
+          <a href="track-report.html" class="btn btn-outline">Search by Report ID &rarr;</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- About Civic Plus Summary -->
+    <section class="section">
+      <div class="container about-split">
+        <div>
+          <span class="section-eyebrow">About Civic Plus</span>
+          <h2 style="font-size: clamp(1.65rem, 2.5vw, 2.1rem); margin-bottom: 0.9rem;">Bridging Citizens and Community Action</h2>
+          <p style="margin-bottom: 1.5rem;">
+            Civic Plus provides a structured, reliable channel for reporting neighborhood challenges. Instead of scattered phone calls or unrecorded complaints, every report is securely stored, timestamped, assigned a unique tracking ID, and monitored through a dedicated admin dashboard.
+          </p>
+          <a href="about.html" class="btn btn-primary">Learn More About Us</a>
+        </div>
+        <div class="feature-list">
+          <div class="card feature-item">
+            <div class="icon-box icon-box-blue">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+            </div>
+            <div>
+              <h4>Secure &amp; Accountable</h4>
+              <p>Session-based admin authentication, BCrypt password hashing, and complete status-change history.</p>
+            </div>
+          </div>
+          <div class="card feature-item">
+            <div class="icon-box icon-box-green">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            </div>
+            <div>
+              <h4>End-to-End Tracking</h4>
+              <p>Citizens follow progress from Submitted to Resolved using their unique Report ID.</p>
+            </div>
+          </div>
+          <div class="card feature-item">
+            <div class="icon-box icon-box-blue">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"/><line x1="8" y1="2" x2="8" y2="18"/><line x1="16" y1="6" x2="16" y2="22"/></svg>
+            </div>
+            <div>
+              <h4>OpenStreetMap Location Tagging</h4>
+              <p>Interactive Leaflet map lets reporters pinpoint issues accurately without requiring paid APIs.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a href="index.html" class="brand" style="color:#ffffff;margin-bottom:0.85rem;">
+            <img src="assets/images/logo-mark.svg" alt="Civic Plus logo">
+            <span>Civic Plus<small style="color:#93c5fd;">Your Voice. Your Community. Your Change.</small></span>
+          </a>
+          <p>A full-stack Community Problem Reporting platform built with HTML5, CSS3, Vanilla JavaScript, Java Spring Boot, and MySQL 8.</p>
+        </div>
+        <div>
+          <h4>Quick Links</h4>
+          <ul class="footer-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="animal-issues.html">Report Animal Issue</a></li>
+            <li><a href="location-issues.html">Report Location Issue</a></li>
+            <li><a href="track-report.html">Track Report</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Information</h4>
+          <ul class="footer-links">
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="contact.html">Contact Support</a></li>
+            <li><a href="admin-login.html">Admin Portal</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Contact Information</h4>
+          <ul class="footer-links">
+            <li>Civic Plus Help Desk</li>
+            <li>Use the <a href="contact.html" style="color:#93c5fd;">Contact Form</a> for inquiries</li>
+            <li>Academic Full-Stack Project</li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; <span id="footerYear">2026</span> Civic Plus. All rights reserved.</span>
+        <span>Built with Java 21, Spring Boot &amp; MySQL 8</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/api.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

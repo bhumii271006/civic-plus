@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Dashboard — Civic Plus</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/admin.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+</head>
+<body>
+  <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+  <div class="admin-shell" id="dashboardPage">
+    <aside class="admin-sidebar" id="adminSidebar">
+      <a href="dashboard.html" class="admin-brand">
+        <img src="../assets/images/logo-mark.svg" alt="Civic Plus logo" width="34" height="34">
+        <span>Civic Plus<small>Admin Panel</small></span>
+      </a>
+      <ul class="admin-nav">
+        <li>
+          <a href="dashboard.html" class="active">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+            Overview
+          </a>
+        </li>
+        <li>
+          <a href="reports.html?type=ALL">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+            All Reports
+          </a>
+        </li>
+        <li>
+          <a href="reports.html?type=ANIMAL">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="4" r="2"/><circle cx="18" cy="8" r="2"/><circle cx="20" cy="16" r="2"/><path d="M9 10a5 5 0 0 1 5 5v3.5a3.5 3.5 0 0 1-6.84 1.045Q6.52 17.48 4.46 16.84A3.5 3.5 0 0 1 5.5 10Z"/></svg>
+            Animal Reports
+          </a>
+        </li>
+        <li>
+          <a href="reports.html?type=LOCATION">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            Location Reports
+          </a>
+        </li>
+        <li>
+          <a href="messages.html">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+            Contact Messages
+          </a>
+        </li>
+        <li style="margin-top:auto;">
+          <a href="../index.html">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+            Public Portal
+          </a>
+        </li>
+        <li>
+          <button type="button" id="logoutBtn">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+            Logout
+          </button>
+        </li>
+      </ul>
+      <div class="admin-sidebar-footer">
+        <span id="dashMessagesCount">0</span> contact message(s) stored
+      </div>
+    </aside>
+
+    <div class="admin-main">
+      <header class="admin-topbar">
+        <div class="admin-topbar-left">
+          <button class="sidebar-toggle" id="sidebarToggle" type="button" aria-label="Toggle sidebar">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+          </button>
+          <h1>Dashboard Overview</h1>
+        </div>
+        <span class="admin-user-pill" id="adminUserName">Administrator</span>
+      </header>
+
+      <main class="admin-content">
+        <div id="dashboardAlert"></div>
+
+        <section class="admin-stats-grid" aria-label="Key metrics">
+          <div class="admin-stat"><small>Total Reports</small><strong id="dashTotal">—</strong></div>
+          <div class="admin-stat"><small>Animal Reports</small><strong id="dashAnimal" style="color:var(--secondary-dark);">—</strong></div>
+          <div class="admin-stat"><small>Location Reports</small><strong id="dashLocation">—</strong></div>
+          <div class="admin-stat"><small>Pending</small><strong id="dashPending" style="color:var(--warning);">—</strong></div>
+          <div class="admin-stat"><small>In Progress</small><strong id="dashProgress" style="color:var(--info);">—</strong></div>
+          <div class="admin-stat"><small>Resolved</small><strong id="dashResolved" style="color:var(--secondary-dark);">—</strong></div>
+        </section>
+
+        <section class="admin-charts-grid">
+          <div class="chart-card">
+            <h3>Monthly Report Trend (Last 6 Months)</h3>
+            <div class="chart-wrap"><canvas id="trendChart"></canvas></div>
+          </div>
+          <div class="chart-card">
+            <h3>Status Distribution</h3>
+            <div class="chart-wrap"><canvas id="statusChart"></canvas></div>
+          </div>
+        </section>
+
+        <section class="chart-card">
+          <h3>Category-Wise Breakdown</h3>
+          <div class="chart-wrap" style="height:260px;"><canvas id="categoryChart"></canvas></div>
+        </section>
+
+        <section class="table-card">
+          <div class="table-card-header">
+            <h3>Recent Reports</h3>
+            <a href="reports.html?type=ALL" class="btn btn-outline btn-sm">View All Reports &rarr;</a>
+          </div>
+          <div class="table-responsive">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Report ID</th>
+                  <th>Citizen</th>
+                  <th>Category</th>
+                  <th>Type</th>
+                  <th>Submitted</th>
+                  <th>Status</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody id="recentReportsTbody">
+                <tr><td colspan="7" style="text-align:center;padding:2rem;color:var(--text-secondary);">Loading dashboard data...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js" crossorigin=""></script>
+  <script src="../js/api.js"></script>
+  <script src="../js/main.js"></script>
+  <script src="../js/validation.js"></script>
+  <script src="../js/admin.js"></script>
+</body>
+</html>

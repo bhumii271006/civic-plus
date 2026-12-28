@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Animal Issues — Civic Plus</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/forms.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+  <header class="navbar">
+    <div class="container navbar-inner">
+      <a href="index.html" class="brand">
+        <img src="assets/images/logo-mark.svg" alt="Civic Plus logo">
+        <span>Civic Plus<small>Community Reporting</small></span>
+      </a>
+      <button class="nav-toggle" id="navToggle" type="button" aria-label="Toggle navigation menu" aria-expanded="false">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+      </button>
+      <nav aria-label="Primary Navigation">
+        <ul class="nav-links" id="navLinks">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="animal-issues.html" class="active">Animal Issues</a></li>
+          <li><a href="location-issues.html">Location Issues</a></li>
+          <li><a href="track-report.html">Track Report</a></li>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="contact.html">Contact</a></li>
+          <li><a href="admin-login.html" class="nav-admin">Admin Login</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <section class="page-header">
+    <div class="container">
+      <h1>Report an Animal Issue</h1>
+      <p>Report injured, stray, abandoned, or mistreated animals in your community. Attach a photo and location so administrators can respond quickly.</p>
+    </div>
+  </section>
+
+  <main class="section">
+    <div class="container">
+      <!-- Success Confirmation Card -->
+      <div class="submission-success hidden" id="submissionSuccess" role="status" aria-live="polite">
+        <div class="success-icon">
+          <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+        </div>
+        <h2>Animal Report Submitted Successfully</h2>
+        <p class="mt-1">Your report has been saved securely. Keep your unique Report ID below to track status updates.</p>
+        <div class="report-id-box">
+          <span id="successReportId">CP-ANM-XXXXXXXX</span>
+          <button type="button" class="btn btn-outline btn-sm" id="copyIdBtn">Copy ID</button>
+        </div>
+        <p class="field-hint">Submitted on <strong id="successDate">—</strong></p>
+        <div class="hero-actions" style="justify-content:center;margin-top:1.5rem;">
+          <a href="track-report.html" id="trackNowBtn" class="btn btn-primary">Track This Report</a>
+          <button type="button" id="submitAnotherBtn" class="btn btn-outline">Submit Another Report</button>
+        </div>
+      </div>
+
+      <div id="formWrapper">
+        <h2 style="font-size:1.15rem;margin-bottom:0.85rem;">1. Select an Animal Issue Category</h2>
+        <div class="category-grid" role="group" aria-label="Animal issue categories">
+          <button type="button" class="category-card animal" data-category="INJURED_ANIMAL" aria-pressed="false">
+            <strong>Injured Animal</strong>
+            <span>Bleeding, limping, or accident victim</span>
+          </button>
+          <button type="button" class="category-card animal" data-category="STRAY_ANIMAL" aria-pressed="false">
+            <strong>Stray Animal</strong>
+            <span>Unattended stray needing rescue or care</span>
+          </button>
+          <button type="button" class="category-card animal" data-category="ABANDONED_ANIMAL" aria-pressed="false">
+            <strong>Abandoned Animal</strong>
+            <span>Domestic pet left unattended</span>
+          </button>
+          <button type="button" class="category-card animal" data-category="ANIMAL_ABUSE" aria-pressed="false">
+            <strong>Animal Abuse / Cruelty</strong>
+            <span>Suspected mistreatment or neglect</span>
+          </button>
+          <button type="button" class="category-card animal" data-category="OTHER_ANIMAL" aria-pressed="false">
+            <strong>Other Animal Issues</strong>
+            <span>Any other animal welfare concern</span>
+          </button>
+        </div>
+
+        <div class="form-card">
+          <h2 style="font-size:1.35rem;margin-bottom:0.3rem;">2. Animal Report Details</h2>
+          <p class="field-hint mb-3">Fields marked with <span class="required-star">*</span> are required. Reporter contact details remain private and are visible only to administrators.</p>
+
+          <div id="formAlert"></div>
+
+          <form id="animalReportForm" novalidate>
+            <h3 class="form-section-title">Reporter Information</h3>
+            <div class="form-grid">
+              <div class="form-group">
+                <label for="citizenName">Full Name <span class="required-star">*</span></label>
+                <input type="text" id="citizenName" name="citizenName" class="form-control" maxlength="100" required placeholder="Enter your full name">
+                <span class="field-error" id="citizenNameError"></span>
+              </div>
+              <div class="form-group">
+                <label for="mobileNumber">Mobile Number <span class="required-star">*</span></label>
+                <input type="tel" id="mobileNumber" name="mobileNumber" class="form-control" maxlength="15" required placeholder="e.g. 9876543210">
+                <span class="field-error" id="mobileNumberError"></span>
+              </div>
+              <div class="form-group full">
+                <label for="email">Email Address <span class="field-hint">(Optional)</span></label>
+                <input type="email" id="email" name="email" class="form-control" maxlength="150" placeholder="you@example.com">
+                <span class="field-error" id="emailError"></span>
+              </div>
+            </div>
+
+            <h3 class="form-section-title">Incident Details</h3>
+            <div class="form-grid">
+              <div class="form-group">
+                <label for="animalCategory">Animal Category <span class="required-star">*</span></label>
+                <select id="animalCategory" name="animalCategory" class="form-control" required>
+                  <option value="">-- Select category --</option>
+                  <option value="INJURED_ANIMAL">Injured Animal</option>
+                  <option value="STRAY_ANIMAL">Stray Animal</option>
+                  <option value="ABANDONED_ANIMAL">Abandoned Animal</option>
+                  <option value="ANIMAL_ABUSE">Animal Abuse / Cruelty</option>
+                  <option value="OTHER_ANIMAL">Other Animal Issues</option>
+                </select>
+                <span class="field-error" id="animalCategoryError"></span>
+              </div>
+              <div class="form-group">
+                <label for="animalType">Animal Type <span class="field-hint">(Optional)</span></label>
+                <input type="text" id="animalType" name="animalType" class="form-control" maxlength="100" placeholder="e.g. Dog, Cat, Cow, Bird">
+                <span class="field-error" id="animalTypeError"></span>
+              </div>
+              <div class="form-group full">
+                <label for="description">Description <span class="required-star">*</span></label>
+                <textarea id="description" name="description" class="form-control" maxlength="2000" required placeholder="Describe the animal's condition, urgency, and any helpful landmarks..."></textarea>
+                <span class="field-error" id="descriptionError"></span>
+              </div>
+              <div class="form-group full">
+                <label for="image">Upload Photograph <span class="required-star">*</span></label>
+                <div class="upload-box" id="uploadDropzone">
+                  <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#1e40af" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+                  <input type="file" id="image" name="image" accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp" required>
+                  <span class="field-hint">JPG, JPEG, PNG, or WEBP only. Maximum file size: 5 MB.</span>
+                </div>
+                <div class="image-preview-wrap hidden" id="imagePreviewWrap">
+                  <img id="imagePreviewImg" alt="Selected animal report preview">
+                  <div>
+                    <strong style="font-size:0.9rem;">Image ready for upload</strong>
+                    <p class="field-hint" id="imagePreviewMeta"></p>
+                  </div>
+                </div>
+                <span class="field-error" id="imageError"></span>
+              </div>
+            </div>
+
+            <h3 class="form-section-title">Location Details</h3>
+            <div class="form-grid">
+              <div class="form-group full">
+                <label for="address">Location / Address <span class="required-star">*</span></label>
+                <input type="text" id="address" name="address" class="form-control" maxlength="500" required placeholder="Street, landmark, area, city">
+                <span class="field-error" id="addressError"></span>
+              </div>
+              <div class="form-group full">
+                <div class="map-toolbar">
+                  <span class="field-hint"><strong>Interactive Map (Optional):</strong> Click on the map to pin exact coordinates, or use your current location.</span>
+                  <button type="button" class="btn btn-outline btn-sm" id="locateMeBtn">Use My Location</button>
+                </div>
+                <div id="animalMap" class="map-container" aria-label="Interactive OpenStreetMap location picker"></div>
+                <div class="coords-row">
+                  <div class="form-group">
+                    <label for="latitude">Latitude <span class="field-hint">(Optional)</span></label>
+                    <input type="text" id="latitude" name="latitude" class="form-control" readonly placeholder="Pinned from map">
+                  </div>
+                  <div class="form-group">
+                    <label for="longitude">Longitude <span class="field-hint">(Optional)</span></label>
+                    <input type="text" id="longitude" name="longitude" class="form-control" readonly placeholder="Pinned from map">
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="mt-4" style="display:flex;flex-wrap:wrap;gap:0.75rem;justify-content:flex-end;">
+              <button type="reset" class="btn btn-outline">Clear Form</button>
+              <button type="submit" class="btn btn-secondary btn-lg" id="submitBtn">Submit Animal Report</button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-bottom" style="padding-top:0;">
+        <span>&copy; <span id="footerYear">2026</span> Civic Plus — Your Voice. Your Community. Your Change.</span>
+        <span><a href="index.html">Home</a> &middot; <a href="location-issues.html">Location Issues</a> &middot; <a href="track-report.html">Track Report</a></span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+  <script src="js/api.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/validation.js"></script>
+  <script src="js/animal-report.js"></script>
+</body>
+</html>
