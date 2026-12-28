@@ -3,6 +3,8 @@
 .env.local
 *.env
 !.env.example
+*.pem
+*.key
 
 # Maven / Java build artifacts
 civic-plus-backend/target/
@@ -10,20 +12,26 @@ civic-plus-backend/target/
 *.jar
 *.war
 *.log
+*.out
+*.pid
 
 # Uploaded user files (keep directory structure only)
 civic-plus-backend/uploads/*
 !civic-plus-backend/uploads/.gitkeep
 
-# IDE & OS files
+# Hosting / IDE / OS files
+.vercel/
 .vscode/
 .idea/
 *.iml
 *.swp
+*.orig
 .DS_Store
 Thumbs.db
 Desktop.ini
 
-# Temporary files
+# Temporary & scratch files
 *.tmp
 *.bak
+RESOLVED
+scratch/
