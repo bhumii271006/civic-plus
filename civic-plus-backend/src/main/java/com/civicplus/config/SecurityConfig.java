@@ -39,15 +39,32 @@ public class SecurityConfig {
 
     private final ObjectMapper objectMapper;
     private final List<String> allowedOrigins;
+    private final String cookieSameSite;
+    private final boolean cookieSecure;
 
     public SecurityConfig(
             ObjectMapper objectMapper,
-            @Value("${civicplus.cors.allowed-origins:http://localhost:5500,http://127.0.0.1:5500}") String origins) {
+            @Value("${civicplus.cors.allowed-origins:http://localhost:5500,http://127.0.0.1:5500}") String origins,
+            @Value("${server.servlet.session.cookie.same-site:lax}") String cookieSameSite,
+            @Value("${server.servlet.session.cookie.secure:false}") boolean cookieSecure) {
         this.objectMapper = objectMapper;
         this.allowedOrigins = Arrays.stream(origins.split(","))
                 .map(String::trim)
                 .filter(s -> !s.isEmpty())
                 .toList();
+        this.cookieSameSite = normalizeSameSite(cookieSameSite);
+        this.cookieSecure = cookieSecure || "None".equalsIgnoreCase(this.cookieSameSite);
+    }
+
+    private static String normalizeSameSite(String value) {
+        if (value == null || value.isBlank()) {
+            return "Lax";
+        }
+        return switch (value.trim().toLowerCase()) {
+            case "none" -> "None";
+            case "strict" -> "Strict";
+            default -> "Lax";
+        };
     }
 
     @Bean
@@ -97,6 +114,10 @@ public class SecurityConfig {
     public SecurityFilterChain filterChain(HttpSecurity http) throws Exception {
         CookieCsrfTokenRepository csrfTokenRepository = CookieCsrfTokenRepository.withHttpOnlyFalse();
         csrfTokenRepository.setCookiePath("/");
+        csrfTokenRepository.setCookieCustomizer(cookie -> cookie
+                .path("/")
+                .sameSite(cookieSameSite)
+                .secure(cookieSecure));
 
         CsrfTokenRequestAttributeHandler requestHandler = new CsrfTokenRequestAttributeHandler();
         requestHandler.setCsrfRequestAttributeName(null);
