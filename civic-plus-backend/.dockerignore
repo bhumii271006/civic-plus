@@ -1,0 +1,24 @@
+# Build output
+target/
+
+# Local uploaded files (mounted or ephemeral at runtime)
+uploads/
+
+# Secrets & environment files
+.env
+*.env
+*.pem
+*.key
+
+# Logs & temporary files
+*.log
+*.tmp
+*.bak
+RESOLVED
+
+# Git & IDE metadata
+.git/
+.gitignore
+.idea/
+.vscode/
+*.iml
