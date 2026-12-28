@@ -2,7 +2,10 @@
  * Civic Plus - Central API Configuration & Fetch Helper
  * Update API_BASE_URL if deploying backend to another host or port.
  */
-const API_BASE_URL = "http://localhost:8080/api";
+const IS_LOCAL_HOST = ["localhost", "127.0.0.1"].includes(window.location.hostname);
+const API_BASE_URL = IS_LOCAL_HOST
+  ? "http://localhost:8080/api"
+  : "https://civic-plus-api.onrender.com/api";
 
 let cachedCsrfToken = null;
 let cachedCsrfHeader = "X-XSRF-TOKEN";
