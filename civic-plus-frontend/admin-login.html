@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Login — Civic Plus</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/forms.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+  <header class="navbar">
+    <div class="container navbar-inner">
+      <a href="index.html" class="brand">
+        <img src="assets/images/logo-mark.svg" alt="Civic Plus logo">
+        <span>Civic Plus<small>Community Reporting</small></span>
+      </a>
+      <button class="nav-toggle" id="navToggle" type="button" aria-label="Toggle navigation menu" aria-expanded="false">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+      </button>
+      <nav aria-label="Primary Navigation">
+        <ul class="nav-links" id="navLinks">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="animal-issues.html">Animal Issues</a></li>
+          <li><a href="location-issues.html">Location Issues</a></li>
+          <li><a href="track-report.html">Track Report</a></li>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="contact.html">Contact</a></li>
+          <li><a href="admin-login.html" class="nav-admin">Admin Login</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="auth-wrapper">
+    <div class="auth-card">
+      <div class="auth-card-head">
+        <img src="assets/images/logo-mark.svg" alt="Civic Plus logo">
+        <h1>Administrator Sign In</h1>
+        <p>Authorized access only. Sessions are protected by Spring Security and CSRF tokens.</p>
+      </div>
+
+      <div id="loginAlert"></div>
+
+      <form id="adminLoginForm" novalidate>
+        <div class="form-group mb-2">
+          <label for="email">Admin Email</label>
+          <input type="email" id="email" name="email" class="form-control" required autocomplete="username" placeholder="admin@example.com">
+          <span class="field-error" id="emailError"></span>
+        </div>
+        <div class="form-group mb-3">
+          <label for="password">Password</label>
+          <input type="password" id="password" name="password" class="form-control" required autocomplete="current-password" placeholder="Enter your password">
+          <span class="field-error" id="passwordError"></span>
+        </div>
+        <button type="submit" class="btn btn-primary btn-lg" id="loginBtn" style="width:100%;">Sign In to Dashboard</button>
+      </form>
+
+      <p class="field-hint text-center mt-3">
+        Administrator accounts are seeded securely on the server via environment variables. No credentials are stored in the browser.
+      </p>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-bottom" style="padding-top:0;">
+        <span>&copy; <span id="footerYear">2026</span> Civic Plus</span>
+        <span><a href="index.html">&larr; Back to Public Portal</a></span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/api.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/validation.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>

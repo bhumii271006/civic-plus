@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" width="40" height="40" fill="none" role="img" aria-label="Civic Plus Logo">
+  <rect width="40" height="40" rx="10" fill="#1e40af"/>
+  <path d="M20 7L9 13.2v9.1c0 6.5 4.7 12.1 11 13.7 6.3-1.6 11-7.2 11-13.7v-9.1L20 7z" stroke="#ffffff" stroke-width="2.2" stroke-linejoin="round"/>
+  <path d="M20 15.5v9M15.5 20h9" stroke="#86efac" stroke-width="2.8" stroke-linecap="round"/>
+</svg>

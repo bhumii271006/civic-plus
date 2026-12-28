@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Track Report — Civic Plus</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/forms.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+  <header class="navbar">
+    <div class="container navbar-inner">
+      <a href="index.html" class="brand">
+        <img src="assets/images/logo-mark.svg" alt="Civic Plus logo">
+        <span>Civic Plus<small>Community Reporting</small></span>
+      </a>
+      <button class="nav-toggle" id="navToggle" type="button" aria-label="Toggle navigation menu" aria-expanded="false">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+      </button>
+      <nav aria-label="Primary Navigation">
+        <ul class="nav-links" id="navLinks">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="animal-issues.html">Animal Issues</a></li>
+          <li><a href="location-issues.html">Location Issues</a></li>
+          <li><a href="track-report.html" class="active">Track Report</a></li>
+          <li><a href="about.html">About Us</a></li>
+          <li><a href="contact.html">Contact</a></li>
+          <li><a href="admin-login.html" class="nav-admin">Admin Login</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <section class="page-header">
+    <div class="container">
+      <h1>Track Your Report</h1>
+      <p>Enter your unique Report ID (for example, CP-ANM-XXXXXXXX or CP-LOC-XXXXXXXX) to check live status and resolution updates.</p>
+    </div>
+  </section>
+
+  <main class="section">
+    <div class="container">
+      <div class="card track-search-card">
+        <form id="trackForm" class="track-search-form" novalidate>
+          <label for="reportIdInput" class="sr-only">Report ID</label>
+          <input
+            type="text"
+            id="reportIdInput"
+            class="form-control"
+            maxlength="40"
+            placeholder="Enter Report ID (e.g. CP-LOC-AB12CD34)"
+            style="font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; text-transform: uppercase;"
+          >
+          <button type="submit" class="btn btn-primary" id="trackBtn">Track Status</button>
+        </form>
+        <p class="field-hint mt-1">Our backend searches both animal welfare and public infrastructure report tables automatically.</p>
+      </div>
+
+      <div id="trackAlert" style="max-width:720px;margin:0 auto;"></div>
+      <div id="trackResult" class="hidden"></div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-bottom" style="padding-top:0;">
+        <span>&copy; <span id="footerYear">2026</span> Civic Plus — Your Voice. Your Community. Your Change.</span>
+        <span><a href="index.html">Home</a> &middot; <a href="animal-issues.html">Animal Issues</a> &middot; <a href="location-issues.html">Location Issues</a></span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/api.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/tracking.js"></script>
+</body>
+</html>
