@@ -1,0 +1,29 @@
+# Environment & secrets
+.env
+.env.local
+*.env
+!.env.example
+
+# Maven / Java build artifacts
+civic-plus-backend/target/
+*.class
+*.jar
+*.war
+*.log
+
+# Uploaded user files (keep directory structure only)
+civic-plus-backend/uploads/*
+!civic-plus-backend/uploads/.gitkeep
+
+# IDE & OS files
+.vscode/
+.idea/
+*.iml
+*.swp
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Temporary files
+*.tmp
+*.bak
