@@ -6,7 +6,7 @@
   <title>Admin Login — Civic Plus</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/styles.css">
   <link rel="stylesheet" href="css/forms.css">
   <link rel="stylesheet" href="css/responsive.css">
@@ -36,32 +36,54 @@
   </header>
 
   <main class="auth-wrapper">
-    <div class="auth-card">
-      <div class="auth-card-head">
-        <img src="assets/images/logo-mark.svg" alt="Civic Plus logo">
-        <h1>Administrator Sign In</h1>
-        <p>Authorized access only. Sessions are protected by Spring Security and CSRF tokens.</p>
+    <div class="cp-orb-field" aria-hidden="true">
+      <div class="cp-orb cp-orb-1"></div>
+      <div class="cp-orb cp-orb-2"></div>
+    </div>
+    <div class="auth-split">
+      <aside class="auth-brand-panel">
+        <div class="cp-orb-field" aria-hidden="true">
+          <div class="cp-orb cp-orb-1 cp-orb-dark"></div>
+        </div>
+        <div style="position:relative;z-index:1;">
+          <span class="section-eyebrow" style="background:rgba(141,221,208,0.16);border-color:rgba(141,221,208,0.35);color:#8DDDD0;">Admin Console</span>
+          <h2>Stewarding Community Reports With Clarity</h2>
+          <p>Review citizen-submitted animal welfare and infrastructure issues, inspect verified photos, and publish live status updates transparently.</p>
+        </div>
+        <ul class="auth-pillars" style="position:relative;z-index:1;">
+          <li><span>&#10003;</span> BCrypt-secured session authentication</li>
+          <li><span>&#10003;</span> Cross-site CSRF protection enabled</li>
+          <li><span>&#10003;</span> Complete status-change audit history</li>
+        </ul>
+      </aside>
+
+      <div class="auth-card">
+        <div class="auth-card-head">
+          <img src="assets/images/logo-mark.svg" alt="Civic Plus logo">
+          <h1>Administrator Sign In</h1>
+          <p>Authorized access only. Sign in with your configured administrator account.</p>
+        </div>
+
+        <div id="loginAlert"></div>
+
+        <form id="adminLoginForm" novalidate>
+          <div class="form-group mb-2">
+            <label for="email">Admin Email</label>
+            <input type="email" id="email" name="email" class="form-control" required autocomplete="username" placeholder="admin@example.com">
+            <span class="field-error" id="emailError"></span>
+          </div>
+          <div class="form-group mb-3">
+            <label for="password">Password</label>
+            <input type="password" id="password" name="password" class="form-control" required autocomplete="current-password" placeholder="Enter your password">
+            <span class="field-error" id="passwordError"></span>
+          </div>
+          <button type="submit" class="btn btn-primary btn-lg" id="loginBtn" data-magnetic style="width:100%;">Sign In to Dashboard <span class="btn-arrow" aria-hidden="true">&rarr;</span></button>
+        </form>
+
+        <p class="field-hint mt-3">
+          Accounts are seeded securely on the server via environment variables. No credentials are stored in the browser.
+        </p>
       </div>
-
-      <div id="loginAlert"></div>
-
-      <form id="adminLoginForm" novalidate>
-        <div class="form-group mb-2">
-          <label for="email">Admin Email</label>
-          <input type="email" id="email" name="email" class="form-control" required autocomplete="username" placeholder="admin@example.com">
-          <span class="field-error" id="emailError"></span>
-        </div>
-        <div class="form-group mb-3">
-          <label for="password">Password</label>
-          <input type="password" id="password" name="password" class="form-control" required autocomplete="current-password" placeholder="Enter your password">
-          <span class="field-error" id="passwordError"></span>
-        </div>
-        <button type="submit" class="btn btn-primary btn-lg" id="loginBtn" style="width:100%;">Sign In to Dashboard</button>
-      </form>
-
-      <p class="field-hint text-center mt-3">
-        Administrator accounts are seeded securely on the server via environment variables. No credentials are stored in the browser.
-      </p>
     </div>
   </main>
 
@@ -74,6 +96,9 @@
     </div>
   </footer>
 
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js" crossorigin=""></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/ScrollTrigger.min.js" crossorigin=""></script>
+  <script src="js/motion.js"></script>
   <script src="js/api.js"></script>
   <script src="js/main.js"></script>
   <script src="js/validation.js"></script>

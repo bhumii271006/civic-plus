@@ -235,7 +235,7 @@
           return;
         }
         recentContainer.innerHTML = items.map((item, idx) => `
-          <article class="card card-hover recent-report-card" data-reveal style="--reveal-delay:${idx * 65}ms;">
+          <article class="card cp-glass-card recent-report-card" data-reveal style="--reveal-delay:${idx * 65}ms;">
             <div class="recent-report-top">
               ${typeBadgeHtml(item.reportType)}
               ${statusBadgeHtml(item.status)}
@@ -248,7 +248,11 @@
             </div>
           </article>
         `).join("");
-        setupScrollReveal(recentContainer);
+        if (window.CivicMotion && typeof window.CivicMotion.animateDynamicItems === "function") {
+          window.CivicMotion.animateDynamicItems(recentContainer);
+        } else {
+          setupScrollReveal(recentContainer);
+        }
       } catch (err) {
         recentContainer.innerHTML = `
           <div class="empty-state">
@@ -331,7 +335,9 @@
 
   document.addEventListener("DOMContentLoaded", () => {
     setupMobileNav();
-    setupScrollReveal();
+    if (!window.CivicMotion) {
+      setupScrollReveal();
+    }
     const yearEl = document.getElementById("footerYear");
     if (yearEl) yearEl.textContent = new Date().getFullYear();
     loadHomePageData();

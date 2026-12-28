@@ -118,8 +118,22 @@
   .coords-row,
   .report-type-list,
   .admin-stats-grid,
-  .filters-bar {
+  .filters-bar,
+  .auth-split {
     grid-template-columns: 1fr;
+  }
+
+  .auth-brand-panel {
+    padding: 2rem 1.5rem;
+  }
+
+  .auth-card {
+    padding: 2rem 1.5rem;
+  }
+
+  .hero-float-pill {
+    position: static;
+    margin-top: 1rem;
   }
 
   .form-card,

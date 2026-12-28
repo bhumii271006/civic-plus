@@ -6,7 +6,7 @@
   <title>Location Issues — Civic Plus</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
   <link rel="stylesheet" href="css/styles.css">
   <link rel="stylesheet" href="css/forms.css">
@@ -36,10 +36,11 @@
     </div>
   </header>
 
-  <section class="page-header">
+  <section class="page-header" data-hero-root>
+    <div class="cp-orb-field" aria-hidden="true"><div class="cp-orb cp-orb-1 cp-orb-dark"></div></div>
     <div class="container">
-      <h1>Report a Location / Infrastructure Issue</h1>
-      <p>Report potholes, garbage dumping, broken streetlights, water leaks, drainage problems, or damaged public property in your neighborhood.</p>
+      <h1 data-split-words>Report a Location / Infrastructure Issue</h1>
+      <p data-hero>Report potholes, garbage dumping, broken streetlights, water leaks, drainage problems, or damaged public property in your neighborhood.</p>
     </div>
   </section>
 
@@ -215,6 +216,9 @@
     </div>
   </footer>
 
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js" crossorigin=""></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/ScrollTrigger.min.js" crossorigin=""></script>
+  <script src="js/motion.js"></script>
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
   <script src="js/api.js"></script>
   <script src="js/main.js"></script>

@@ -6,7 +6,7 @@
   <title>About Us — Civic Plus</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/styles.css">
   <link rel="stylesheet" href="css/responsive.css">
 </head>
@@ -34,16 +34,17 @@
     </div>
   </header>
 
-  <section class="page-header">
+  <section class="page-header" data-hero-root>
+    <div class="cp-orb-field" aria-hidden="true"><div class="cp-orb cp-orb-1 cp-orb-dark"></div></div>
     <div class="container">
-      <h1>About Civic Plus</h1>
-      <p>Your Voice. Your Community. Your Change. Learn how Civic Plus empowers residents and administrators to resolve everyday community issues transparently.</p>
+      <h1 data-split-words>About Civic Plus</h1>
+      <p data-hero>Your Voice. Your Community. Your Change. Learn how Civic Plus empowers residents and administrators to resolve everyday community issues transparently.</p>
     </div>
   </section>
 
   <main class="section">
     <div class="container" style="display:flex;flex-direction:column;gap:2.5rem;">
-      <section class="card" style="padding:2rem;">
+      <section class="card cp-glass-card" data-reveal style="padding:2.2rem;">
         <span class="section-eyebrow">What Is Civic Plus?</span>
         <h2 style="margin-bottom:0.75rem;">A Unified Community Problem Reporting Platform</h2>
         <p style="margin-bottom:0.85rem;">
@@ -54,15 +55,15 @@
         </p>
       </section>
 
-      <section class="grid-2">
-        <article class="card">
+      <section class="grid-2" data-stagger>
+        <article class="card cp-glass-card">
           <div class="icon-box icon-box-blue mb-2">
             <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg>
           </div>
           <h3 style="margin-bottom:0.5rem;">Our Mission</h3>
           <p>To make reporting neighborhood issues effortless, transparent, and accountable by connecting citizens directly with administrators through clear status tracking and verifiable evidence.</p>
         </article>
-        <article class="card">
+        <article class="card cp-glass-card">
           <div class="icon-box icon-box-green mb-2">
             <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
           </div>
@@ -73,8 +74,8 @@
 
       <section>
         <h2 style="margin-bottom:1.25rem;">Why Civic Plus Was Created &amp; Problems It Addresses</h2>
-        <div class="grid-3">
-          <article class="card">
+        <div class="grid-3" data-stagger>
+          <article class="card card-hover">
             <h3 style="font-size:1.05rem;margin-bottom:0.45rem;">Unrecorded Complaints</h3>
             <p>Verbal complaints and social media posts are often lost. Civic Plus stores every submission permanently with timestamps and status audit history.</p>
           </article>
@@ -109,6 +110,9 @@
     </div>
   </footer>
 
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js" crossorigin=""></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/ScrollTrigger.min.js" crossorigin=""></script>
+  <script src="js/motion.js"></script>
   <script src="js/api.js"></script>
   <script src="js/main.js"></script>
 </body>
