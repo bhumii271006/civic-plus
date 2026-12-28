@@ -200,13 +200,13 @@
             {
               label: "Animal Issues",
               data: stats.monthlyTrend.map(p => p.animalCount),
-              backgroundColor: "#16a34a",
+              backgroundColor: "#187C68",
               borderRadius: 6
             },
             {
               label: "Location Issues",
               data: stats.monthlyTrend.map(p => p.locationCount),
-              backgroundColor: "#1e40af",
+              backgroundColor: "#123C3A",
               borderRadius: 6
             }
           ]
@@ -234,7 +234,7 @@
               stats.statusCounts.RESOLVED || 0,
               stats.statusCounts.REJECTED || 0
             ],
-            backgroundColor: ["#f59e0b", "#0284c7", "#16a34a", "#dc2626"],
+            backgroundColor: ["#9A5B13", "#0E6BA8", "#187C68", "#B42318"],
             borderWidth: 2,
             borderColor: "#ffffff"
           }]
@@ -256,7 +256,7 @@
           datasets: [{
             label: "Reports",
             data: entries.map(([, count]) => count),
-            backgroundColor: "#1e40af",
+            backgroundColor: "#123C3A",
             borderRadius: 6
           }]
         },
@@ -420,6 +420,23 @@
       }
     }
 
+    const statusPills = document.querySelectorAll(".filter-pill[data-status-pill]");
+
+    function syncStatusPills(val) {
+      statusPills.forEach(p => p.classList.toggle("active", p.dataset.statusPill === val));
+    }
+
+    statusPills.forEach(pill => {
+      pill.addEventListener("click", () => {
+        statusFilter.value = pill.dataset.statusPill;
+        syncStatusPills(statusFilter.value);
+        currentPage = 0;
+        loadReports();
+      });
+    });
+
+    statusFilter.addEventListener("change", () => syncStatusPills(statusFilter.value));
+
     filterForm.addEventListener("submit", (e) => {
       e.preventDefault();
       currentPage = 0;
@@ -432,6 +449,7 @@
       statusFilter.value = "";
       fromDateInput.value = "";
       toDateInput.value = "";
+      syncStatusPills("");
       currentPage = 0;
       loadReports();
     });
@@ -488,7 +506,11 @@
         const blob = await res.blob();
         if (currentObjectUrl) URL.revokeObjectURL(currentObjectUrl);
         currentObjectUrl = URL.createObjectURL(blob);
-        photoBox.innerHTML = `<img src="${currentObjectUrl}" alt="Submitted evidence photograph for ${esc(reportId)}">`;
+        photoBox.innerHTML = `<img src="${currentObjectUrl}" alt="Submitted evidence photograph for ${esc(reportId)}" title="Click to enlarge">`;
+        const imgEl = photoBox.querySelector("img");
+        if (imgEl) {
+          imgEl.addEventListener("click", () => CivicUI.openImageModal(currentObjectUrl, `Evidence photo — ${reportId}`));
+        }
       } catch {
         photoBox.innerHTML = `<p class="field-hint" style="padding:1.5rem;text-align:center;">Uploaded image file is not available on disk (demo record or missing file).</p>`;
       }

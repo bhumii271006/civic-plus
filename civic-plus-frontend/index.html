@@ -7,8 +7,8 @@
   <meta name="description" content="Civic Plus is a community problem reporting platform for animal welfare and public infrastructure issues.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
   <link rel="stylesheet" href="css/responsive.css">
 </head>
 <body>
@@ -54,15 +54,15 @@
           </div>
           <div class="hero-trust">
             <span>
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#16a34a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#187C68" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
               Live Status Tracking
             </span>
             <span>
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#16a34a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#187C68" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
               Photo &amp; Map Verification
             </span>
             <span>
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#16a34a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#187C68" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
               Privacy-Protected Tracking
             </span>
           </div>
@@ -82,7 +82,7 @@
           <p>Select the type of community issue you would like to report. Every submission receives a unique tracking ID.</p>
         </div>
         <div class="grid-2">
-          <article class="card card-hover report-type-card animal">
+          <article class="card card-hover report-type-card animal" data-reveal>
             <div class="icon-box icon-box-green">
               <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="4" r="2"/><circle cx="18" cy="8" r="2"/><circle cx="20" cy="16" r="2"/><path d="M9 10a5 5 0 0 1 5 5v3.5a3.5 3.5 0 0 1-6.84 1.045Q6.52 17.48 4.46 16.84A3.5 3.5 0 0 1 5.5 10Z"/></svg>
             </div>
@@ -98,7 +98,7 @@
             <a href="animal-issues.html" class="btn btn-secondary">Report Animal Issue &rarr;</a>
           </article>
 
-          <article class="card card-hover report-type-card">
+          <article class="card card-hover report-type-card" data-reveal style="--reveal-delay:80ms;">
             <div class="icon-box icon-box-blue">
               <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
             </div>
@@ -127,23 +127,23 @@
           <p>From spotting a problem to verifying its resolution, every step is transparent and tracked.</p>
         </div>
         <div class="grid-4">
-          <div class="card step-card">
-            <span class="step-number">1</span>
+          <div class="card step-card" data-reveal>
+            <span class="step-number">01</span>
             <h3>Identify a Problem</h3>
             <p>Notice an injured animal or a civic infrastructure issue affecting your neighborhood.</p>
           </div>
-          <div class="card step-card">
-            <span class="step-number">2</span>
+          <div class="card step-card" data-reveal style="--reveal-delay:60ms;">
+            <span class="step-number">02</span>
             <h3>Submit a Report</h3>
             <p>Upload a clear photo, describe the issue, pin it on the map, and receive your unique Report ID.</p>
           </div>
-          <div class="card step-card">
-            <span class="step-number">3</span>
+          <div class="card step-card" data-reveal style="--reveal-delay:120ms;">
+            <span class="step-number">03</span>
             <h3>Administration Reviews</h3>
             <p>Authorized administrators verify the submission and coordinate action with the appropriate team.</p>
           </div>
-          <div class="card step-card">
-            <span class="step-number">4</span>
+          <div class="card step-card" data-reveal style="--reveal-delay:180ms;">
+            <span class="step-number">04</span>
             <h3>Track the Resolution</h3>
             <p>Use your Report ID anytime on our Track Report page to view live status updates and remarks.</p>
           </div>
@@ -161,22 +161,22 @@
         </div>
         <div id="statsNotice"></div>
         <div class="grid-4">
-          <div class="card stat-card">
+          <div class="card stat-card" data-reveal>
             <span class="stat-label">Total Reports</span>
             <span class="stat-value" id="statTotal">—</span>
             <span class="stat-note">Animal &amp; location submissions</span>
           </div>
-          <div class="card stat-card">
+          <div class="card stat-card stat-pending" data-reveal style="--reveal-delay:60ms;">
             <span class="stat-label">Pending</span>
             <span class="stat-value pending" id="statPending">—</span>
             <span class="stat-note">Awaiting admin review</span>
           </div>
-          <div class="card stat-card">
+          <div class="card stat-card stat-progress" data-reveal style="--reveal-delay:120ms;">
             <span class="stat-label">In Progress</span>
             <span class="stat-value progress" id="statProgress">—</span>
             <span class="stat-note">Action currently underway</span>
           </div>
-          <div class="card stat-card">
+          <div class="card stat-card stat-resolved" data-reveal style="--reveal-delay:180ms;">
             <span class="stat-label">Resolved</span>
             <span class="stat-value resolved" id="statResolved">—</span>
             <span class="stat-note">Verified as resolved</span>
@@ -254,7 +254,7 @@
         <div>
           <a href="index.html" class="brand" style="color:#ffffff;margin-bottom:0.85rem;">
             <img src="assets/images/logo-mark.svg" alt="Civic Plus logo">
-            <span>Civic Plus<small style="color:#93c5fd;">Your Voice. Your Community. Your Change.</small></span>
+            <span>Civic Plus<small style="color:#8DDDD0;">Your Voice. Your Community. Your Change.</small></span>
           </a>
           <p>A full-stack Community Problem Reporting platform built with HTML5, CSS3, Vanilla JavaScript, Java Spring Boot, and MySQL 8.</p>
         </div>
@@ -279,7 +279,7 @@
           <h4>Contact Information</h4>
           <ul class="footer-links">
             <li>Civic Plus Help Desk</li>
-            <li>Use the <a href="contact.html" style="color:#93c5fd;">Contact Form</a> for inquiries</li>
+            <li>Use the <a href="contact.html" style="color:#8DDDD0;">Contact Form</a> for inquiries</li>
             <li>Academic Full-Stack Project</li>
           </ul>
         </div>

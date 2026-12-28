@@ -1,61 +1,76 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 480" width="640" height="480" fill="none" role="img" aria-label="Community reporting illustration showing citizens, civic map pin, park, streetlights, and animal care">
-  <rect width="640" height="480" rx="24" fill="#eff6ff"/>
-  <circle cx="520" cy="92" r="46" fill="#dbeafe"/>
-  <circle cx="110" cy="390" r="68" fill="#dcfce7" opacity="0.7"/>
-  <!-- Soft skyline silhouettes -->
-  <rect x="64" y="210" width="68" height="170" rx="8" fill="#dbeafe"/>
-  <rect x="148" y="168" width="84" height="212" rx="8" fill="#bfdbfe"/>
-  <rect x="412" y="182" width="76" height="198" rx="8" fill="#dbeafe"/>
-  <rect x="502" y="220" width="74" height="160" rx="8" fill="#bfdbfe"/>
-  <!-- Ground base -->
-  <rect x="40" y="366" width="560" height="20" rx="10" fill="#cbd5e1"/>
-  <!-- Central dashboard card -->
-  <rect x="176" y="102" width="288" height="252" rx="18" fill="#ffffff" stroke="#e2e8f0" stroke-width="2"/>
-  <rect x="176" y="102" width="288" height="44" rx="18" fill="#1e3a8a"/>
-  <rect x="176" y="128" width="288" height="18" fill="#1e3a8a"/>
-  <circle cx="202" cy="124" r="6" fill="#60a5fa"/>
-  <circle cx="222" cy="124" r="6" fill="#86efac"/>
-  <rect x="242" y="119" width="120" height="10" rx="5" fill="#93c5fd" opacity="0.65"/>
-  <!-- Map grid inside card -->
-  <rect x="198" y="166" width="244" height="114" rx="12" fill="#f1f5f9"/>
-  <path d="M198 212h244M272 166v114M366 166v114M198 250l244-42" stroke="#e2e8f0" stroke-width="2"/>
-  <!-- Map Pins -->
-  <g transform="translate(262,188)">
-    <path d="M14 0C6.27 0 0 6.27 0 14c0 10.5 14 24 14 24s14-13.5 14-24C28 6.27 21.73 0 14 0z" fill="#1e40af"/>
-    <circle cx="14" cy="13" r="5.5" fill="#ffffff"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 490" width="640" height="490" fill="none" role="img" aria-label="Calm civic illustration showing community issue map, live resolution tracking, and animal welfare care">
+  <rect width="640" height="490" rx="28" fill="#EEF3EE"/>
+  <circle cx="528" cy="96" r="56" fill="#D5ECE6" opacity="0.85"/>
+  <circle cx="102" cy="402" r="74" fill="#E0EDE6" opacity="0.9"/>
+
+  <!-- Subtle architectural horizon -->
+  <rect x="64" y="220" width="66" height="162" rx="10" fill="#DDE6E1"/>
+  <rect x="142" y="178" width="84" height="204" rx="10" fill="#CFE0D9"/>
+  <rect x="416" y="190" width="76" height="192" rx="10" fill="#DDE6E1"/>
+  <rect x="504" y="228" width="72" height="154" rx="10" fill="#CFE0D9"/>
+  <rect x="42" y="378" width="556" height="12" rx="6" fill="#B8C9C3"/>
+
+  <!-- Central Civic Map Card -->
+  <rect x="166" y="88" width="308" height="270" rx="20" fill="#FFFFFF" stroke="#123C3A" stroke-opacity="0.1" stroke-width="1.5"/>
+  <rect x="166" y="88" width="308" height="46" rx="20" fill="#123C3A"/>
+  <rect x="166" y="114" width="308" height="20" fill="#123C3A"/>
+  <circle cx="192" cy="111" r="5" fill="#8DDDD0"/>
+  <circle cx="209" cy="111" r="5" fill="#FFFFFF" opacity="0.35"/>
+  <rect x="228" y="106" width="122" height="10" rx="5" fill="#FFFFFF" opacity="0.22"/>
+  <rect x="404" y="104" width="48" height="14" rx="7" fill="#187C68"/>
+
+  <!-- Calm cartographic grid -->
+  <rect x="188" y="154" width="264" height="126" rx="14" fill="#F4F6F1" stroke="#123C3A" stroke-opacity="0.06"/>
+  <path d="M188 206h264M266 154v126M368 154v126" stroke="#DCE3DC" stroke-width="1.5"/>
+  <path d="M188 250C244 234 294 218 352 198C392 184 422 182 452 190" stroke="#8DDDD0" stroke-width="10" stroke-linecap="round" opacity="0.5"/>
+  <path d="M188 250C244 234 294 218 352 198C392 184 422 182 452 190" stroke="#FFFFFF" stroke-width="1.5" stroke-dasharray="6 6"/>
+
+  <!-- Pin 1: Location Issue -->
+  <g transform="translate(254,174)">
+    <ellipse cx="14" cy="40" rx="9" ry="3.5" fill="#123C3A" opacity="0.14"/>
+    <path d="M14 0C6.3 0 0 6.3 0 14c0 10.2 14 24 14 24s14-13.8 14-24C28 6.3 21.7 0 14 0z" fill="#123C3A"/>
+    <circle cx="14" cy="13.5" r="5" fill="#8DDDD0"/>
   </g>
-  <g transform="translate(348,204)">
-    <path d="M12 0C5.37 0 0 5.37 0 12c0 9 12 20 12 20s12-11 12-20C24 5.37 18.63 0 12 0z" fill="#16a34a"/>
-    <circle cx="12" cy="11" r="4.5" fill="#ffffff"/>
+
+  <!-- Pin 2: Animal Care -->
+  <g transform="translate(352,192)">
+    <ellipse cx="12" cy="34" rx="8" ry="3" fill="#187C68" opacity="0.18"/>
+    <path d="M12 0C5.4 0 0 5.4 0 12c0 8.8 12 20 12 20s12-11.2 12-20C24 5.4 18.6 0 12 0z" fill="#187C68"/>
+    <circle cx="12" cy="11.5" r="4.5" fill="#FFFFFF"/>
   </g>
-  <!-- Status progress row -->
-  <rect x="198" y="298" width="76" height="12" rx="6" fill="#dbeafe"/>
-  <rect x="198" y="318" width="128" height="10" rx="5" fill="#e2e8f0"/>
-  <rect x="348" y="298" width="94" height="30" rx="15" fill="#dcfce7"/>
-  <circle cx="366" cy="313" r="6" fill="#16a34a"/>
-  <rect x="380" y="309" width="46" height="8" rx="4" fill="#16a34a" opacity="0.75"/>
-  <!-- Floating badge left: Animal Care -->
-  <g transform="translate(66,246)">
-    <rect width="142" height="72" rx="14" fill="#ffffff" stroke="#e2e8f0" stroke-width="2"/>
-    <rect x="14" y="16" width="40" height="40" rx="10" fill="#f0fdf4"/>
-    <path d="M34 45c-4.5-3.2-9-6.6-9-11a5 5 0 0 1 9-3 5 5 0 0 1 9 3c0 4.4-4.5 7.8-9 11z" fill="#16a34a"/>
-    <rect x="64" y="23" width="60" height="10" rx="5" fill="#0f172a" opacity="0.82"/>
-    <rect x="64" y="40" width="46" height="8" rx="4" fill="#94a3b8"/>
+
+  <!-- Card Footer Status Row -->
+  <rect x="188" y="300" width="96" height="11" rx="5.5" fill="#123C3A" opacity="0.14"/>
+  <rect x="188" y="320" width="142" height="10" rx="5" fill="#E3E8E2"/>
+  <rect x="360" y="298" width="92" height="32" rx="16" fill="#E6F5F0" stroke="#187C68" stroke-opacity="0.22"/>
+  <circle cx="378" cy="314" r="5" fill="#187C68"/>
+  <rect x="390" y="310" width="46" height="8" rx="4" fill="#187C68" opacity="0.72"/>
+
+  <!-- Left Floating Metric Card -->
+  <g transform="translate(46,246)">
+    <rect width="148" height="76" rx="16" fill="#FFFFFF" stroke="#123C3A" stroke-opacity="0.09" stroke-width="1.5"/>
+    <rect x="14" y="18" width="40" height="40" rx="12" fill="#E6F5F0"/>
+    <path d="M34 45.5c-4.4-3-8.5-6.2-8.5-10.3a4.7 4.7 0 0 1 8.5-2.8 4.7 4.7 0 0 1 8.5 2.8c0 4.1-4.1 7.3-8.5 10.3z" fill="#187C68"/>
+    <rect x="64" y="24" width="66" height="9" rx="4.5" fill="#123C3A" opacity="0.8"/>
+    <rect x="64" y="42" width="48" height="8" rx="4" fill="#CBD5D1"/>
   </g>
-  <!-- Floating badge right: Civic Resolved -->
-  <g transform="translate(432,140)">
-    <rect width="148" height="72" rx="14" fill="#ffffff" stroke="#e2e8f0" stroke-width="2"/>
-    <rect x="14" y="16" width="40" height="40" rx="10" fill="#eff6ff"/>
-    <path d="M26 36l5.5 5.5L42.5 30.5" stroke="#1e40af" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-    <rect x="64" y="23" width="66" height="10" rx="5" fill="#0f172a" opacity="0.82"/>
-    <rect x="64" y="40" width="50" height="8" rx="4" fill="#94a3b8"/>
+
+  <!-- Right Floating Resolved Card -->
+  <g transform="translate(442,138)">
+    <rect width="154" height="76" rx="16" fill="#FFFFFF" stroke="#123C3A" stroke-opacity="0.09" stroke-width="1.5"/>
+    <rect x="14" y="18" width="40" height="40" rx="12" fill="#EDF4F3"/>
+    <path d="M26 38.5l5.2 5.2L42.5 32.4" stroke="#123C3A" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="64" y="24" width="70" height="9" rx="4.5" fill="#123C3A" opacity="0.8"/>
+    <rect x="64" y="42" width="52" height="8" rx="4" fill="#CBD5D1"/>
   </g>
-  <!-- Subtle Park Tree -->
-  <rect x="498" y="330" width="8" height="36" rx="4" fill="#64748b"/>
-  <circle cx="502" cy="316" r="22" fill="#86efac"/>
-  <circle cx="486" cy="324" r="14" fill="#4ade80" opacity="0.8"/>
-  <!-- Streetlight -->
-  <rect x="116" y="302" width="6" height="64" rx="3" fill="#475569"/>
-  <path d="M119 304h22" stroke="#475569" stroke-width="5" stroke-linecap="round"/>
-  <circle cx="141" cy="308" r="6" fill="#fde047"/>
+
+  <!-- Park Tree -->
+  <rect x="514" y="340" width="7" height="38" rx="3.5" fill="#52636A" opacity="0.55"/>
+  <circle cx="518" cy="322" r="24" fill="#8DDDD0" opacity="0.85"/>
+  <circle cx="502" cy="332" r="15" fill="#187C68" opacity="0.35"/>
+
+  <!-- Civic Streetlight -->
+  <rect x="108" y="314" width="5" height="64" rx="2.5" fill="#52636A" opacity="0.65"/>
+  <path d="M110 316h24" stroke="#52636A" stroke-width="4.5" stroke-linecap="round" opacity="0.7"/>
+  <circle cx="134" cy="320" r="6" fill="#F2CF7E"/>
 </svg>

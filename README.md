@@ -101,7 +101,7 @@ civic-plus/
     │   ├── reports.html              # Search, filter, date range & pagination
     │   ├── report-details.html       # Evidence photo, status workflow & audit timeline
     │   └── messages.html             # Stored contact messages
-    ├── css/                          # style.css, forms.css, admin.css, responsive.css
+    ├── css/                          # styles.css, forms.css, admin.css, responsive.css
     ├── js/                           # api.js (central config), main.js, validation.js,
     │                                 # animal-report.js, location-report.js, tracking.js,
     │                                 # contact.js, admin.js

@@ -103,6 +103,33 @@
       };
       reader.readAsDataURL(file);
     });
+
+    if (dropzone) {
+      ["dragenter", "dragover"].forEach(evt => {
+        dropzone.addEventListener(evt, (e) => {
+          e.preventDefault();
+          dropzone.classList.add("is-dragover");
+        });
+      });
+      ["dragleave", "drop"].forEach(evt => {
+        dropzone.addEventListener(evt, (e) => {
+          e.preventDefault();
+          dropzone.classList.remove("is-dragover");
+        });
+      });
+      dropzone.addEventListener("drop", (e) => {
+        const files = e.dataTransfer && e.dataTransfer.files;
+        if (!files || !files.length) return;
+        try {
+          const dt = new DataTransfer();
+          dt.items.add(files[0]);
+          input.files = dt.files;
+        } catch {
+          return;
+        }
+        input.dispatchEvent(new Event("change", { bubbles: true }));
+      });
+    }
   }
 
   window.CivicValidation = {

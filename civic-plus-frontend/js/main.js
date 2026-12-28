@@ -1,7 +1,10 @@
 /**
- * Civic Plus - Shared UI Utilities, Navigation, Notifications & Home Data
+ * Civic Plus — Shared UI Utilities, Navigation, Scroll Reveal & Home Data
  */
 (function () {
+  const prefersReducedMotion = () =>
+    window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
   function escapeHtml(value) {
     if (value === null || value === undefined) return "";
     return String(value)
@@ -83,14 +86,106 @@
     container.innerHTML = `<div class="alert alert-${escapeHtml(type)}" role="alert"><span>${escapeHtml(message)}</span></div>`;
   }
 
+  function openImageModal(src, altText = "Preview image") {
+    if (!src) return;
+    const overlay = document.createElement("div");
+    overlay.className = "modal-overlay";
+    overlay.setAttribute("role", "dialog");
+    overlay.setAttribute("aria-modal", "true");
+    overlay.setAttribute("aria-label", altText);
+    overlay.innerHTML = `
+      <div class="modal-content">
+        <button type="button" class="modal-close" aria-label="Close image preview">&times;</button>
+        <img src="${escapeHtml(src)}" alt="${escapeHtml(altText)}">
+      </div>`;
+    const close = () => {
+      document.removeEventListener("keydown", onKey);
+      overlay.remove();
+    };
+    const onKey = (e) => {
+      if (e.key === "Escape") close();
+    };
+    overlay.addEventListener("click", (e) => {
+      if (e.target === overlay || e.target.classList.contains("modal-close")) close();
+    });
+    document.addEventListener("keydown", onKey);
+    document.body.appendChild(overlay);
+  }
+
+  function animateCountUp(el, targetValue, duration = 650) {
+    if (!el) return;
+    const end = Math.max(0, Number(targetValue) || 0);
+    if (prefersReducedMotion() || end === 0) {
+      el.textContent = String(end);
+      return;
+    }
+    const startTime = performance.now();
+    function tick(now) {
+      const progress = Math.min((now - startTime) / duration, 1);
+      const eased = 1 - Math.pow(1 - progress, 3);
+      el.textContent = String(Math.round(end * eased));
+      if (progress < 1) {
+        requestAnimationFrame(tick);
+      } else {
+        el.textContent = String(end);
+      }
+    }
+    requestAnimationFrame(tick);
+  }
+
   function setupMobileNav() {
     const toggle = document.getElementById("navToggle");
     const links = document.getElementById("navLinks");
+    const navbar = document.querySelector(".navbar");
+
+    if (navbar) {
+      const onScroll = () => navbar.classList.toggle("is-scrolled", window.scrollY > 12);
+      onScroll();
+      window.addEventListener("scroll", onScroll, { passive: true });
+    }
+
     if (!toggle || !links) return;
     toggle.addEventListener("click", () => {
       const open = links.classList.toggle("open");
       toggle.setAttribute("aria-expanded", String(open));
     });
+  }
+
+  function setupScrollReveal(scope = document) {
+    const elements = scope.querySelectorAll("[data-reveal]");
+    if (!elements.length) return;
+
+    if (prefersReducedMotion() || !("IntersectionObserver" in window)) {
+      elements.forEach(el => el.classList.add("is-visible"));
+      return;
+    }
+
+    const observer = new IntersectionObserver((entries, obs) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("is-visible");
+          obs.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: "0px 0px -24px 0px" });
+
+    elements.forEach(el => observer.observe(el));
+  }
+
+  function renderRecentSkeletons(container) {
+    container.innerHTML = [1, 2, 3].map(() => `
+      <div class="card recent-report-card" aria-hidden="true">
+        <div class="recent-report-top">
+          <span class="skeleton" style="width:96px;height:22px;border-radius:999px;"></span>
+          <span class="skeleton" style="width:74px;height:22px;border-radius:999px;"></span>
+        </div>
+        <div class="skeleton skeleton-line mid" style="height:18px;margin-top:0.35rem;"></div>
+        <div class="skeleton skeleton-line short"></div>
+        <div class="recent-report-meta" style="border-top-color:var(--border);">
+          <span class="skeleton" style="width:78px;height:12px;"></span>
+          <span class="skeleton" style="width:86px;height:12px;"></span>
+        </div>
+      </div>`).join("");
   }
 
   async function loadHomePageData() {
@@ -103,19 +198,27 @@
 
     if (!statTotal && !recentContainer) return;
 
+    const statEls = [statTotal, statPending, statProgress, statResolved].filter(Boolean);
+    statEls.forEach(el => el.classList.add("skeleton", "skeleton-stat"));
+
+    if (recentContainer) {
+      renderRecentSkeletons(recentContainer);
+    }
+
     try {
       const statsRes = await CivicApi.get("/reports/statistics");
       const stats = statsRes.data || {};
-      if (statTotal) statTotal.textContent = stats.totalReports ?? 0;
-      if (statPending) statPending.textContent = stats.pendingReports ?? 0;
-      if (statProgress) statProgress.textContent = stats.inProgressReports ?? 0;
-      if (statResolved) statResolved.textContent = stats.resolvedReports ?? 0;
+      statEls.forEach(el => el.classList.remove("skeleton", "skeleton-stat"));
+      animateCountUp(statTotal, stats.totalReports ?? 0);
+      animateCountUp(statPending, stats.pendingReports ?? 0);
+      animateCountUp(statProgress, stats.inProgressReports ?? 0);
+      animateCountUp(statResolved, stats.resolvedReports ?? 0);
       if (statsNotice) statsNotice.innerHTML = "";
     } catch (err) {
-      if (statTotal) statTotal.textContent = "—";
-      if (statPending) statPending.textContent = "—";
-      if (statProgress) statProgress.textContent = "—";
-      if (statResolved) statResolved.textContent = "—";
+      statEls.forEach(el => {
+        el.classList.remove("skeleton", "skeleton-stat");
+        el.textContent = "—";
+      });
       renderAlert(statsNotice, err.message, "warning");
     }
 
@@ -131,8 +234,8 @@
             </div>`;
           return;
         }
-        recentContainer.innerHTML = items.map(item => `
-          <article class="card card-hover recent-report-card">
+        recentContainer.innerHTML = items.map((item, idx) => `
+          <article class="card card-hover recent-report-card" data-reveal style="--reveal-delay:${idx * 65}ms;">
             <div class="recent-report-top">
               ${typeBadgeHtml(item.reportType)}
               ${statusBadgeHtml(item.status)}
@@ -141,10 +244,11 @@
             <p class="report-id-mono">${escapeHtml(item.reportId)}</p>
             <div class="recent-report-meta">
               <span>${escapeHtml(formatShortDate(item.createdAt))}</span>
-              <a href="track-report.html?id=${encodeURIComponent(item.reportId)}" style="color: var(--primary); font-weight: 600;">Track Status &rarr;</a>
+              <a href="track-report.html?id=${encodeURIComponent(item.reportId)}">Track Status &rarr;</a>
             </div>
           </article>
         `).join("");
+        setupScrollReveal(recentContainer);
       } catch (err) {
         recentContainer.innerHTML = `
           <div class="empty-state">
@@ -163,7 +267,7 @@
 
     if (!mapEl) return null;
     if (typeof L === "undefined") {
-      mapEl.innerHTML = `<div style="display:flex;align-items:center;justify-content:center;height:100%;padding:1rem;text-align:center;color:#64748b;font-size:0.9rem;">Interactive map requires internet access to load OpenStreetMap tiles. You can still enter the full address manually below.</div>`;
+      mapEl.innerHTML = `<div style="display:flex;align-items:center;justify-content:center;height:100%;padding:1rem;text-align:center;color:#52636A;font-size:0.9rem;">Interactive map requires internet access to load OpenStreetMap tiles. You can still enter the full address manually below.</div>`;
       return null;
     }
 
@@ -227,6 +331,7 @@
 
   document.addEventListener("DOMContentLoaded", () => {
     setupMobileNav();
+    setupScrollReveal();
     const yearEl = document.getElementById("footerYear");
     if (yearEl) yearEl.textContent = new Date().getFullYear();
     loadHomePageData();
@@ -241,6 +346,7 @@
     typeBadgeHtml,
     showToast,
     renderAlert,
+    openImageModal,
     initLeafletPicker
   };
 })();

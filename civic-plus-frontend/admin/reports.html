@@ -6,8 +6,8 @@
   <title>Manage Reports — Civic Plus Admin</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../css/style.css">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/styles.css">
   <link rel="stylesheet" href="../css/forms.css">
   <link rel="stylesheet" href="../css/admin.css">
   <link rel="stylesheet" href="../css/responsive.css">
@@ -79,6 +79,14 @@
 
       <main class="admin-content">
         <div id="reportsAlert"></div>
+
+        <div class="filter-pills" role="group" aria-label="Quick status filter">
+          <button type="button" class="filter-pill active" data-status-pill="">All</button>
+          <button type="button" class="filter-pill" data-status-pill="PENDING">Pending</button>
+          <button type="button" class="filter-pill" data-status-pill="IN_PROGRESS">In Progress</button>
+          <button type="button" class="filter-pill" data-status-pill="RESOLVED">Resolved</button>
+          <button type="button" class="filter-pill" data-status-pill="REJECTED">Rejected</button>
+        </div>
 
         <form class="filters-bar" id="filtersForm">
           <div>
