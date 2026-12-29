@@ -35,14 +35,17 @@
   --text-secondary: #52636A;
   --text-muted: #6C7C82;
 
-  /* Lakeglass Frosted Surface Tokens */
-  --glass-bg: rgba(255, 255, 255, 0.78);
-  --glass-bg-strong: rgba(255, 255, 255, 0.92);
-  --glass-bg-soft: rgba(247, 248, 243, 0.84);
+  /* Lakeglass Frosted Surface Tokens (JheelRakshak Standard) */
+  --glass-bg: rgba(255, 255, 255, 0.72);
+  --glass-bg-hover: rgba(255, 255, 255, 0.85);
+  --glass-bg-strong: rgba(255, 255, 255, 0.82);
+  --glass-bg-soft: rgba(247, 248, 243, 0.80);
   --glass-border: rgba(18, 60, 58, 0.08);
-  --glass-border-highlight: rgba(255, 255, 255, 0.85);
-  --glass-blur: blur(18px) saturate(135%);
-  --glass-shadow: inset 0 1px rgba(255, 255, 255, 0.95), 0 4px 16px -4px rgba(18, 60, 58, 0.06), 0 14px 34px -14px rgba(18, 60, 58, 0.11);
+  --glass-border-highlight: rgba(255, 255, 255, 0.65);
+  --glass-border-hover: rgba(24, 124, 104, 0.22);
+  --glass-blur: blur(16px) saturate(140%);
+  --glass-shadow: 0 8px 32px rgba(18, 60, 58, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.85);
+  --glass-shadow-hover: 0 14px 38px rgba(18, 60, 58, 0.10), inset 0 1px 0 rgba(255, 255, 255, 0.94);
   --focus-ring: 0 0 0 3px rgba(141, 221, 208, 0.52);
 
   /* Hairline Borders */
@@ -202,10 +205,16 @@ code {
   padding: clamp(2.85rem, 5.8vw, 5.1rem) 0;
   position: relative;
   overflow: clip;
+  background:
+    radial-gradient(ellipse 48% 42% at 88% 18%, rgba(141, 221, 208, 0.20) 0%, transparent 72%),
+    radial-gradient(ellipse 42% 38% at 10% 82%, rgba(24, 124, 104, 0.09) 0%, transparent 70%);
 }
 
 .section-muted {
-  background-color: var(--surface-warm);
+  background:
+    radial-gradient(ellipse 52% 46% at 16% 24%, rgba(141, 221, 208, 0.24) 0%, transparent 72%),
+    radial-gradient(ellipse 46% 42% at 86% 78%, rgba(24, 124, 104, 0.10) 0%, transparent 72%),
+    var(--surface-warm);
   border-top: 1px solid var(--border);
   border-bottom: 1px solid var(--border);
 }
@@ -1052,33 +1061,32 @@ body.drawer-open {
 }
 
 .card {
-  background-color: var(--surface);
-  border: 1px solid var(--border);
+  background: var(--glass-bg);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--glass-border-highlight);
   border-radius: var(--radius-lg);
   padding: 1.75rem;
-  box-shadow: var(--shadow-xs);
-  transition: transform var(--transition-slow), box-shadow var(--transition-slow), border-color var(--transition-slow), background-color var(--transition);
+  box-shadow: var(--glass-shadow);
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.25s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .card-hover:hover {
-  transform: translateY(-5px);
-  box-shadow: var(--shadow-md);
-  border-color: rgba(24, 124, 104, 0.28);
+  transform: translateY(-2px);
+  background: var(--glass-bg-hover);
+  box-shadow: var(--glass-shadow-hover);
+  border-color: var(--glass-border-hover);
 }
 
 /* Signature Glass Bento Card with Specular Sheen Sweep */
 .cp-glass-card {
   position: relative;
   overflow: hidden;
-  background: linear-gradient(155deg, rgba(255, 255, 255, 0.86) 0%, rgba(255, 255, 255, 0.62) 100%);
-  backdrop-filter: blur(20px) saturate(1.35);
-  -webkit-backdrop-filter: blur(20px) saturate(1.35);
-  border: 1px solid rgba(255, 255, 255, 0.9);
-  box-shadow:
-    inset 0 1.5px rgba(255, 255, 255, 0.96),
-    inset 0 -1px rgba(24, 124, 104, 0.10),
-    0 2px 6px rgba(18, 60, 58, 0.05),
-    0 14px 32px -12px rgba(18, 60, 58, 0.12);
+  background: var(--glass-bg);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--glass-border-highlight);
+  box-shadow: var(--glass-shadow);
 }
 
 .cp-glass-card::before {
@@ -1086,8 +1094,8 @@ body.drawer-open {
   pointer-events: none;
   position: absolute;
   inset: 0 0 auto;
-  height: 46%;
-  background: linear-gradient(rgba(255, 255, 255, 0.62) 0%, rgba(255, 255, 255, 0.14) 45%, transparent 100%);
+  height: 44%;
+  background: linear-gradient(rgba(255, 255, 255, 0.42) 0%, rgba(255, 255, 255, 0.08) 48%, transparent 100%);
   border-radius: inherit;
 }
 
@@ -1097,21 +1105,17 @@ body.drawer-open {
   position: absolute;
   inset: -20% -65%;
   opacity: 0;
-  background: linear-gradient(115deg, transparent 36%, rgba(255, 255, 255, 0.55) 49%, rgba(141, 221, 208, 0.24) 55%, transparent 68%);
+  background: linear-gradient(115deg, transparent 36%, rgba(255, 255, 255, 0.48) 49%, rgba(141, 221, 208, 0.20) 55%, transparent 68%);
   transform: translateX(-65%);
   transition: transform 0.72s var(--ease), opacity 0.34s ease;
 }
 
 @media (hover: hover) and (pointer: fine) {
   .cp-glass-card:hover {
-    transform: translateY(-6px);
-    background: linear-gradient(155deg, rgba(255, 255, 255, 0.94) 0%, rgba(255, 255, 255, 0.72) 100%);
-    border-color: rgba(24, 124, 104, 0.38);
-    box-shadow:
-      inset 0 1.5px #FFFFFF,
-      inset 0 -1px rgba(24, 124, 104, 0.14),
-      0 18px 38px -12px rgba(18, 60, 58, 0.18),
-      0 30px 60px -24px rgba(24, 124, 104, 0.20);
+    transform: translateY(-2px);
+    background: var(--glass-bg-hover);
+    border-color: var(--glass-border-hover);
+    box-shadow: var(--glass-shadow-hover);
   }
   .cp-glass-card:hover::after {
     opacity: 1;
@@ -1195,7 +1199,7 @@ body.drawer-open {
 /* How It Works Step Cards */
 .step-card {
   padding: 1.75rem;
-  background-color: var(--surface);
+  background: var(--glass-bg);
 }
 
 .step-number {
@@ -1665,6 +1669,27 @@ body.drawer-open {
 .mb-2 { margin-bottom: 1rem; }
 .mb-3 { margin-bottom: 1.5rem; }
 
+/* Fallback for browsers without backdrop-filter */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .card,
+  .cp-glass-card,
+  .step-card,
+  .form-card,
+  .category-card,
+  .track-search-card,
+  .track-result-card,
+  .submission-success,
+  .admin-stat,
+  .chart-card,
+  .filters-bar,
+  .table-card,
+  .message-card,
+  .pagination-card,
+  .report-detail-layout .card {
+    background: rgba(255, 255, 255, 0.94);
+  }
+}
+
 /* Strict Accessibility: Reduced Motion */
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
@@ -1672,6 +1697,13 @@ body.drawer-open {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+  }
+  .card-hover:hover,
+  .cp-glass-card:hover,
+  .category-card:hover,
+  .admin-stat:hover,
+  .message-card:hover {
+    transform: none !important;
   }
   [data-reveal] {
     opacity: 1 !important;

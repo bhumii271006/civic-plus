@@ -316,9 +316,10 @@
 .admin-stat.stat-resolved::after { background: var(--accent); opacity: 0.95; }
 
 .admin-stat:hover {
-  transform: translateY(-3px);
-  border-color: rgba(24, 124, 104, 0.28);
-  box-shadow: var(--shadow-md);
+  transform: translateY(-2px);
+  background: var(--glass-bg-hover);
+  border-color: var(--glass-border-hover);
+  box-shadow: var(--glass-shadow-hover);
 }
 
 .admin-stat-head {
@@ -478,7 +479,7 @@
 
 /* Lakeglass Data Table Card */
 .table-card {
-  background: var(--glass-bg-strong);
+  background: var(--glass-bg);
   backdrop-filter: var(--glass-blur);
   -webkit-backdrop-filter: var(--glass-blur);
   border: 1px solid var(--glass-border-highlight);
@@ -565,7 +566,7 @@ table.data-table tbody tr:hover {
 }
 
 .report-detail-layout .card {
-  background: var(--glass-bg-strong);
+  background: var(--glass-bg);
   backdrop-filter: var(--glass-blur);
   -webkit-backdrop-filter: var(--glass-blur);
   border: 1px solid var(--glass-border-highlight);
@@ -639,19 +640,21 @@ table.data-table tbody tr:hover {
 }
 
 .message-card {
-  background: var(--glass-bg-strong);
+  background: var(--glass-bg);
   backdrop-filter: var(--glass-blur);
   -webkit-backdrop-filter: var(--glass-blur);
   border: 1px solid var(--glass-border-highlight);
   border-radius: 20px;
   padding: 1.35rem 1.5rem;
   box-shadow: var(--glass-shadow);
-  transition: transform var(--transition), box-shadow var(--transition);
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.25s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .message-card:hover {
   transform: translateY(-2px);
-  box-shadow: var(--shadow-md);
+  background: var(--glass-bg-hover);
+  border-color: var(--glass-border-hover);
+  box-shadow: var(--glass-shadow-hover);
 }
 
 .message-card-head {
@@ -665,7 +668,7 @@ table.data-table tbody tr:hover {
 }
 
 .pagination-card {
-  background: var(--glass-bg-strong);
+  background: var(--glass-bg);
   backdrop-filter: var(--glass-blur);
   -webkit-backdrop-filter: var(--glass-blur);
   border: 1px solid var(--glass-border-highlight);
