@@ -10,7 +10,7 @@
   <link rel="stylesheet" href="css/styles.css">
   <link rel="stylesheet" href="css/responsive.css">
 </head>
-<body>
+<body class="home-page">
   <header class="navbar">
     <div class="navbar-inner">
       <a href="index.html" class="brand">
@@ -20,75 +20,108 @@
       <div class="nav-actions">
         <a href="admin-login.html" class="nav-login-link">Admin Login</a>
         <a href="index.html#report-categories" class="nav-report-cta" data-magnetic>Report an Issue</a>
+        <button type="button" class="nav-menu-btn" id="drawerToggle" aria-label="Open navigation menu" aria-expanded="false" aria-controls="cpDrawer">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
+        </button>
       </div>
     </div>
   </header>
 
   <section class="page-header" data-hero-root>
-    <div class="cp-orb-field" aria-hidden="true"><div class="cp-orb cp-orb-1 cp-orb-dark"></div></div>
+    <div class="cp-orb-field" aria-hidden="true">
+      <div class="cp-orb cp-orb-1 cp-orb-dark"></div>
+      <div class="cp-orb cp-orb-2 cp-orb-dark"></div>
+    </div>
     <div class="container">
       <h1 data-split-words>About Civic Plus</h1>
-      <p data-hero>Your Voice. Your Community. Your Change. Learn how Civic Plus empowers residents and administrators to resolve everyday community issues transparently.</p>
+      <p data-hero>Your Voice. Your Community. Your Change. Built so residents and administrators can resolve everyday community issues transparently.</p>
     </div>
   </section>
 
-  <main class="section">
-    <div class="container stack-lg">
-      <section class="card cp-glass-card card-pad-lg" data-reveal>
-        <span class="section-eyebrow">What Is Civic Plus?</span>
-        <h2 style="margin-bottom:0.75rem;">A Unified Community Problem Reporting Platform</h2>
-        <p style="margin-bottom:0.85rem;">
-          Civic Plus is a full-stack civic-tech web application designed so citizens can quickly report two critical categories of everyday challenges: animal welfare emergencies and public infrastructure problems.
-        </p>
-        <p>
-          Every report submitted through Civic Plus is validated on the server, paired with photographic evidence and optional OpenStreetMap coordinates, saved persistently in MySQL 8, and assigned a unique tracking ID so citizens can monitor genuine progress instead of wondering whether their complaint was heard.
-        </p>
-      </section>
+  <main>
+    <!-- 1. Editorial 2-Column Overview directly on canvas -->
+    <section class="section">
+      <div class="container about-overview-split" data-reveal>
+        <div>
+          <span class="section-eyebrow">What Is Civic Plus?</span>
+          <h2 class="section-title-md">A Unified Community Problem Reporting Platform</h2>
+        </div>
+        <div class="about-overview-copy">
+          <p>
+            Civic Plus is a full-stack civic-tech platform designed so citizens can quickly report two critical categories of everyday challenges: animal welfare emergencies and public infrastructure problems.
+          </p>
+          <p>
+            Every report is validated on the server, paired with photographic evidence and optional OpenStreetMap coordinates, stored persistently in MySQL 8, and assigned a unique tracking ID so citizens can monitor real progress instead of wondering whether their complaint was heard.
+          </p>
+        </div>
+      </div>
+    </section>
 
-      <section class="grid-2" data-stagger>
-        <article class="card cp-glass-card">
-          <div class="icon-box icon-box-blue mb-2">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg>
-          </div>
-          <h3 style="margin-bottom:0.5rem;">Our Mission</h3>
-          <p>To make reporting neighborhood issues effortless, transparent, and accountable by connecting citizens directly with administrators through clear status tracking and verifiable evidence.</p>
-        </article>
-        <article class="card cp-glass-card">
-          <div class="icon-box icon-box-green mb-2">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
-          </div>
-          <h3 style="margin-bottom:0.5rem;">Our Vision</h3>
-          <p>Safer streets, responsive public maintenance, and compassionate care for animals in every community—supported by clean, accessible, privacy-respecting technology.</p>
-        </article>
-      </section>
-
-      <section>
-        <h2 style="margin-bottom:1.25rem;">Why Civic Plus Was Created &amp; Problems It Addresses</h2>
-        <div class="grid-3" data-stagger>
-          <article class="card card-hover">
-            <h3 style="font-size:1.05rem;margin-bottom:0.45rem;">Unrecorded Complaints</h3>
-            <p>Verbal complaints and social media posts are often lost. Civic Plus stores every submission permanently with timestamps and status audit history.</p>
+    <!-- 2. Mission & Vision — Refined Editorial Glass Pair -->
+    <section class="section section-muted">
+      <div class="container">
+        <div class="grid-2" data-stagger>
+          <article class="card cp-glass-card about-pillar-card">
+            <div class="editorial-icon-badge" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 8v4l3 3"/></svg>
+            </div>
+            <h3>Our Mission</h3>
+            <p>To make reporting neighborhood issues effortless, transparent, and accountable by connecting citizens directly with administrators through clear status tracking and verifiable evidence.</p>
           </article>
-          <article class="card">
-            <h3 style="font-size:1.05rem;margin-bottom:0.45rem;">Missing Location Evidence</h3>
+          <article class="card cp-glass-card about-pillar-card">
+            <div class="editorial-icon-badge" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+            </div>
+            <h3>Our Vision</h3>
+            <p>Safer streets, responsive public maintenance, and compassionate care for animals in every community — supported by clean, accessible, privacy-respecting technology.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Why Civic Plus Was Created — 3-Col Hairline Editorial Grid -->
+    <section class="section">
+      <div class="container">
+        <div class="section-header section-header-left" data-reveal>
+          <span class="section-eyebrow">Why It Was Built</span>
+          <h2>Problems Civic Plus Addresses</h2>
+        </div>
+        <div class="steps-rail steps-rail-3" data-stagger>
+          <article class="step-item">
+            <span class="step-numeral">01</span>
+            <h3>Unrecorded Complaints</h3>
+            <p>Verbal complaints and social media posts are easily lost. Civic Plus stores every submission permanently with timestamps and status audit history.</p>
+          </article>
+          <article class="step-item">
+            <span class="step-numeral">02</span>
+            <h3>Missing Location Evidence</h3>
             <p>Vague descriptions delay rescue or repair teams. Required photographs and interactive Leaflet map coordinates pinpoint the exact site.</p>
           </article>
-          <article class="card">
-            <h3 style="font-size:1.05rem;margin-bottom:0.45rem;">Zero Visibility After Reporting</h3>
-            <p>Citizens rarely learn what happened to their report. Unique Report IDs provide real-time status tracking without exposing personal phone numbers or emails.</p>
+          <article class="step-item">
+            <span class="step-numeral">03</span>
+            <h3>Zero Visibility After Reporting</h3>
+            <p>Citizens rarely learn what happened to their report. Unique Report IDs provide live status tracking without exposing personal phone numbers or emails.</p>
           </article>
         </div>
-      </section>
+      </div>
+    </section>
 
-      <section class="card cp-glass-card card-pad-lg card-accent-soft" data-reveal>
-        <h2 style="margin-bottom:0.5rem;">Ready to Make a Difference?</h2>
-        <p style="max-width:560px;margin:0 auto 1.35rem;">Spot an injured animal or a hazardous road condition? Report it now in under two minutes.</p>
-        <div class="hero-actions" style="justify-content:center;">
-          <a href="animal-issues.html" class="btn btn-secondary">Report Animal Issue</a>
-          <a href="location-issues.html" class="btn btn-primary">Report Location Issue</a>
+    <!-- 4. Grounded Deep-Teal CTA Banner -->
+    <section class="section about-cta-section">
+      <div class="container">
+        <div class="cta-banner-dark" data-reveal>
+          <div class="cta-banner-glow" aria-hidden="true"></div>
+          <div class="cta-banner-inner">
+            <h2>Ready to Make a Difference?</h2>
+            <p>Spot an injured animal or a hazardous road condition? Report it in under two minutes.</p>
+            <div class="hero-actions">
+              <a href="animal-issues.html" class="btn btn-secondary btn-lg" data-magnetic>Report Animal Issue <span class="btn-arrow" aria-hidden="true">&rarr;</span></a>
+              <a href="location-issues.html" class="btn btn-frosted btn-lg" data-magnetic>Report Location Issue</a>
+            </div>
+          </div>
         </div>
-      </section>
-    </div>
+      </div>
+    </section>
   </main>
 
   <footer class="footer footer-compact">

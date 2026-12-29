@@ -174,11 +174,12 @@
     const closeIcon = isHomePage
       ? `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>`
       : PANEL_LEFT_ICON;
+    const reportHref = current === "index.html" ? "#report-categories" : "index.html#report-categories";
     const footerHtml = isHomePage
       ? `
         <div class="cp-drawer-footer">
           <a href="admin-login.html" class="btn btn-outline">Admin Login</a>
-          <a href="#report-categories" class="btn btn-secondary" data-drawer-close-link>Report an Issue &rarr;</a>
+          <a href="${reportHref}" class="btn btn-secondary" data-drawer-close-link>Report an Issue &rarr;</a>
         </div>`
       : "";
 

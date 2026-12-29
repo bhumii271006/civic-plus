@@ -10,6 +10,7 @@
 
 @media (max-width: 1024px) {
   .about-split,
+  .about-overview-split,
   .admin-charts-grid,
   .report-detail-layout {
     grid-template-columns: 1fr;
@@ -211,6 +212,7 @@
 
   .grid-2,
   .grid-3,
+  .steps-rail-3,
   .form-grid,
   .detail-grid,
   .coords-row,
@@ -266,6 +268,19 @@
 
   .admin-stats-grid {
     grid-template-columns: 1fr;
+  }
+
+  .cta-banner-inner .hero-actions {
+    max-width: 340px;
+    margin-left: auto;
+    margin-right: auto;
+    flex-direction: column;
+    gap: 0.7rem;
+  }
+
+  .cta-banner-inner .hero-actions .btn {
+    width: 100%;
+    min-height: 48px;
   }
 
   .hero-actions {
