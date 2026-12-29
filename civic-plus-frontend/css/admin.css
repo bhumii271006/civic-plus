@@ -9,9 +9,11 @@
   display: grid;
   grid-template-columns: 264px minmax(0, 1fr);
   background:
-    radial-gradient(ellipse 60% 45% at 85% 0%, rgba(141, 221, 208, 0.22) 0%, transparent 70%),
-    radial-gradient(ellipse 50% 40% at 10% 100%, rgba(24, 124, 104, 0.08) 0%, transparent 70%),
+    radial-gradient(ellipse 46% 52% at 86% 10%, rgba(141, 221, 208, 0.38) 0%, transparent 66%),
+    radial-gradient(ellipse 44% 48% at 22% 86%, rgba(24, 124, 104, 0.20) 0%, transparent 66%),
+    radial-gradient(ellipse 38% 36% at 52% 48%, rgba(244, 231, 204, 0.36) 0%, transparent 68%),
     var(--background);
+  background-attachment: fixed;
   transition: grid-template-columns 0.34s var(--ease);
 }
 
@@ -299,6 +301,21 @@
   transition: transform var(--transition), box-shadow var(--transition), border-color var(--transition);
 }
 
+.admin-stat::before {
+  content: "";
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(120deg, rgba(255, 255, 255, 0.45) 0%, rgba(255, 255, 255, 0) 40%);
+  z-index: 0;
+}
+
+.admin-stat > * {
+  position: relative;
+  z-index: 1;
+}
+
 .admin-stat::after {
   content: "";
   position: absolute;
@@ -383,7 +400,9 @@
 }
 
 .chart-card {
-  background: var(--glass-bg);
+  position: relative;
+  overflow: hidden;
+  background: var(--glass-bg-readable);
   backdrop-filter: var(--glass-blur);
   -webkit-backdrop-filter: var(--glass-blur);
   border: 1px solid var(--glass-border-highlight);
@@ -479,7 +498,8 @@
 
 /* Lakeglass Data Table Card */
 .table-card {
-  background: var(--glass-bg);
+  position: relative;
+  background: var(--glass-bg-readable);
   backdrop-filter: var(--glass-blur);
   -webkit-backdrop-filter: var(--glass-blur);
   border: 1px solid var(--glass-border-highlight);
@@ -566,7 +586,7 @@ table.data-table tbody tr:hover {
 }
 
 .report-detail-layout .card {
-  background: var(--glass-bg);
+  background: var(--glass-bg-readable);
   backdrop-filter: var(--glass-blur);
   -webkit-backdrop-filter: var(--glass-blur);
   border: 1px solid var(--glass-border-highlight);

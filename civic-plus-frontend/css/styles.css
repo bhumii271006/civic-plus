@@ -35,17 +35,26 @@
   --text-secondary: #52636A;
   --text-muted: #6C7C82;
 
-  /* Lakeglass Frosted Surface Tokens (JheelRakshak Standard) */
-  --glass-bg: rgba(255, 255, 255, 0.72);
-  --glass-bg-hover: rgba(255, 255, 255, 0.85);
-  --glass-bg-strong: rgba(255, 255, 255, 0.82);
-  --glass-bg-soft: rgba(247, 248, 243, 0.80);
+  /* True Glossy Lakeglass Tokens (Diagonal Sheen + Specular Rim) */
+  --glass-bg: linear-gradient(135deg, rgba(255, 255, 255, 0.58) 0%, rgba(255, 255, 255, 0.36) 100%);
+  --glass-bg-hover: linear-gradient(135deg, rgba(255, 255, 255, 0.72) 0%, rgba(255, 255, 255, 0.50) 100%);
+  --glass-bg-readable: linear-gradient(135deg, rgba(255, 255, 255, 0.64) 0%, rgba(255, 255, 255, 0.52) 100%);
+  --glass-bg-strong: linear-gradient(135deg, rgba(255, 255, 255, 0.76) 0%, rgba(255, 255, 255, 0.62) 100%);
+  --glass-bg-soft: rgba(247, 248, 243, 0.76);
   --glass-border: rgba(18, 60, 58, 0.08);
-  --glass-border-highlight: rgba(255, 255, 255, 0.65);
-  --glass-border-hover: rgba(24, 124, 104, 0.22);
-  --glass-blur: blur(16px) saturate(140%);
-  --glass-shadow: 0 8px 32px rgba(18, 60, 58, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.85);
-  --glass-shadow-hover: 0 14px 38px rgba(18, 60, 58, 0.10), inset 0 1px 0 rgba(255, 255, 255, 0.94);
+  --glass-border-highlight: rgba(255, 255, 255, 0.85);
+  --glass-border-hover: rgba(24, 124, 104, 0.32);
+  --glass-blur: blur(20px) saturate(160%);
+  --glass-shadow:
+    0 12px 36px rgba(18, 60, 58, 0.08),
+    0 2px 6px rgba(18, 60, 58, 0.04),
+    inset 0 1px 1px rgba(255, 255, 255, 0.95),
+    inset 0 -1px 1px rgba(18, 60, 58, 0.04);
+  --glass-shadow-hover:
+    0 18px 44px rgba(18, 60, 58, 0.13),
+    0 4px 12px rgba(24, 124, 104, 0.08),
+    inset 0 1px 1px #FFFFFF,
+    inset 0 -1px 1px rgba(18, 60, 58, 0.05);
   --focus-ring: 0 0 0 3px rgba(141, 221, 208, 0.52);
 
   /* Hairline Borders */
@@ -206,17 +215,19 @@ code {
   position: relative;
   overflow: clip;
   background:
-    radial-gradient(ellipse 48% 42% at 88% 18%, rgba(141, 221, 208, 0.20) 0%, transparent 72%),
-    radial-gradient(ellipse 42% 38% at 10% 82%, rgba(24, 124, 104, 0.09) 0%, transparent 70%);
+    radial-gradient(ellipse 46% 52% at 14% 22%, rgba(141, 221, 208, 0.36) 0%, transparent 68%),
+    radial-gradient(ellipse 44% 50% at 88% 76%, rgba(24, 124, 104, 0.20) 0%, transparent 66%),
+    radial-gradient(ellipse 38% 36% at 72% 18%, rgba(244, 231, 204, 0.42) 0%, transparent 68%);
 }
 
 .section-muted {
   background:
-    radial-gradient(ellipse 52% 46% at 16% 24%, rgba(141, 221, 208, 0.24) 0%, transparent 72%),
-    radial-gradient(ellipse 46% 42% at 86% 78%, rgba(24, 124, 104, 0.10) 0%, transparent 72%),
-    var(--surface-warm);
-  border-top: 1px solid var(--border);
-  border-bottom: 1px solid var(--border);
+    radial-gradient(ellipse 48% 54% at 84% 24%, rgba(141, 221, 208, 0.38) 0%, transparent 68%),
+    radial-gradient(ellipse 46% 50% at 16% 80%, rgba(24, 124, 104, 0.19) 0%, transparent 68%),
+    radial-gradient(ellipse 36% 34% at 48% 12%, rgba(244, 231, 204, 0.38) 0%, transparent 70%),
+    #EFF2EC;
+  border-top: 1px solid rgba(255, 255, 255, 0.72);
+  border-bottom: 1px solid rgba(18, 60, 58, 0.08);
 }
 
 .section-header {
@@ -1061,6 +1072,8 @@ body.drawer-open {
 }
 
 .card {
+  position: relative;
+  overflow: hidden;
   background: var(--glass-bg);
   backdrop-filter: var(--glass-blur);
   -webkit-backdrop-filter: var(--glass-blur);
@@ -1068,7 +1081,22 @@ body.drawer-open {
   border-radius: var(--radius-lg);
   padding: 1.75rem;
   box-shadow: var(--glass-shadow);
-  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s cubic-bezier(0.22, 1, 0.36, 1), background 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.card::before {
+  content: "";
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(120deg, rgba(255, 255, 255, 0.45) 0%, rgba(255, 255, 255, 0) 40%);
+  z-index: 0;
+}
+
+.card > * {
+  position: relative;
+  z-index: 1;
 }
 
 .card-hover:hover {
@@ -1093,10 +1121,10 @@ body.drawer-open {
   content: "";
   pointer-events: none;
   position: absolute;
-  inset: 0 0 auto;
-  height: 44%;
-  background: linear-gradient(rgba(255, 255, 255, 0.42) 0%, rgba(255, 255, 255, 0.08) 48%, transparent 100%);
+  inset: 0;
   border-radius: inherit;
+  background: linear-gradient(120deg, rgba(255, 255, 255, 0.45) 0%, rgba(255, 255, 255, 0) 40%);
+  z-index: 0;
 }
 
 .cp-glass-card::after {

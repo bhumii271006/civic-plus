@@ -10,6 +10,8 @@
 }
 
 .category-card {
+  position: relative;
+  overflow: hidden;
   background: var(--glass-bg);
   backdrop-filter: var(--glass-blur);
   -webkit-backdrop-filter: var(--glass-blur);
@@ -22,7 +24,22 @@
   text-align: left;
   cursor: pointer;
   box-shadow: var(--glass-shadow);
-  transition: border-color var(--transition), background-color var(--transition), transform var(--transition), box-shadow var(--transition);
+  transition: border-color 0.25s cubic-bezier(0.22, 1, 0.36, 1), background 0.25s cubic-bezier(0.22, 1, 0.36, 1), transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.category-card::before {
+  content: "";
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(120deg, rgba(255, 255, 255, 0.45) 0%, rgba(255, 255, 255, 0) 40%);
+  z-index: 0;
+}
+
+.category-card > * {
+  position: relative;
+  z-index: 1;
 }
 
 .category-card:hover {
@@ -64,7 +81,9 @@
 }
 
 .form-card {
-  background: var(--glass-bg);
+  position: relative;
+  overflow: hidden;
+  background: var(--glass-bg-readable);
   backdrop-filter: var(--glass-blur);
   -webkit-backdrop-filter: var(--glass-blur);
   border: 1px solid var(--glass-border-highlight);
@@ -359,7 +378,7 @@ textarea.form-control {
   margin: 0 auto;
   padding: clamp(1.4rem, 3vw, 2.15rem);
   border-radius: 24px;
-  background: var(--glass-bg);
+  background: var(--glass-bg-readable);
   backdrop-filter: var(--glass-blur);
   -webkit-backdrop-filter: var(--glass-blur);
   border: 1px solid var(--glass-border-highlight);
