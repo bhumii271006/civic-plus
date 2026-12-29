@@ -1101,7 +1101,26 @@ body.auth-page .footer {
   }
 }
 
-/* Contact Page Editorial 2-Column Layout */
+/* Contact Page Deep-Teal Theme & Luminous Lakeglass Card */
+body.contact-page {
+  background:
+    radial-gradient(circle at 18% 18%, rgba(24, 124, 104, 0.42) 0%, transparent 45%),
+    radial-gradient(circle at 85% 82%, rgba(141, 221, 208, 0.22) 0%, transparent 48%),
+    linear-gradient(145deg, #0D2B29 0%, #123C3A 52%, #0F3533 100%);
+  background-attachment: fixed;
+}
+
+body.contact-page .footer {
+  background: transparent;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.contact-main {
+  flex: 1;
+  padding-top: clamp(6rem, 11vw, 7.5rem);
+  padding-bottom: clamp(3rem, 6vw, 4.5rem);
+}
+
 .contact-editorial-grid {
   display: grid;
   grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr);
@@ -1110,18 +1129,29 @@ body.auth-page .footer {
 }
 
 .contact-form-card {
-  border-radius: 22px;
-  border: 1px solid rgba(18, 60, 58, 0.08);
+  border-radius: 24px;
+  background: linear-gradient(145deg, rgba(247, 248, 243, 0.94) 0%, rgba(255, 255, 255, 0.84) 100%);
+  backdrop-filter: blur(24px) saturate(160%);
+  -webkit-backdrop-filter: blur(24px) saturate(160%);
+  border: 1px solid rgba(255, 255, 255, 0.55);
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.92),
-    0 12px 32px -10px rgba(18, 60, 58, 0.10);
+    0 24px 64px rgba(4, 18, 17, 0.38),
+    inset 0 1px 0 rgba(255, 255, 255, 0.95);
+}
+
+.contact-card-heading {
+  font-family: var(--font-display);
+  font-size: clamp(1.65rem, 2.5vw, 2.05rem);
+  font-weight: 600;
+  color: var(--primary);
+  margin-bottom: 0.35rem;
 }
 
 .contact-input {
   min-height: 46px;
   border-radius: 12px;
   border-color: rgba(18, 60, 58, 0.12);
-  background: rgba(255, 255, 255, 0.92);
+  background: #FFFFFF;
 }
 
 .contact-input:focus {
@@ -1143,12 +1173,12 @@ body.auth-page .footer {
 .contact-hairline-list {
   display: flex;
   flex-direction: column;
-  border-top: 1px solid rgba(18, 60, 58, 0.12);
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
 }
 
 .contact-hairline-row {
   padding: 1.55rem 0;
-  border-bottom: 1px solid rgba(18, 60, 58, 0.12);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
   display: flex;
   flex-direction: column;
   align-items: flex-start;
@@ -1159,13 +1189,14 @@ body.auth-page .footer {
   font-family: var(--font-display);
   font-size: 1.24rem;
   font-weight: 600;
-  color: var(--primary);
+  color: #F7F8F3;
 }
 
 .contact-hairline-row p {
   font-size: 0.94rem;
   line-height: 1.6;
   max-width: 44ch;
+  color: rgba(247, 248, 243, 0.78);
 }
 
 .contact-inline-actions {
@@ -1183,12 +1214,12 @@ body.auth-page .footer {
   margin-top: 0.15rem;
   font-size: 0.9rem;
   font-weight: 600;
-  color: var(--accent-dark);
+  color: #8DDDD0;
   transition: color var(--transition), transform var(--transition);
 }
 
 .contact-text-link:hover {
-  color: var(--primary);
+  color: #FFFFFF;
   transform: translateX(3px);
 }
 
