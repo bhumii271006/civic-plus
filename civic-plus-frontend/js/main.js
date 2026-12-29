@@ -525,32 +525,54 @@
     const frontFace = flipCard.querySelector(".auth-face-front");
     const backFace = flipCard.querySelector(".auth-face-back");
     const mqDesktop = window.matchMedia("(min-width: 1024px)");
+    const FOCUSABLE = "a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]";
+
+    function setFaceInteractive(face, interactive) {
+      if (!face) return;
+      if (interactive) {
+        face.removeAttribute("aria-hidden");
+        face.querySelectorAll(FOCUSABLE).forEach(el => {
+          if (el.dataset.prevTabindex !== undefined) {
+            if (el.dataset.prevTabindex === "") el.removeAttribute("tabindex");
+            else el.setAttribute("tabindex", el.dataset.prevTabindex);
+            delete el.dataset.prevTabindex;
+          } else if (el.getAttribute("tabindex") === "-1") {
+            el.removeAttribute("tabindex");
+          }
+        });
+      } else {
+        face.setAttribute("aria-hidden", "true");
+        face.querySelectorAll(FOCUSABLE).forEach(el => {
+          if (el.dataset.prevTabindex === undefined) {
+            el.dataset.prevTabindex = el.getAttribute("tabindex") ?? "";
+          }
+          el.setAttribute("tabindex", "-1");
+        });
+      }
+    }
 
     function syncAria() {
       const isFlipped = !mqDesktop.matches && flipCard.classList.contains("is-flipped");
-      if (frontFace && backFace) {
-        if (mqDesktop.matches) {
-          frontFace.removeAttribute("aria-hidden");
-          backFace.removeAttribute("aria-hidden");
-        } else {
-          frontFace.setAttribute("aria-hidden", String(isFlipped));
-          backFace.setAttribute("aria-hidden", String(!isFlipped));
-        }
+      if (mqDesktop.matches) {
+        setFaceInteractive(frontFace, true);
+        setFaceInteractive(backFace, true);
+      } else {
+        setFaceInteractive(frontFace, !isFlipped);
+        setFaceInteractive(backFace, isFlipped);
       }
     }
 
     document.querySelectorAll("[data-flip-to]").forEach(btn => {
       btn.addEventListener("click", () => {
         if (mqDesktop.matches) return;
-        const target = btn.getAttribute("data-flip-to");
-        const toBack = target === "back";
+        const toBack = btn.getAttribute("data-flip-to") === "back";
         flipCard.classList.toggle("is-flipped", toBack);
         syncAria();
         const focusEl = toBack
-          ? backFace && backFace.querySelector("a, button")
+          ? backFace && backFace.querySelector(".auth-back-links a, .auth-flip-trigger")
           : frontFace && frontFace.querySelector("input");
         if (focusEl) {
-          const delay = prefersReducedMotion() ? 0 : 320;
+          const delay = prefersReducedMotion() ? 0 : 340;
           setTimeout(() => focusEl.focus({ preventScroll: true }), delay);
         }
       });
