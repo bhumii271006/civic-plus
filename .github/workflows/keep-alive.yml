@@ -1,0 +1,22 @@
+name: Render Keep-Alive
+
+on:
+  schedule:
+    # Ping every 14 minutes to prevent Render free-tier idle spin-down
+    - cron: '*/14 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  ping-backend:
+    name: Ping Render Health Endpoint
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+
+    steps:
+      - name: Wake Render backend
+        run: |
+          response="$(curl -fsS --max-time 60 https://civic-plus-api.onrender.com/api/health)"
+          echo "Server is awake: ${response}"
