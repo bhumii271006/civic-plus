@@ -55,7 +55,7 @@
 
       <div id="formWrapper">
         <h2 style="font-size:1.15rem;margin-bottom:0.85rem;">1. Select an Infrastructure Category</h2>
-        <div class="category-grid" role="group" aria-label="Infrastructure issue categories">
+        <div class="category-grid" role="group" aria-label="Infrastructure issue categories" data-stagger>
           <button type="button" class="category-card" data-category="POTHOLES" aria-pressed="false">
             <strong>Potholes / Damaged Roads</strong>
             <span>Cracks, craters, broken pavement</span>
@@ -86,7 +86,7 @@
           </button>
         </div>
 
-        <div class="form-card">
+        <div class="form-card" data-reveal>
           <h2 style="font-size:1.35rem;margin-bottom:0.3rem;">2. Location Issue Details</h2>
           <p class="field-hint mb-3">Fields marked with <span class="required-star">*</span> are required. Your contact information is strictly private.</p>
 
@@ -197,9 +197,9 @@
     </div>
   </main>
 
-  <footer class="footer">
+  <footer class="footer footer-compact">
     <div class="container">
-      <div class="footer-bottom" style="padding-top:0;">
+      <div class="footer-bottom">
         <span>&copy; <span id="footerYear">2026</span> Civic Plus — Your Voice. Your Community. Your Change.</span>
         <span><a href="index.html">Home</a> &middot; <a href="animal-issues.html">Animal Issues</a> &middot; <a href="track-report.html">Track Report</a></span>
       </div>

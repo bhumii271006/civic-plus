@@ -15,51 +15,57 @@
   <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
   <div class="admin-shell" id="dashboardPage">
     <aside class="admin-sidebar" id="adminSidebar">
-      <a href="dashboard.html" class="admin-brand">
-        <img src="../assets/images/logo-mark.svg" alt="Civic Plus logo" width="34" height="34">
-        <span>Civic Plus<small>Admin Panel</small></span>
-      </a>
+      <div class="admin-sidebar-header">
+        <a href="dashboard.html" class="admin-brand">
+          <img src="../assets/images/logo-mark.svg" alt="Civic Plus logo" width="32" height="32">
+          <span>Civic Plus<small>Admin Panel</small></span>
+        </a>
+        <button type="button" class="sidebar-collapse-btn" id="sidebarCollapseBtn" aria-label="Collapse sidebar" aria-expanded="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="3"/><path d="M9 3v18"/></svg>
+        </button>
+      </div>
+      <div class="admin-nav-label">Workspace</div>
       <ul class="admin-nav">
         <li>
-          <a href="dashboard.html" class="active">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
-            Overview
+          <a href="dashboard.html" class="active" title="Overview">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/></svg>
+            <span class="nav-text">Overview</span>
           </a>
         </li>
         <li>
-          <a href="reports.html?type=ALL">
+          <a href="reports.html?type=ALL" title="All Reports">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
-            All Reports
+            <span class="nav-text">All Reports</span>
           </a>
         </li>
         <li>
-          <a href="reports.html?type=ANIMAL">
+          <a href="reports.html?type=ANIMAL" title="Animal Reports">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="4" r="2"/><circle cx="18" cy="8" r="2"/><circle cx="20" cy="16" r="2"/><path d="M9 10a5 5 0 0 1 5 5v3.5a3.5 3.5 0 0 1-6.84 1.045Q6.52 17.48 4.46 16.84A3.5 3.5 0 0 1 5.5 10Z"/></svg>
-            Animal Reports
+            <span class="nav-text">Animal Reports</span>
           </a>
         </li>
         <li>
-          <a href="reports.html?type=LOCATION">
+          <a href="reports.html?type=LOCATION" title="Location Reports">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
-            Location Reports
+            <span class="nav-text">Location Reports</span>
           </a>
         </li>
         <li>
-          <a href="messages.html">
+          <a href="messages.html" title="Contact Messages">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
-            Contact Messages
+            <span class="nav-text">Contact Messages</span>
           </a>
         </li>
         <li style="margin-top:auto;">
-          <a href="../index.html">
+          <a href="../index.html" title="Public Portal">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
-            Public Portal
+            <span class="nav-text">Public Portal</span>
           </a>
         </li>
         <li>
-          <button type="button" id="logoutBtn">
+          <button type="button" id="logoutBtn" title="Logout">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
-            Logout
+            <span class="nav-text">Logout</span>
           </button>
         </li>
       </ul>
@@ -71,24 +77,62 @@
     <div class="admin-main">
       <header class="admin-topbar">
         <div class="admin-topbar-left">
-          <button class="sidebar-toggle" id="sidebarToggle" type="button" aria-label="Toggle sidebar">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+          <button class="sidebar-toggle" id="sidebarToggle" type="button" aria-label="Toggle sidebar" aria-expanded="false">
+            <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="3"/><path d="M9 3v18"/></svg>
           </button>
           <h1>Dashboard Overview</h1>
         </div>
-        <span class="admin-user-pill" id="adminUserName">Administrator</span>
+        <div class="admin-topbar-right">
+          <span class="admin-user-pill" id="adminUserName">Administrator</span>
+        </div>
       </header>
 
       <main class="admin-content">
         <div id="dashboardAlert"></div>
 
         <section class="admin-stats-grid" aria-label="Key metrics" data-stagger>
-          <div class="admin-stat"><small>Total Reports</small><strong id="dashTotal">—</strong></div>
-          <div class="admin-stat"><small>Animal Reports</small><strong id="dashAnimal" style="color:var(--secondary-dark);">—</strong></div>
-          <div class="admin-stat"><small>Location Reports</small><strong id="dashLocation">—</strong></div>
-          <div class="admin-stat"><small>Pending</small><strong id="dashPending" style="color:var(--warning);">—</strong></div>
-          <div class="admin-stat"><small>In Progress</small><strong id="dashProgress" style="color:var(--info);">—</strong></div>
-          <div class="admin-stat"><small>Resolved</small><strong id="dashResolved" style="color:var(--secondary-dark);">—</strong></div>
+          <div class="admin-stat">
+            <div class="admin-stat-head">
+              <small>Total Reports</small>
+              <span class="admin-stat-icon" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg></span>
+            </div>
+            <strong id="dashTotal">—</strong>
+          </div>
+          <div class="admin-stat stat-animal">
+            <div class="admin-stat-head">
+              <small>Animal Reports</small>
+              <span class="admin-stat-icon" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="4" r="2"/><circle cx="18" cy="8" r="2"/><path d="M9 10a5 5 0 0 1 5 5v3.5a3.5 3.5 0 0 1-6.84 1.045Q6.52 17.48 4.46 16.84A3.5 3.5 0 0 1 5.5 10Z"/></svg></span>
+            </div>
+            <strong id="dashAnimal" style="color:var(--accent-dark);">—</strong>
+          </div>
+          <div class="admin-stat">
+            <div class="admin-stat-head">
+              <small>Location Reports</small>
+              <span class="admin-stat-icon" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></span>
+            </div>
+            <strong id="dashLocation">—</strong>
+          </div>
+          <div class="admin-stat stat-pending">
+            <div class="admin-stat-head">
+              <small>Pending</small>
+              <span class="admin-stat-icon" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></span>
+            </div>
+            <strong id="dashPending" style="color:var(--warning);">—</strong>
+          </div>
+          <div class="admin-stat stat-progress">
+            <div class="admin-stat-head">
+              <small>In Progress</small>
+              <span class="admin-stat-icon" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v4m0 12v4M4.93 4.93l2.83 2.83m8.48 8.48 2.83 2.83M2 12h4m12 0h4"/></svg></span>
+            </div>
+            <strong id="dashProgress" style="color:var(--info);">—</strong>
+          </div>
+          <div class="admin-stat stat-resolved">
+            <div class="admin-stat-head">
+              <small>Resolved</small>
+              <span class="admin-stat-icon" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polyline points="20 6 9 17 4 12"/></svg></span>
+            </div>
+            <strong id="dashResolved" style="color:var(--accent-dark);">—</strong>
+          </div>
         </section>
 
         <section class="admin-charts-grid" data-stagger>
@@ -102,12 +146,12 @@
           </div>
         </section>
 
-        <section class="chart-card">
+        <section class="chart-card" data-reveal>
           <h3>Category-Wise Breakdown</h3>
           <div class="chart-wrap" style="height:260px;"><canvas id="categoryChart"></canvas></div>
         </section>
 
-        <section class="table-card">
+        <section class="table-card" data-reveal>
           <div class="table-card-header">
             <h3>Recent Reports</h3>
             <a href="reports.html?type=ALL" class="btn btn-outline btn-sm">View All Reports &rarr;</a>
@@ -126,7 +170,15 @@
                 </tr>
               </thead>
               <tbody id="recentReportsTbody">
-                <tr><td colspan="7" style="text-align:center;padding:2rem;color:var(--text-secondary);">Loading dashboard data...</td></tr>
+                <tr aria-hidden="true">
+                  <td><span class="skeleton skeleton-line mid"></span></td>
+                  <td><span class="skeleton skeleton-line"></span></td>
+                  <td><span class="skeleton skeleton-line"></span></td>
+                  <td><span class="skeleton skeleton-pill"></span></td>
+                  <td><span class="skeleton skeleton-line short"></span></td>
+                  <td><span class="skeleton skeleton-pill"></span></td>
+                  <td><span class="skeleton skeleton-btn"></span></td>
+                </tr>
               </tbody>
             </table>
           </div>

@@ -19,7 +19,7 @@
         <span>Civic Plus<small>Community Reporting</small></span>
       </a>
       <div class="nav-actions">
-        <a href="admin-login.html" class="nav-login-link">Admin Login</a>
+        <a href="admin-login.html" class="nav-login-link active" aria-current="page">Admin Login</a>
         <a href="index.html#report-categories" class="nav-report-cta" data-magnetic>Report an Issue</a>
       </div>
     </div>
@@ -30,56 +30,80 @@
       <div class="cp-orb cp-orb-1"></div>
       <div class="cp-orb cp-orb-2"></div>
     </div>
-    <div class="auth-split">
-      <aside class="auth-brand-panel">
-        <div class="cp-orb-field" aria-hidden="true">
-          <div class="cp-orb cp-orb-1 cp-orb-dark"></div>
-        </div>
-        <div style="position:relative;z-index:1;">
-          <span class="section-eyebrow" style="background:rgba(141,221,208,0.16);border-color:rgba(141,221,208,0.35);color:#8DDDD0;">Admin Console</span>
-          <h2>Stewarding Community Reports With Clarity</h2>
-          <p>Review citizen-submitted animal welfare and infrastructure issues, inspect verified photos, and publish live status updates transparently.</p>
-        </div>
-        <ul class="auth-pillars" style="position:relative;z-index:1;">
-          <li><span>&#10003;</span> BCrypt-secured session authentication</li>
-          <li><span>&#10003;</span> Cross-site CSRF protection enabled</li>
-          <li><span>&#10003;</span> Complete status-change audit history</li>
-        </ul>
-      </aside>
 
-      <div class="auth-card">
-        <div class="auth-card-head">
-          <img src="assets/images/logo-mark.svg" alt="Civic Plus logo">
-          <h1>Administrator Sign In</h1>
-          <p>Authorized access only. Sign in with your configured administrator account.</p>
-        </div>
-
-        <div id="loginAlert"></div>
-
-        <form id="adminLoginForm" novalidate>
-          <div class="form-group mb-2">
-            <label for="email">Admin Email</label>
-            <input type="email" id="email" name="email" class="form-control" required autocomplete="username" placeholder="admin@example.com">
-            <span class="field-error" id="emailError"></span>
+    <div class="auth-flip-scene">
+      <div class="auth-flip-card" id="authFlipCard">
+        <!-- Front Face: Admin Sign In -->
+        <section class="auth-face auth-face-front" aria-label="Administrator Sign In">
+          <div class="auth-card-head">
+            <img src="assets/images/logo-mark.svg" alt="Civic Plus logo">
+            <h1>Administrator Sign In</h1>
+            <p>Authorized access only. Sign in with your configured administrator account.</p>
           </div>
-          <div class="form-group mb-3">
-            <label for="password">Password</label>
-            <input type="password" id="password" name="password" class="form-control" required autocomplete="current-password" placeholder="Enter your password">
-            <span class="field-error" id="passwordError"></span>
-          </div>
-          <button type="submit" class="btn btn-primary btn-lg" id="loginBtn" data-magnetic style="width:100%;">Sign In to Dashboard <span class="btn-arrow" aria-hidden="true">&rarr;</span></button>
-        </form>
 
-        <p class="field-hint mt-3">
-          Accounts are seeded securely on the server via environment variables. No credentials are stored in the browser.
-        </p>
+          <div id="loginAlert"></div>
+
+          <form id="adminLoginForm" novalidate>
+            <div class="form-group mb-2">
+              <label for="email">Admin Email</label>
+              <input type="email" id="email" name="email" class="form-control" required autocomplete="username" placeholder="admin@example.com">
+              <span class="field-error" id="emailError"></span>
+            </div>
+            <div class="form-group mb-3">
+              <label for="password">Password</label>
+              <div class="password-field">
+                <input type="password" id="password" name="password" class="form-control" required autocomplete="current-password" placeholder="Enter your password">
+                <button type="button" class="password-toggle" data-password-toggle="password" aria-label="Show password" aria-pressed="false"></button>
+              </div>
+              <span class="field-error" id="passwordError"></span>
+            </div>
+            <button type="submit" class="btn btn-primary btn-lg" id="loginBtn" data-magnetic style="width:100%;">
+              Sign In to Dashboard <span class="btn-arrow" aria-hidden="true">&rarr;</span>
+            </button>
+          </form>
+
+          <p class="field-hint mt-3">
+            Accounts are seeded securely on the server via environment variables. No credentials are stored in the browser.
+          </p>
+
+          <button type="button" class="auth-flip-trigger" data-flip-to="back">
+            Access &amp; Security Guide <span aria-hidden="true">&rarr;</span>
+          </button>
+        </section>
+
+        <!-- Back Face (Mobile 3D Flip) / Left Brand Panel (Desktop Split) -->
+        <aside class="auth-face auth-face-back" aria-label="Access and Security Guide">
+          <div class="cp-orb-field" aria-hidden="true">
+            <div class="cp-orb cp-orb-1 cp-orb-dark"></div>
+          </div>
+          <div class="stack-sm" style="position:relative;z-index:1;">
+            <span class="section-eyebrow auth-eyebrow" style="align-self:flex-start;">Access &amp; Security</span>
+            <h2>Stewarding Community Reports With Clarity</h2>
+            <p>Review citizen-submitted animal welfare and infrastructure issues, inspect verified photos, and publish live status updates transparently.</p>
+          </div>
+          <ul class="auth-pillars" style="position:relative;z-index:1;">
+            <li><span>&#10003;</span> Environment-seeded administrator accounts only (no public sign-up)</li>
+            <li><span>&#10003;</span> BCrypt password hashing &amp; server-side sessions</li>
+            <li><span>&#10003;</span> Cross-site CSRF protection (<code>SameSite=None; Secure</code>)</li>
+            <li><span>&#10003;</span> Complete status-change audit history in MySQL 8</li>
+          </ul>
+          <div class="stack-sm" style="position:relative;z-index:1;">
+            <div class="auth-back-links">
+              <a href="track-report.html">Track a Report</a>
+              <a href="index.html">Back to Home</a>
+            </div>
+            <button type="button" class="auth-flip-trigger" data-flip-to="front">
+              <span aria-hidden="true">&larr;</span> Back to Sign In
+            </button>
+          </div>
+        </aside>
       </div>
     </div>
   </main>
 
-  <footer class="footer">
+  <footer class="footer footer-compact">
     <div class="container">
-      <div class="footer-bottom" style="padding-top:0;">
+      <div class="footer-bottom">
         <span>&copy; <span id="footerYear">2026</span> Civic Plus</span>
         <span><a href="index.html">&larr; Back to Public Portal</a></span>
       </div>

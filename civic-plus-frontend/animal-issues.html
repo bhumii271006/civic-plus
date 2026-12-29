@@ -56,7 +56,7 @@
 
       <div id="formWrapper">
         <h2 style="font-size:1.15rem;margin-bottom:0.85rem;">1. Select an Animal Issue Category</h2>
-        <div class="category-grid" role="group" aria-label="Animal issue categories">
+        <div class="category-grid" role="group" aria-label="Animal issue categories" data-stagger>
           <button type="button" class="category-card animal" data-category="INJURED_ANIMAL" aria-pressed="false">
             <strong>Injured Animal</strong>
             <span>Bleeding, limping, or accident victim</span>
@@ -79,7 +79,7 @@
           </button>
         </div>
 
-        <div class="form-card">
+        <div class="form-card" data-reveal>
           <h2 style="font-size:1.35rem;margin-bottom:0.3rem;">2. Animal Report Details</h2>
           <p class="field-hint mb-3">Fields marked with <span class="required-star">*</span> are required. Reporter contact details remain private and are visible only to administrators.</p>
 
@@ -183,9 +183,9 @@
     </div>
   </main>
 
-  <footer class="footer">
+  <footer class="footer footer-compact">
     <div class="container">
-      <div class="footer-bottom" style="padding-top:0;">
+      <div class="footer-bottom">
         <span>&copy; <span id="footerYear">2026</span> Civic Plus — Your Voice. Your Community. Your Change.</span>
         <span><a href="index.html">Home</a> &middot; <a href="location-issues.html">Location Issues</a> &middot; <a href="track-report.html">Track Report</a></span>
       </div>

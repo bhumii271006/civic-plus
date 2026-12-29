@@ -50,19 +50,38 @@
   }
 
   function setupSidebarAndLogout() {
+    const shell = document.querySelector(".admin-shell");
     const toggle = document.getElementById("sidebarToggle");
+    const collapseBtn = document.getElementById("sidebarCollapseBtn");
     const sidebar = document.getElementById("adminSidebar");
     const backdrop = document.getElementById("sidebarBackdrop");
     if (toggle && sidebar && backdrop) {
       const close = () => {
         sidebar.classList.remove("open");
         backdrop.classList.remove("open");
+        toggle.setAttribute("aria-expanded", "false");
       };
       toggle.addEventListener("click", () => {
         const open = sidebar.classList.toggle("open");
         backdrop.classList.toggle("open", open);
+        toggle.setAttribute("aria-expanded", String(open));
       });
       backdrop.addEventListener("click", close);
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && sidebar.classList.contains("open")) close();
+      });
+    }
+    if (collapseBtn && shell) {
+      collapseBtn.addEventListener("click", () => {
+        if (window.innerWidth <= 920 && sidebar && backdrop) {
+          sidebar.classList.remove("open");
+          backdrop.classList.remove("open");
+          if (toggle) toggle.setAttribute("aria-expanded", "false");
+          return;
+        }
+        const collapsed = shell.classList.toggle("sidebar-collapsed");
+        collapseBtn.setAttribute("aria-expanded", String(!collapsed));
+      });
     }
 
     const logoutBtn = document.getElementById("logoutBtn");
@@ -77,6 +96,64 @@
         window.location.replace(loginUrl());
       });
     }
+  }
+
+  function renderTableSkeletonRows(cols, rows = 5) {
+    return Array.from({ length: rows }, () => `
+      <tr aria-hidden="true">
+        ${Array.from({ length: cols }, (_, i) => `
+          <td><span class="skeleton skeleton-line ${i === 0 ? "mid" : i === cols - 1 ? "short" : ""}" style="display:block;margin:0;height:${i === cols - 1 ? "28px" : "14px"};border-radius:${i === cols - 1 ? "999px" : "6px"};"></span></td>
+        `).join("")}
+      </tr>
+    `).join("");
+  }
+
+  function renderMessagesSkeleton(count = 3) {
+    return Array.from({ length: count }, () => `
+      <article class="message-card" aria-hidden="true">
+        <div class="message-card-head">
+          <div style="flex:1;">
+            <div class="skeleton skeleton-line mid" style="height:18px;"></div>
+            <div class="skeleton skeleton-line short"></div>
+          </div>
+          <span class="skeleton skeleton-pill"></span>
+        </div>
+        <div class="skeleton skeleton-line"></div>
+        <div class="skeleton skeleton-line mid"></div>
+      </article>
+    `).join("");
+  }
+
+  function renderDetailSkeleton() {
+    return `
+      <div class="report-detail-layout" aria-hidden="true">
+        <div class="stack-md">
+          <div class="card">
+            <div class="skeleton skeleton-line short"></div>
+            <div class="skeleton skeleton-line mid" style="height:26px;margin-bottom:1.2rem;"></div>
+            <div class="detail-grid">
+              ${[1, 2, 3, 4, 5, 6].map(() => `<div class="detail-item"><div class="skeleton skeleton-line short"></div><div class="skeleton skeleton-line mid"></div></div>`).join("")}
+            </div>
+          </div>
+          <div class="card">
+            <div class="skeleton skeleton-line short" style="margin-bottom:0.85rem;"></div>
+            <div class="skeleton skeleton-block"></div>
+          </div>
+        </div>
+        <div class="stack-md">
+          <div class="card">
+            <div class="skeleton skeleton-line mid" style="margin-bottom:1rem;"></div>
+            <div class="skeleton skeleton-line" style="height:44px;border-radius:12px;"></div>
+            <div class="skeleton skeleton-line" style="height:96px;border-radius:12px;"></div>
+            <div class="skeleton skeleton-line" style="height:44px;border-radius:999px;"></div>
+          </div>
+          <div class="card">
+            <div class="skeleton skeleton-line short"></div>
+            <div class="skeleton skeleton-line mid"></div>
+            <div class="skeleton skeleton-line"></div>
+          </div>
+        </div>
+      </div>`;
   }
 
   /* =====================================================================
@@ -144,6 +221,13 @@
     if (!admin) return;
 
     const alertBox = document.getElementById("dashboardAlert");
+    const recentTbody = document.getElementById("recentReportsTbody");
+    const statIds = ["dashTotal", "dashAnimal", "dashLocation", "dashPending", "dashProgress", "dashResolved"];
+    statIds.forEach(id => {
+      const el = document.getElementById(id);
+      if (el) el.classList.add("skeleton", "skeleton-stat");
+    });
+    if (recentTbody) recentTbody.innerHTML = renderTableSkeletonRows(7, 4);
 
     try {
       const res = await CivicApi.get("/admin/dashboard/stats", true);
@@ -151,7 +235,10 @@
 
       const setText = (id, value) => {
         const el = document.getElementById(id);
-        if (el) el.textContent = value ?? 0;
+        if (el) {
+          el.classList.remove("skeleton", "skeleton-stat");
+          el.textContent = value ?? 0;
+        }
       };
 
       setText("dashTotal", stats.totalReports);
@@ -165,6 +252,13 @@
       renderDashboardCharts(stats);
       renderDashboardRecent(stats.recentReports || []);
     } catch (err) {
+      statIds.forEach(id => {
+        const el = document.getElementById(id);
+        if (el) {
+          el.classList.remove("skeleton", "skeleton-stat");
+          el.textContent = "—";
+        }
+      });
       CivicUI.renderAlert(alertBox, err.message, "error");
     }
   }
@@ -364,7 +458,7 @@
 
     async function loadReports() {
       CivicUI.renderAlert(alertBox, "");
-      tbody.innerHTML = `<tr><td colspan="8" style="text-align:center;padding:2rem;color:var(--text-secondary);">Loading reports...</td></tr>`;
+      tbody.innerHTML = renderTableSkeletonRows(8, 5);
 
       const qs = new URLSearchParams();
       const type = typeFilter.value || "ALL";
@@ -518,6 +612,7 @@
 
     async function loadDetail() {
       CivicUI.renderAlert(alertBox, "");
+      content.innerHTML = renderDetailSkeleton();
       try {
         const res = await CivicApi.get(`/admin/reports/${encodeURIComponent(reportId)}`, true);
         const r = res.data;
@@ -581,7 +676,7 @@
               <div class="card">
                 <h3 style="font-size:1.05rem;margin-bottom:0.85rem;">Submitted Photograph</h3>
                 <div class="report-photo-box" id="reportPhotoBox">
-                  <span class="spinner spinner-dark"></span>
+                  <div class="skeleton skeleton-block" style="height:260px;"></div>
                 </div>
               </div>
             </div>
@@ -683,6 +778,7 @@
 
     async function loadMessages() {
       CivicUI.renderAlert(alertBox, "");
+      listEl.innerHTML = renderMessagesSkeleton(3);
       try {
         const res = await CivicApi.get(`/admin/contact-messages?page=${currentPage}&size=10`, true);
         const pageData = res.data;

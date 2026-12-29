@@ -35,8 +35,8 @@
 
   <main class="section">
     <div class="container grid-2" style="align-items:start;">
-      <div class="form-card">
-        <h2 style="font-size:1.3rem;margin-bottom:0.35rem;">Send Us a Message</h2>
+      <div class="form-card" data-reveal>
+        <h2 class="section-title-sm">Send Us a Message</h2>
         <p class="field-hint mb-3">All submitted inquiries are saved securely to the database for admin review.</p>
 
         <div id="contactAlert"></div>
@@ -66,21 +66,21 @@
         </form>
       </div>
 
-      <div style="display:flex;flex-direction:column;gap:1.25rem;">
-        <div class="card">
+      <div class="stack-md" data-stagger>
+        <div class="card cp-glass-card">
           <h3 style="font-size:1.1rem;margin-bottom:0.5rem;">Need to Report an Issue Instead?</h3>
           <p class="mb-2">For faster action on animal welfare or public infrastructure hazards, please submit a dedicated report with a photograph and map pin.</p>
-          <div class="hero-actions">
+          <div class="hero-actions" style="justify-content:flex-start;margin-top:0.85rem;">
             <a href="animal-issues.html" class="btn btn-secondary btn-sm">Animal Issue</a>
             <a href="location-issues.html" class="btn btn-primary btn-sm">Location Issue</a>
           </div>
         </div>
-        <div class="card">
+        <div class="card cp-glass-card">
           <h3 style="font-size:1.1rem;margin-bottom:0.5rem;">Check an Existing Report</h3>
           <p class="mb-2">Already submitted a complaint? Track real-time updates using your unique Report ID.</p>
           <a href="track-report.html" class="btn btn-outline btn-sm">Go to Track Report &rarr;</a>
         </div>
-        <div class="card">
+        <div class="card cp-glass-card">
           <h3 style="font-size:1.1rem;margin-bottom:0.5rem;">Message Storage Notice</h3>
           <p>Email delivery is not configured for local deployments. Your message is stored directly in the Civic Plus MySQL database (<code>contact_messages</code>) so authorized administrators can read and act on it inside the Admin Dashboard.</p>
         </div>
@@ -88,9 +88,9 @@
     </div>
   </main>
 
-  <footer class="footer">
+  <footer class="footer footer-compact">
     <div class="container">
-      <div class="footer-bottom" style="padding-top:0;">
+      <div class="footer-bottom">
         <span>&copy; <span id="footerYear">2026</span> Civic Plus — Your Voice. Your Community. Your Change.</span>
         <span><a href="index.html">Home</a> &middot; <a href="about.html">About Us</a> &middot; <a href="track-report.html">Track Report</a></span>
       </div>

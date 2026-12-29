@@ -1,19 +1,14 @@
 /* =====================================================================
-   Civic Plus — Responsive Breakpoints (Mobile-Safe, Zero Overflow)
+   Civic Plus — Responsive Breakpoints (320px–1920px, Zero Overflow)
    ===================================================================== */
 
-@media (max-width: 1220px) {
-  .admin-stats-grid {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-
+@media (max-width: 1280px) {
   .filters-bar {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
 
 @media (max-width: 1024px) {
-  .hero-grid,
   .about-split,
   .admin-charts-grid,
   .report-detail-layout {
@@ -34,47 +29,8 @@
 }
 
 @media (max-width: 920px) {
-  .nav-toggle {
-    display: inline-flex;
-  }
-
-  .nav-links {
-    position: absolute;
-    top: var(--nav-height);
-    left: 0;
-    right: 0;
-    background: rgba(255, 255, 255, 0.98);
-    backdrop-filter: blur(16px);
-    border-bottom: 1px solid var(--border);
-    box-shadow: var(--shadow-md);
-    flex-direction: column;
-    align-items: stretch;
-    padding: 0.85rem 1.25rem 1.2rem;
-    gap: 0.25rem;
-    display: none;
-  }
-
-  .nav-links.open {
-    display: flex;
-    animation: fadeSlideIn 0.2s var(--ease);
-  }
-
-  .nav-links a {
-    padding: 0.72rem 0.95rem;
-    border-radius: var(--radius-sm);
-  }
-
-  .nav-links a:not(.nav-admin)::after {
-    display: none;
-  }
-
-  .nav-links a.nav-admin {
-    margin-left: 0;
-    margin-top: 0.4rem;
-    justify-content: center;
-  }
-
-  .admin-shell {
+  .admin-shell,
+  .admin-shell.sidebar-collapsed {
     grid-template-columns: 1fr;
   }
 
@@ -83,13 +39,33 @@
     left: 0;
     top: 0;
     bottom: 0;
-    width: 262px;
+    width: min(286px, 84vw);
+    border-radius: 0 22px 22px 0;
     transform: translateX(-100%);
-    transition: transform 0.24s var(--ease);
+    transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1);
   }
 
   .admin-sidebar.open {
     transform: translateX(0);
+  }
+
+  .admin-shell.sidebar-collapsed .admin-brand span,
+  .admin-shell.sidebar-collapsed .admin-nav-label,
+  .admin-shell.sidebar-collapsed .nav-text,
+  .admin-shell.sidebar-collapsed .admin-sidebar-footer {
+    display: block;
+  }
+
+  .admin-shell.sidebar-collapsed .admin-sidebar-header {
+    flex-direction: row;
+    justify-content: space-between;
+    padding: 0.2rem 0.35rem 1.15rem;
+  }
+
+  .admin-shell.sidebar-collapsed .admin-nav a,
+  .admin-shell.sidebar-collapsed .admin-nav button {
+    justify-content: flex-start;
+    padding: 0.68rem 0.85rem;
   }
 
   .sidebar-toggle {
@@ -97,34 +73,46 @@
   }
 }
 
-@media (max-width: 900px) {
-  .grid-4 {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-
 @media (max-width: 768px) {
+  /* Enforce 44px touch targets across mobile interactions */
+  .btn,
+  .btn-sm,
+  .filter-pill,
+  .cp-sidebar-fab,
+  .sidebar-toggle,
+  .sidebar-collapse-btn,
+  .password-toggle,
+  .cp-drawer-close {
+    min-height: 44px;
+  }
+
+  .sidebar-toggle,
+  .sidebar-collapse-btn,
+  .cp-drawer-close {
+    min-width: 44px;
+  }
+
   .cp-sidebar-fab {
-    top: 14px;
-    left: 12px;
-    width: 42px;
-    height: 42px;
-    border-radius: 12px;
+    top: 12px;
+    left: 10px;
+    width: 44px;
+    height: 44px;
+    border-radius: 13px;
   }
 
   .cp-sidebar-fab.is-scrolled {
-    top: 10px;
+    top: 8px;
   }
 
   .navbar {
     top: 12px;
     left: 62px;
-    right: 12px;
+    right: 10px;
     width: auto;
     max-width: none;
     transform: none;
-    min-height: 46px;
-    padding: 0.35rem 0.45rem 0.35rem 0.78rem;
+    min-height: 44px;
+    padding: 0.25rem 0.38rem 0.25rem 0.72rem;
   }
 
   .navbar.is-scrolled {
@@ -132,31 +120,34 @@
   }
 
   .nav-actions {
-    gap: 0.3rem;
+    gap: 0.28rem;
   }
 
   .brand {
-    font-size: 0.96rem;
-    gap: 0.45rem;
+    font-size: 0.94rem;
+    gap: 0.44rem;
   }
 
   .brand img {
-    width: 28px;
-    height: 28px;
+    width: 26px;
+    height: 26px;
   }
 
   .brand small {
     display: none;
   }
 
-  .nav-login-link {
-    padding: 0.38rem 0.58rem;
-    font-size: 0.78rem;
+  .nav-login-link,
+  .nav-report-cta {
+    min-height: 36px;
+    display: inline-flex;
+    align-items: center;
+    padding: 0.36rem 0.62rem;
+    font-size: 0.76rem;
   }
 
   .nav-report-cta {
-    padding: 0.42rem 0.8rem;
-    font-size: 0.78rem;
+    padding: 0.36rem 0.78rem;
   }
 
   .hero-fullbleed {
@@ -165,11 +156,11 @@
   }
 
   .page-header {
-    padding: 6.25rem 0 2.5rem;
+    padding: 6.1rem 0 2.4rem;
   }
 
   .container {
-    padding: 0 1.05rem;
+    padding: 0 1rem;
   }
 
   .grid-2,
@@ -178,29 +169,23 @@
   .detail-grid,
   .coords-row,
   .report-type-list,
-  .admin-stats-grid,
-  .filters-bar,
-  .auth-split {
+  .filters-bar {
     grid-template-columns: 1fr;
   }
 
-  .auth-brand-panel {
-    padding: 2rem 1.5rem;
+  .admin-stats-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.75rem;
   }
 
-  .auth-card {
-    padding: 2rem 1.5rem;
-  }
-
-  .hero-float-pill {
-    position: static;
-    margin-top: 1rem;
+  .admin-topbar-right .btn-sm {
+    display: none;
   }
 
   .form-card,
   .track-result-card,
   .report-type-card {
-    padding: 1.4rem;
+    padding: 1.35rem;
   }
 
   .track-search-form {
@@ -214,14 +199,6 @@
 
   .stepper-step::before {
     display: none;
-  }
-
-  .admin-topbar {
-    padding: 0.85rem 1rem;
-  }
-
-  .admin-content {
-    padding: 1rem;
   }
 
   .footer-grid {
@@ -240,6 +217,10 @@
     grid-template-columns: 1fr;
   }
 
+  .admin-stats-grid {
+    grid-template-columns: 1fr;
+  }
+
   .hero-actions {
     width: 100%;
     flex-direction: column;
@@ -250,29 +231,13 @@
   }
 
   .hero-trust-row {
-    gap: 0.55rem 1rem;
+    gap: 0.5rem 1rem;
     font-size: 0.76rem;
   }
 
-  .cp-sidebar-fab {
-    top: 12px;
-    left: 10px;
-    width: 38px;
-    height: 38px;
-    border-radius: 11px;
-  }
-
-  .navbar {
-    top: 10px;
-    left: 54px;
-    right: 10px;
-    min-height: 42px;
-    padding: 0.28rem 0.36rem 0.28rem 0.62rem;
-  }
-
   .brand {
-    font-size: 0.86rem;
-    gap: 0.36rem;
+    font-size: 0.85rem;
+    gap: 0.34rem;
   }
 
   .brand img {
@@ -281,31 +246,36 @@
   }
 
   .nav-login-link {
-    padding: 0.3rem 0.42rem;
+    padding: 0.32rem 0.44rem;
     font-size: 0.7rem;
   }
 
   .nav-report-cta {
-    padding: 0.36rem 0.64rem;
+    padding: 0.34rem 0.62rem;
     font-size: 0.7rem;
+  }
+
+  .admin-user-pill {
+    max-width: 132px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
   }
 }
 
 @media (max-width: 390px) {
   .cp-sidebar-fab {
-    width: 36px;
-    height: 36px;
     left: 8px;
   }
 
   .navbar {
-    left: 50px;
+    left: 58px;
     right: 8px;
-    padding: 0.26rem 0.3rem 0.26rem 0.5rem;
+    padding: 0.24rem 0.3rem 0.24rem 0.5rem;
   }
 
   .brand {
-    font-size: 0.8rem;
+    font-size: 0.78rem;
   }
 
   .brand img {
@@ -318,12 +288,12 @@
   }
 
   .nav-login-link {
-    padding: 0.28rem 0.34rem;
+    padding: 0.3rem 0.36rem;
     font-size: 0.66rem;
   }
 
   .nav-report-cta {
-    padding: 0.34rem 0.54rem;
+    padding: 0.32rem 0.52rem;
     font-size: 0.66rem;
   }
 }
