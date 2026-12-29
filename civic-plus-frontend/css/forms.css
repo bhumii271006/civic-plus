@@ -523,11 +523,11 @@ textarea.form-control {
    Admin Auth: JheelRakshak Split Panel (>= 1024px) & 3D Flip (< 1024px)
    ===================================================================== */
 .auth-wrapper {
-  min-height: 100vh;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: clamp(5.5rem, 11vh, 7rem) clamp(1rem, 3vw, 1.75rem) 3rem;
+  flex: 1;
+  min-height: calc(100svh - 68px);
+  display: grid;
+  place-items: center;
+  padding: clamp(1.5rem, 4vh, 2.75rem) clamp(1rem, 3vw, 1.75rem);
   position: relative;
   overflow: clip;
   background-color: var(--background);

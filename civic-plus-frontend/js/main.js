@@ -198,8 +198,8 @@
   function setupMobileNav() {
     const navbar = document.querySelector(".navbar");
 
-    // Skip public sidebar toggle inside /admin/ portal
-    if (document.querySelector(".admin-shell")) return;
+    // Skip public sidebar toggle inside /admin/ portal or standalone auth pages without navbar
+    if (!navbar || document.querySelector(".admin-shell") || document.body.classList.contains("auth-page")) return;
 
     // Ensure standalone fixed top-left PanelLeft toggle exists outside the floating pill navbar
     let toggle = document.getElementById("drawerToggle");
