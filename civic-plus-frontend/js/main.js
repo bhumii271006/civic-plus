@@ -176,31 +176,20 @@
             <img src="assets/images/logo-mark.svg" alt="Civic Plus logo">
             <span>Civic Plus<small>Community Portal</small></span>
           </a>
-          <button type="button" class="cp-drawer-close" id="cpDrawerClose" aria-label="Close navigation menu">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg>
+          <button type="button" class="cp-drawer-close" id="cpDrawerClose" aria-label="Close navigation sidebar">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="11 17 6 12 11 7"/><polyline points="18 17 13 12 18 7"/></svg>
           </button>
         </div>
+        <div class="cp-drawer-section-label">Navigation</div>
         <ul class="cp-drawer-nav">
           ${links.map(l => `
             <li>
               <a href="${l.href}" class="cp-drawer-link${current === l.href ? " active" : ""}">
-                <span class="cp-drawer-link-left">
-                  <span class="cp-drawer-icon">${l.icon}</span>
-                  <span>${l.label}</span>
-                </span>
-                <span aria-hidden="true" style="opacity:0.45;">&rarr;</span>
+                <span class="cp-drawer-icon">${l.icon}</span>
+                <span>${l.label}</span>
               </a>
             </li>`).join("")}
         </ul>
-        <div class="cp-drawer-footer">
-          <a href="admin-login.html" class="cp-drawer-admin-card">
-            <div>
-              <span>Admin Login</span>
-              <small>Review &amp; resolve reports</small>
-            </div>
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><polyline points="10 17 15 12 10 7"/><line x1="15" y1="12" x2="3" y2="12"/></svg>
-          </a>
-        </div>
       </aside>`;
   }
 
@@ -212,7 +201,7 @@
       window.addEventListener("scroll", onScroll, { passive: true });
     }
 
-    // Inject right-side slide-out drawer once on public pages (skip inside /admin/)
+    // Inject left-side slide-out sidebar once on public pages (skip inside /admin/)
     if (document.querySelector(".admin-shell")) return;
     const toggle = document.getElementById("drawerToggle");
     if (!toggle) return;
@@ -224,7 +213,7 @@
     const drawer = document.getElementById("cpDrawer");
     const backdrop = document.getElementById("cpDrawerBackdrop");
     const closeBtn = document.getElementById("cpDrawerClose");
-    const drawerLinks = drawer.querySelectorAll(".cp-drawer-link, .cp-drawer-admin-card");
+    const drawerLinks = drawer.querySelectorAll(".cp-drawer-link");
 
     function openDrawer() {
       drawer.classList.add("open");
@@ -236,8 +225,8 @@
       if (typeof window.gsap !== "undefined" && !prefersReducedMotion()) {
         window.gsap.fromTo(
           drawerLinks,
-          { x: 18, opacity: 0 },
-          { x: 0, opacity: 1, duration: 0.42, stagger: 0.045, delay: 0.08, ease: "power3.out", clearProps: "transform" }
+          { x: -14, opacity: 0 },
+          { x: 0, opacity: 1, duration: 0.38, stagger: 0.04, delay: 0.06, ease: "power3.out", clearProps: "transform" }
         );
       }
       if (closeBtn) closeBtn.focus();

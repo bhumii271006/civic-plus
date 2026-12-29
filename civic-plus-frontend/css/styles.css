@@ -344,21 +344,21 @@ code {
   transform: translateX(-50%);
   z-index: 1000;
   width: calc(100% - 2rem);
-  max-width: 980px;
+  max-width: 1000px;
   height: 62px;
-  padding: 0 0.55rem 0 0.85rem;
+  padding: 0 0.55rem 0 0.55rem;
   border-radius: 9999px;
-  background: rgba(247, 248, 243, 0.82);
+  background: rgba(247, 248, 243, 0.84);
   backdrop-filter: blur(18px) saturate(145%);
   -webkit-backdrop-filter: blur(18px) saturate(145%);
-  border: 1px solid rgba(255, 255, 255, 0.65);
-  box-shadow: 0 12px 36px rgba(18, 60, 58, 0.14), inset 0 1px rgba(255, 255, 255, 0.8);
+  border: 1px solid rgba(255, 255, 255, 0.68);
+  box-shadow: 0 12px 36px rgba(18, 60, 58, 0.14), inset 0 1px rgba(255, 255, 255, 0.82);
   transition: background-color var(--transition), box-shadow var(--transition), border-color var(--transition), top var(--transition);
 }
 
 .navbar.is-scrolled {
   top: 12px;
-  background: rgba(255, 255, 255, 0.92);
+  background: rgba(255, 255, 255, 0.94);
   border-color: rgba(18, 60, 58, 0.12);
   box-shadow: 0 14px 38px rgba(18, 60, 58, 0.16), inset 0 1px #FFFFFF;
 }
@@ -371,7 +371,16 @@ code {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 0.75rem;
+  gap: 0.65rem;
+  min-width: 0;
+}
+
+.nav-left {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-width: 0;
+  flex-shrink: 0;
 }
 
 .brand {
@@ -479,15 +488,15 @@ code {
 }
 
 /* =====================================================================
-   Slide-Out Frosted-Glass Sidebar Drawer
+   Left-Side Slide-Out Sidebar (JheelRakshak Dashboard Style)
    ===================================================================== */
 .cp-drawer-backdrop {
   position: fixed;
   inset: 0;
   z-index: 1900;
-  background: rgba(12, 42, 41, 0.46);
-  backdrop-filter: blur(6px);
-  -webkit-backdrop-filter: blur(6px);
+  background: rgba(12, 42, 41, 0.42);
+  backdrop-filter: blur(5px);
+  -webkit-backdrop-filter: blur(5px);
   opacity: 0;
   pointer-events: none;
   transition: opacity 0.34s var(--ease);
@@ -500,22 +509,22 @@ code {
 
 .cp-drawer {
   position: fixed;
-  top: 14px;
-  right: 14px;
-  bottom: 14px;
-  width: min(360px, calc(100vw - 28px));
+  top: 0;
+  left: 0;
+  bottom: 0;
+  width: min(296px, 86vw);
   z-index: 2000;
   display: flex;
   flex-direction: column;
-  padding: 1.4rem;
-  border-radius: 24px;
-  background: rgba(247, 248, 243, 0.94);
-  backdrop-filter: blur(24px) saturate(150%);
-  -webkit-backdrop-filter: blur(24px) saturate(150%);
-  border: 1px solid rgba(255, 255, 255, 0.85);
-  box-shadow: 0 28px 64px -12px rgba(12, 42, 41, 0.32), inset 0 1px #FFFFFF;
-  transform: translateX(calc(100% + 28px));
-  transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+  padding: 1.25rem 1rem 1.5rem;
+  border-radius: 0 20px 20px 0;
+  background: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(22px) saturate(140%);
+  -webkit-backdrop-filter: blur(22px) saturate(140%);
+  border-right: 1px solid rgba(18, 60, 58, 0.08);
+  box-shadow: 18px 0 48px -12px rgba(12, 42, 41, 0.22);
+  transform: translateX(-100%);
+  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .cp-drawer.open {
@@ -526,29 +535,40 @@ code {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding-bottom: 1.15rem;
-  margin-bottom: 1rem;
-  border-bottom: 1px solid var(--border);
+  gap: 0.75rem;
+  padding: 0.2rem 0.35rem 1.15rem;
+  margin-bottom: 0.85rem;
+  border-bottom: 1px solid rgba(18, 60, 58, 0.08);
 }
 
 .cp-drawer-close {
-  width: 38px;
-  height: 38px;
-  border-radius: 9999px;
-  border: 1px solid var(--border);
-  background: rgba(255, 255, 255, 0.85);
-  color: var(--primary);
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  border: 1px solid rgba(18, 60, 58, 0.10);
+  background: var(--background);
+  color: var(--text-secondary);
   display: inline-flex;
   align-items: center;
   justify-content: center;
   cursor: pointer;
-  transition: background-color var(--transition), transform 0.2s var(--ease);
+  flex-shrink: 0;
+  transition: background-color var(--transition), color var(--transition), border-color var(--transition);
 }
 
 .cp-drawer-close:hover {
-  background: var(--primary);
-  color: #FFFFFF;
-  transform: rotate(90deg);
+  background: var(--primary-light);
+  border-color: rgba(18, 60, 58, 0.2);
+  color: var(--primary);
+}
+
+.cp-drawer-section-label {
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  padding: 0.2rem 0.75rem 0.45rem;
 }
 
 .cp-drawer-nav {
@@ -557,7 +577,7 @@ code {
   padding: 0;
   display: flex;
   flex-direction: column;
-  gap: 0.35rem;
+  gap: 0.3rem;
   flex: 1;
   overflow-y: auto;
 }
@@ -565,90 +585,41 @@ code {
 .cp-drawer-link {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 0.75rem;
-  padding: 0.82rem 1rem;
+  gap: 0.78rem;
+  padding: 0.74rem 0.9rem;
   border-radius: 14px;
-  font-size: 0.96rem;
-  font-weight: 600;
-  color: var(--primary);
-  border: 1px solid transparent;
-  transition: background-color var(--transition), border-color var(--transition), transform 0.2s var(--ease), color var(--transition);
-}
-
-.cp-drawer-link-left {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.75rem;
+  font-size: 0.93rem;
+  font-weight: 500;
+  color: #52636A;
+  transition: background-color var(--transition), color var(--transition), transform 0.18s var(--ease);
 }
 
 .cp-drawer-icon {
-  width: 34px;
-  height: 34px;
-  border-radius: 10px;
-  background: rgba(18, 60, 58, 0.06);
-  color: var(--primary);
+  width: 22px;
+  height: 22px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
-  transition: background-color var(--transition), color var(--transition);
+  color: currentColor;
+  opacity: 0.9;
 }
 
 .cp-drawer-link:hover {
-  background: #FFFFFF;
-  border-color: var(--border);
-  transform: translateX(-2px);
-}
-
-.cp-drawer-link:hover .cp-drawer-icon {
-  background: var(--accent-light);
-  color: var(--accent);
+  background: rgba(18, 60, 58, 0.05);
+  color: var(--primary);
 }
 
 .cp-drawer-link.active {
-  background: #FFFFFF;
-  border-color: var(--success-border);
-  color: var(--accent-dark);
-  box-shadow: var(--shadow-xs);
-}
-
-.cp-drawer-link.active .cp-drawer-icon {
-  background: var(--accent);
+  background: #123C3A;
   color: #FFFFFF;
-}
-
-.cp-drawer-footer {
-  margin-top: 1rem;
-  padding-top: 1rem;
-  border-top: 1px solid var(--border);
-}
-
-.cp-drawer-admin-card {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.75rem;
-  padding: 0.9rem 1.05rem;
-  border-radius: 16px;
-  background: linear-gradient(145deg, var(--primary) 0%, #0F3834 100%);
-  color: #FFFFFF;
-  font-size: 0.9rem;
   font-weight: 600;
-  box-shadow: var(--shadow-sm);
-  transition: transform var(--transition), box-shadow var(--transition);
+  box-shadow: 0 8px 18px -8px rgba(18, 60, 58, 0.45);
 }
 
-.cp-drawer-admin-card small {
-  display: block;
-  font-size: 0.73rem;
-  font-weight: 500;
-  color: var(--aqua);
-}
-
-.cp-drawer-admin-card:hover {
-  transform: translateY(-2px);
-  box-shadow: var(--shadow-md);
+.cp-drawer-link.active:hover {
+  background: #174D4A;
+  color: #FFFFFF;
 }
 
 body.drawer-open {
@@ -771,11 +742,12 @@ body.drawer-open {
 .hero-fullbleed {
   position: relative;
   min-height: 92vh;
+  min-height: 92svh;
   display: flex;
   align-items: center;
   justify-content: center;
   text-align: center;
-  padding: 7.5rem 0 7rem;
+  padding: clamp(6.75rem, 12vw, 8.25rem) 0 clamp(5.75rem, 9vw, 7.25rem);
   background-color: var(--primary-dark);
   overflow: clip;
 }
@@ -829,29 +801,29 @@ body.drawer-open {
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
-  padding: 0.44rem 1.15rem;
+  padding: 0.42rem clamp(0.85rem, 2.5vw, 1.15rem);
   border-radius: 9999px;
   background: rgba(255, 255, 255, 0.16);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
   border: 1px solid rgba(255, 255, 255, 0.34);
   color: #F7F8F3;
-  font-size: 0.79rem;
+  font-size: clamp(0.72rem, 1.6vw, 0.8rem);
   font-weight: 600;
-  letter-spacing: 0.04em;
-  margin-bottom: 1.65rem;
+  letter-spacing: 0.03em;
+  margin-bottom: clamp(1.2rem, 2.5vw, 1.65rem);
   box-shadow: 0 8px 24px rgba(12, 42, 41, 0.2);
 }
 
 .hero-fullbleed h1 {
   font-family: var(--font-display);
-  font-size: clamp(2.65rem, 6vw, 4.65rem);
+  font-size: clamp(2.15rem, 5.8vw, 4.65rem);
   font-weight: 600;
-  line-height: 1.07;
+  line-height: 1.08;
   letter-spacing: -0.032em;
   color: #FFFFFF;
   text-shadow: 0 6px 32px rgba(12, 42, 41, 0.38);
-  margin-bottom: 1.4rem;
+  margin-bottom: clamp(1rem, 2vw, 1.4rem);
 }
 
 .hero-fullbleed h1 .hero-accent-line {
