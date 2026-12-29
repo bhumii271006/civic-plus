@@ -151,8 +151,22 @@
   }
 
   .hero-fullbleed {
-    min-height: min(94svh, 720px);
-    padding: 5.5rem 1rem 3.5rem;
+    min-height: 100svh;
+    min-height: 100dvh;
+    padding: 6.25rem 1.15rem 5.5rem;
+  }
+
+  .hero-bg-media {
+    background-position: center 22%;
+  }
+
+  .hero-centered {
+    max-width: 100%;
+    gap: 0.2rem;
+  }
+
+  .hero-actions .btn {
+    min-height: 48px;
   }
 
   .page-header {
@@ -223,11 +237,14 @@
 
   .hero-actions {
     width: 100%;
+    max-width: 340px;
     flex-direction: column;
+    gap: 0.7rem;
   }
 
   .hero-actions .btn {
     width: 100%;
+    min-height: 48px;
   }
 
   .hero-trust-row {
