@@ -133,6 +133,8 @@
     requestAnimationFrame(tick);
   }
 
+  const PANEL_LEFT_ICON = `<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="3"/><path d="M9 3v18"/></svg>`;
+
   function buildDrawerHtml() {
     const current = (window.location.pathname.split("/").pop() || "index.html").toLowerCase();
     const links = [
@@ -176,8 +178,8 @@
             <img src="assets/images/logo-mark.svg" alt="Civic Plus logo">
             <span>Civic Plus<small>Community Portal</small></span>
           </a>
-          <button type="button" class="cp-drawer-close" id="cpDrawerClose" aria-label="Close navigation sidebar">
-            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="11 17 6 12 11 7"/><polyline points="18 17 13 12 18 7"/></svg>
+          <button type="button" class="cp-drawer-close" id="cpDrawerClose" aria-label="Collapse navigation sidebar">
+            ${PANEL_LEFT_ICON}
           </button>
         </div>
         <div class="cp-drawer-section-label">Navigation</div>
@@ -195,16 +197,33 @@
 
   function setupMobileNav() {
     const navbar = document.querySelector(".navbar");
+
+    // Skip public sidebar toggle inside /admin/ portal
+    if (document.querySelector(".admin-shell")) return;
+
+    // Ensure standalone fixed top-left PanelLeft toggle exists outside the floating pill navbar
+    let toggle = document.getElementById("drawerToggle");
+    if (!toggle) {
+      toggle = document.createElement("button");
+      toggle.type = "button";
+      toggle.id = "drawerToggle";
+      toggle.className = "cp-sidebar-fab";
+      toggle.setAttribute("aria-label", "Open navigation sidebar");
+      toggle.setAttribute("aria-expanded", "false");
+      toggle.setAttribute("aria-controls", "cpDrawer");
+      toggle.innerHTML = PANEL_LEFT_ICON;
+      document.body.appendChild(toggle);
+    }
+
     if (navbar) {
-      const onScroll = () => navbar.classList.toggle("is-scrolled", window.scrollY > 18);
+      const onScroll = () => {
+        const scrolled = window.scrollY > 18;
+        navbar.classList.toggle("is-scrolled", scrolled);
+        toggle.classList.toggle("is-scrolled", scrolled);
+      };
       onScroll();
       window.addEventListener("scroll", onScroll, { passive: true });
     }
-
-    // Inject left-side slide-out sidebar once on public pages (skip inside /admin/)
-    if (document.querySelector(".admin-shell")) return;
-    const toggle = document.getElementById("drawerToggle");
-    if (!toggle) return;
 
     if (!document.getElementById("cpDrawer")) {
       document.body.insertAdjacentHTML("beforeend", buildDrawerHtml());
