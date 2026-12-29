@@ -729,9 +729,9 @@ textarea.form-control {
   pointer-events: none;
   background: linear-gradient(
     180deg,
-    rgba(18, 60, 58, 0.55) 0%,
-    rgba(18, 60, 58, 0.15) 45%,
-    rgba(10, 32, 31, 0.45) 100%
+    rgba(18, 60, 58, 0.08) 0%,
+    rgba(18, 60, 58, 0.12) 55%,
+    rgba(10, 32, 31, 0.65) 100%
   );
 }
 
@@ -741,7 +741,7 @@ textarea.form-control {
   }
 }
 
-/* On desktop keep ONLY logo + Civic Plus on the photo panel */
+/* On desktop keep ONLY bottom-centered frosted badge + Civic Plus */
 @media (min-width: 1024px) {
   .auth-back-mobile-only {
     display: none !important;
@@ -749,6 +749,21 @@ textarea.form-control {
 
   .auth-face-back {
     min-height: 540px;
+    justify-content: flex-end;
+    align-items: center;
+    padding-bottom: 2rem;
+    text-align: center;
+  }
+
+  .auth-face-back .auth-back-content {
+    align-items: center;
+    gap: 0;
+  }
+
+  .auth-face-back .auth-panel-brand {
+    flex-direction: column;
+    align-items: center;
+    gap: 0;
   }
 }
 
@@ -768,15 +783,37 @@ textarea.form-control {
   display: inline-flex;
   align-items: center;
   gap: 0.65rem;
-  font-weight: 800;
-  font-size: 1.14rem;
-  letter-spacing: -0.025em;
   color: #FFFFFF;
-  text-shadow: 0 2px 12px rgba(10, 32, 31, 0.48);
 }
 
-.auth-panel-brand img {
-  filter: drop-shadow(0 3px 10px rgba(10, 32, 31, 0.38));
+.auth-brand-badge {
+  width: 44px;
+  height: 44px;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.18);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  box-shadow: 0 8px 20px -6px rgba(10, 32, 31, 0.36);
+}
+
+.auth-brand-name {
+  margin-top: 0.5rem;
+  font-size: 1rem;
+  font-weight: 600;
+  color: #FFFFFF;
+  letter-spacing: 0.01em;
+  text-shadow: 0 2px 10px rgba(10, 32, 31, 0.48);
+}
+
+@media (max-width: 1023px) {
+  .auth-brand-name {
+    margin-top: 0;
+  }
 }
 
 .auth-panel-brand span {
