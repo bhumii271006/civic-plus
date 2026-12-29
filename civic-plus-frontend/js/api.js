@@ -80,7 +80,7 @@ async function apiRequest(path, options = {}) {
       credentials: includeCredentials ? "include" : "same-origin"
     });
   } catch {
-    const err = new Error("Unable to reach the Civic Plus server. Please verify the Spring Boot backend is running on http://localhost:8080.");
+    const err = new Error("Unable to reach the Civic Plus server. The backend may be waking up (free tier can take ~50s) — please wait a moment and try again.");
     err.status = 0;
     throw err;
   }
