@@ -13,72 +13,62 @@
 </head>
 <body>
   <header class="navbar">
-    <div class="container navbar-inner">
+    <div class="navbar-inner">
       <a href="index.html" class="brand">
         <img src="assets/images/logo-mark.svg" alt="Civic Plus logo">
         <span>Civic Plus<small>Community Reporting</small></span>
       </a>
-      <button class="nav-toggle" id="navToggle" type="button" aria-label="Toggle navigation menu" aria-expanded="false">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
-      </button>
-      <nav aria-label="Primary Navigation">
-        <ul class="nav-links" id="navLinks">
-          <li><a href="index.html" class="active">Home</a></li>
-          <li><a href="animal-issues.html">Animal Issues</a></li>
-          <li><a href="location-issues.html">Location Issues</a></li>
-          <li><a href="track-report.html">Track Report</a></li>
-          <li><a href="about.html">About Us</a></li>
-          <li><a href="contact.html">Contact</a></li>
-          <li><a href="admin-login.html" class="nav-admin">Admin Login</a></li>
-        </ul>
-      </nav>
+      <div class="nav-actions">
+        <a href="admin-login.html" class="nav-login-link">Log In</a>
+        <a href="#report-categories" class="nav-report-cta" data-magnetic>Report an Issue</a>
+        <button class="nav-drawer-btn" id="drawerToggle" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="cpDrawer">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+      </div>
     </div>
   </header>
 
   <main>
-    <!-- Hero Section -->
-    <section class="hero" data-hero-root>
-      <div class="cp-orb-field" aria-hidden="true" data-parallax="-26">
-        <div class="cp-orb cp-orb-1"></div>
-        <div class="cp-orb cp-orb-2"></div>
+    <!-- Full-Bleed Editorial Hero -->
+    <section class="hero-fullbleed" data-hero-root>
+      <div class="hero-bg-media" data-parallax="26" aria-hidden="true"></div>
+      <div class="hero-overlay" aria-hidden="true"></div>
+      <div class="cp-orb-field" aria-hidden="true">
+        <div class="cp-orb cp-orb-1 cp-orb-dark"></div>
+        <div class="cp-orb cp-orb-2 cp-orb-dark"></div>
       </div>
-      <div class="container hero-grid">
-        <div>
-          <span class="hero-tagline" data-hero>
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
-            Your Voice. Your Community. Your Change.
+      <div class="container hero-centered">
+        <span class="hero-badge-pill" data-hero>
+          <span class="pulse-dot" aria-hidden="true"></span>
+          Empowering Cleaner, Safer Communities
+        </span>
+        <h1>
+          <span data-split-words>Every Street Deserves a</span>
+          <span class="hero-accent-line" data-hero>Better Tomorrow.</span>
+        </h1>
+        <p class="hero-description" data-hero>
+          Geo-tagged civic &amp; animal grievance reporting connecting citizens with transparent tracking and real-time resolution.
+        </p>
+        <div class="hero-actions" data-hero>
+          <a href="#report-categories" class="btn btn-secondary btn-lg" data-magnetic>Report an Issue <span class="btn-arrow" aria-hidden="true">&rarr;</span></a>
+          <a href="#how-it-works" class="btn btn-frosted btn-lg" data-magnetic>Explore How It Works</a>
+        </div>
+        <div class="hero-trust-row" data-hero>
+          <span>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#8DDDD0" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+            Live Status Tracking
           </span>
-          <h1 data-split-words>Together, Let's Build a Better Community</h1>
-          <p class="hero-description" data-hero>
-            Report injured or stray animals and public infrastructure issues like potholes, broken streetlights, or garbage dumping. Attach a photograph, pin the exact location on a map, and track resolution status in real time.
-          </p>
-          <div class="hero-actions" data-hero>
-            <a href="#report-categories" class="btn btn-primary btn-lg" data-magnetic>Report an Issue <span class="btn-arrow" aria-hidden="true">&rarr;</span></a>
-            <a href="track-report.html" class="btn btn-outline btn-lg" data-magnetic>Track Your Report</a>
-          </div>
-          <div class="hero-trust" data-hero>
-            <span>
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#187C68" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
-              Live Status Tracking
-            </span>
-            <span>
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#187C68" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
-              Photo &amp; Map Verification
-            </span>
-            <span>
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#187C68" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
-              Privacy-Protected Tracking
-            </span>
-          </div>
-        </div>
-        <div class="hero-visual" data-hero-visual data-parallax="18">
-          <img src="assets/images/hero-community.svg" alt="Civic Plus interactive community problem reporting illustration">
-          <div class="hero-float-pill" data-hero-float>
-            <span class="pulse-dot" aria-hidden="true"></span>
-            Live updates from MySQL
-          </div>
+          <span>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#8DDDD0" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+            Photo &amp; Map Verification
+          </span>
+          <span>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#8DDDD0" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+            Privacy-Protected Tracking
+          </span>
         </div>
       </div>
+      <div class="hero-bottom-fade" aria-hidden="true"></div>
     </section>
 
     <!-- Problem Reporting Cards -->
@@ -127,7 +117,7 @@
     </section>
 
     <!-- How It Works -->
-    <section class="section section-muted">
+    <section class="section section-muted" id="how-it-works">
       <div class="container">
         <div class="section-header" data-reveal>
           <span class="section-eyebrow">Simple 4-Step Process</span>
@@ -221,7 +211,8 @@
           <p style="margin-bottom: 1.5rem;">
             Civic Plus provides a structured, reliable channel for reporting neighborhood challenges. Instead of scattered phone calls or unrecorded complaints, every report is securely stored, timestamped, assigned a unique tracking ID, and monitored through a dedicated admin dashboard.
           </p>
-          <a href="about.html" class="btn btn-primary">Learn More About Us</a>
+          <a href="about.html" class="btn btn-primary" data-magnetic>Learn More About Us <span class="btn-arrow" aria-hidden="true">&rarr;</span></a>
+          <img src="assets/images/hero-community.svg" alt="Civic Plus reporting map and status dashboard illustration" style="margin-top:2rem;border-radius:var(--radius-xl);border:1px solid var(--border);box-shadow:var(--shadow-sm);" loading="lazy">
         </div>
         <div class="feature-list" data-stagger>
           <div class="card cp-glass-card feature-item">

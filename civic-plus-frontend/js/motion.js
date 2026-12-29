@@ -153,7 +153,7 @@
    * 4. Hero & Page Entrance Timeline (GSAP)
    */
   function initHeroAnimations() {
-    const heroScope = document.querySelector("[data-hero-root]") || document.querySelector(".hero") || document.querySelector(".page-header");
+    const heroScope = document.querySelector("[data-hero-root]") || document.querySelector(".hero-fullbleed") || document.querySelector(".page-header");
     if (!heroScope) return;
 
     const splitHeading = heroScope.querySelector("[data-split-words]");
@@ -161,6 +161,7 @@
     const heroItems = heroScope.querySelectorAll("[data-hero]");
     const heroVisual = heroScope.querySelector("[data-hero-visual]");
     const heroFloats = heroScope.querySelectorAll("[data-hero-float]");
+    const heroBg = heroScope.querySelector(".hero-bg-media");
 
     if (prefersReduced() || !hasGsap()) {
       revealAllFallback();
@@ -168,6 +169,15 @@
     }
 
     const tl = gsap.timeline({ defaults: { ease: "power3.out" } });
+
+    if (heroBg) {
+      tl.fromTo(
+        heroBg,
+        { scale: 1.07 },
+        { scale: 1, duration: 1.35, ease: "power2.out" },
+        0
+      );
+    }
 
     if (wordNodes.length) {
       tl.fromTo(

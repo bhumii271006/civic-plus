@@ -467,11 +467,11 @@ textarea.form-control {
 
 /* Admin Sign-In Split Layout */
 .auth-wrapper {
-  min-height: calc(100vh - var(--nav-height) - 86px);
+  min-height: 100vh;
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 3rem 1.25rem;
+  padding: 7.25rem 1.25rem 3.5rem;
   position: relative;
   overflow: hidden;
 }

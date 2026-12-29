@@ -98,12 +98,37 @@
 }
 
 @media (max-width: 768px) {
-  .section {
-    padding: 3.25rem 0;
+  .navbar {
+    top: 12px;
+    width: calc(100% - 1.25rem);
+    height: 58px;
+    padding: 0 0.42rem 0 0.72rem;
   }
 
-  .hero {
-    padding: 3rem 0 2.75rem;
+  .nav-login-link {
+    display: none;
+  }
+
+  .nav-report-cta {
+    padding: 0.46rem 0.88rem;
+    font-size: 0.81rem;
+  }
+
+  .brand small {
+    display: none;
+  }
+
+  .hero-fullbleed {
+    min-height: 86vh;
+    padding: 6.8rem 0 5.5rem;
+  }
+
+  .section {
+    padding: 3.4rem 0;
+  }
+
+  .page-header {
+    padding: 6.5rem 0 2.6rem;
   }
 
   .container {

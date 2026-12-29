@@ -133,21 +133,133 @@
     requestAnimationFrame(tick);
   }
 
-  function setupMobileNav() {
-    const toggle = document.getElementById("navToggle");
-    const links = document.getElementById("navLinks");
-    const navbar = document.querySelector(".navbar");
+  function buildDrawerHtml() {
+    const current = (window.location.pathname.split("/").pop() || "index.html").toLowerCase();
+    const links = [
+      {
+        href: "index.html",
+        label: "Home",
+        icon: `<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>`
+      },
+      {
+        href: "animal-issues.html",
+        label: "Report Animal Issue",
+        icon: `<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="4" r="2"/><circle cx="18" cy="8" r="2"/><circle cx="20" cy="16" r="2"/><path d="M9 10a5 5 0 0 1 5 5v3.5a3.5 3.5 0 0 1-6.84 1.045Q6.52 17.48 4.46 16.84A3.5 3.5 0 0 1 5.5 10Z"/></svg>`
+      },
+      {
+        href: "location-issues.html",
+        label: "Report Location Issue",
+        icon: `<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>`
+      },
+      {
+        href: "track-report.html",
+        label: "Track Report",
+        icon: `<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>`
+      },
+      {
+        href: "about.html",
+        label: "About",
+        icon: `<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>`
+      },
+      {
+        href: "contact.html",
+        label: "Contact",
+        icon: `<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>`
+      }
+    ];
 
+    return `
+      <div class="cp-drawer-backdrop" id="cpDrawerBackdrop" aria-hidden="true"></div>
+      <aside class="cp-drawer" id="cpDrawer" role="dialog" aria-modal="true" aria-label="Site navigation" aria-hidden="true">
+        <div class="cp-drawer-header">
+          <a href="index.html" class="brand">
+            <img src="assets/images/logo-mark.svg" alt="Civic Plus logo">
+            <span>Civic Plus<small>Community Portal</small></span>
+          </a>
+          <button type="button" class="cp-drawer-close" id="cpDrawerClose" aria-label="Close navigation menu">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg>
+          </button>
+        </div>
+        <ul class="cp-drawer-nav">
+          ${links.map(l => `
+            <li>
+              <a href="${l.href}" class="cp-drawer-link${current === l.href ? " active" : ""}">
+                <span class="cp-drawer-link-left">
+                  <span class="cp-drawer-icon">${l.icon}</span>
+                  <span>${l.label}</span>
+                </span>
+                <span aria-hidden="true" style="opacity:0.45;">&rarr;</span>
+              </a>
+            </li>`).join("")}
+        </ul>
+        <div class="cp-drawer-footer">
+          <a href="admin-login.html" class="cp-drawer-admin-card">
+            <div>
+              <span>Admin Login</span>
+              <small>Review &amp; resolve reports</small>
+            </div>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/><polyline points="10 17 15 12 10 7"/><line x1="15" y1="12" x2="3" y2="12"/></svg>
+          </a>
+        </div>
+      </aside>`;
+  }
+
+  function setupMobileNav() {
+    const navbar = document.querySelector(".navbar");
     if (navbar) {
-      const onScroll = () => navbar.classList.toggle("is-scrolled", window.scrollY > 12);
+      const onScroll = () => navbar.classList.toggle("is-scrolled", window.scrollY > 18);
       onScroll();
       window.addEventListener("scroll", onScroll, { passive: true });
     }
 
-    if (!toggle || !links) return;
+    // Inject right-side slide-out drawer once on public pages (skip inside /admin/)
+    if (document.querySelector(".admin-shell")) return;
+    const toggle = document.getElementById("drawerToggle");
+    if (!toggle) return;
+
+    if (!document.getElementById("cpDrawer")) {
+      document.body.insertAdjacentHTML("beforeend", buildDrawerHtml());
+    }
+
+    const drawer = document.getElementById("cpDrawer");
+    const backdrop = document.getElementById("cpDrawerBackdrop");
+    const closeBtn = document.getElementById("cpDrawerClose");
+    const drawerLinks = drawer.querySelectorAll(".cp-drawer-link, .cp-drawer-admin-card");
+
+    function openDrawer() {
+      drawer.classList.add("open");
+      backdrop.classList.add("open");
+      drawer.setAttribute("aria-hidden", "false");
+      toggle.setAttribute("aria-expanded", "true");
+      document.body.classList.add("drawer-open");
+
+      if (typeof window.gsap !== "undefined" && !prefersReducedMotion()) {
+        window.gsap.fromTo(
+          drawerLinks,
+          { x: 18, opacity: 0 },
+          { x: 0, opacity: 1, duration: 0.42, stagger: 0.045, delay: 0.08, ease: "power3.out", clearProps: "transform" }
+        );
+      }
+      if (closeBtn) closeBtn.focus();
+    }
+
+    function closeDrawer() {
+      drawer.classList.remove("open");
+      backdrop.classList.remove("open");
+      drawer.setAttribute("aria-hidden", "true");
+      toggle.setAttribute("aria-expanded", "false");
+      document.body.classList.remove("drawer-open");
+      toggle.focus();
+    }
+
     toggle.addEventListener("click", () => {
-      const open = links.classList.toggle("open");
-      toggle.setAttribute("aria-expanded", String(open));
+      if (drawer.classList.contains("open")) closeDrawer();
+      else openDrawer();
+    });
+    if (closeBtn) closeBtn.addEventListener("click", closeDrawer);
+    backdrop.addEventListener("click", closeDrawer);
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && drawer.classList.contains("open")) closeDrawer();
     });
   }
 
