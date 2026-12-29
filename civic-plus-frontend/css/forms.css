@@ -630,8 +630,13 @@ textarea.form-control {
 }
 
 .auth-form-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.42rem;
+  padding: 0.34rem 0.9rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--success-border);
   background: var(--accent-light);
-  border-color: var(--success-border);
   color: var(--accent-dark);
   margin-bottom: 0.9rem;
 }
