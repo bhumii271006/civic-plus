@@ -23,20 +23,19 @@
       <div class="auth-flip-card" id="authFlipCard">
         <!-- Front Face (Mobile 3D Flip) / Right Form Panel (Desktop Split) -->
         <section class="auth-face auth-face-front" aria-label="Administrator Sign In">
+          <a href="index.html" class="auth-back-arrow" aria-label="Back to home">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+          </a>
+
           <div class="auth-card-head">
-            <span class="section-eyebrow auth-form-eyebrow">
-              <span class="pulse-dot auth-eyebrow-dot" aria-hidden="true"></span>
-              Authorized Portal
-            </span>
-            <h1>Administrator Sign In</h1>
-            <p>Access the Civic Plus workspace to review verified reports and publish live status updates.</p>
+            <h1>Welcome back</h1>
           </div>
 
           <div id="loginAlert"></div>
 
           <form id="adminLoginForm" novalidate>
             <div class="form-group mb-2">
-              <label for="email">Admin Email</label>
+              <label for="email">Email</label>
               <input type="email" id="email" name="email" class="form-control auth-input" required autocomplete="username" placeholder="admin@example.com">
               <span class="field-error" id="emailError"></span>
             </div>
@@ -49,13 +48,9 @@
               <span class="field-error" id="passwordError"></span>
             </div>
             <button type="submit" class="btn btn-lg auth-submit-btn" id="loginBtn" data-magnetic>
-              Sign In to Dashboard <span class="btn-arrow" aria-hidden="true">&rarr;</span>
+              Sign In
             </button>
           </form>
-
-          <p class="auth-form-footnote">
-            Credentials are validated server-side via BCrypt &amp; protected with cross-site CSRF tokens. Nothing is stored in browser storage.
-          </p>
 
           <button type="button" class="auth-flip-trigger" data-flip-to="back">
             Access &amp; Security Guide <span aria-hidden="true">&rarr;</span>
