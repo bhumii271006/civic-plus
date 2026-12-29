@@ -50,7 +50,9 @@ public class SecurityConfig {
         this.objectMapper = objectMapper;
         this.allowedOrigins = Arrays.stream(origins.split(","))
                 .map(String::trim)
-                .filter(s -> !s.isEmpty())
+                .map(s -> s.replaceAll("/+$", ""))
+                .filter(s -> !s.isEmpty() && !"*".equals(s))
+                .distinct()
                 .toList();
         this.cookieSameSite = normalizeSameSite(cookieSameSite);
         this.cookieSecure = cookieSecure || "None".equalsIgnoreCase(this.cookieSameSite);
@@ -98,9 +100,9 @@ public class SecurityConfig {
     @Bean
     public CorsConfigurationSource corsConfigurationSource() {
         CorsConfiguration config = new CorsConfiguration();
-        config.setAllowedOrigins(allowedOrigins);
+        config.setAllowedOriginPatterns(allowedOrigins);
         config.setAllowedMethods(List.of("GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"));
-        config.setAllowedHeaders(List.of("Content-Type", "Accept", "X-XSRF-TOKEN", "X-Requested-With"));
+        config.setAllowedHeaders(List.of("Content-Type", "Accept", "Authorization", "X-XSRF-TOKEN", "X-Requested-With"));
         config.setExposedHeaders(List.of("X-XSRF-TOKEN"));
         config.setAllowCredentials(true);
         config.setMaxAge(3600L);
