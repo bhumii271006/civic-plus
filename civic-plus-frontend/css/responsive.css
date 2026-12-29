@@ -115,6 +115,37 @@
     padding: 0.25rem 0.38rem 0.25rem 0.72rem;
   }
 
+  /* Homepage uses ONE full-width pill navbar with only logo + hamburger on mobile */
+  .home-page .navbar {
+    top: 14px;
+    left: 14px;
+    right: 14px;
+    width: auto;
+    max-width: none;
+    min-height: 52px;
+    padding: 0.35rem 0.4rem 0.35rem 0.85rem;
+  }
+
+  .home-page .navbar .nav-login-link,
+  .home-page .navbar .nav-report-cta {
+    display: none;
+  }
+
+  .home-page .brand {
+    font-size: 1rem;
+    gap: 0.52rem;
+  }
+
+  .home-page .brand img {
+    width: 30px;
+    height: 30px;
+  }
+
+  .nav-menu-btn {
+    min-width: 40px;
+    min-height: 40px;
+  }
+
   .navbar.is-scrolled {
     top: 8px;
   }
@@ -289,6 +320,21 @@
     left: 58px;
     right: 8px;
     padding: 0.24rem 0.3rem 0.24rem 0.5rem;
+  }
+
+  .home-page .navbar {
+    left: 12px;
+    right: 12px;
+    padding: 0.32rem 0.36rem 0.32rem 0.76rem;
+  }
+
+  .home-page .brand {
+    font-size: 0.96rem;
+  }
+
+  .home-page .brand img {
+    width: 28px;
+    height: 28px;
   }
 
   .brand {
