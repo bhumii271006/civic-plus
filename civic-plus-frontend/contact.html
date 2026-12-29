@@ -11,7 +11,7 @@
   <link rel="stylesheet" href="css/forms.css">
   <link rel="stylesheet" href="css/responsive.css">
 </head>
-<body>
+<body class="home-page">
   <header class="navbar">
     <div class="navbar-inner">
       <a href="index.html" class="brand">
@@ -21,12 +21,18 @@
       <div class="nav-actions">
         <a href="admin-login.html" class="nav-login-link">Admin Login</a>
         <a href="index.html#report-categories" class="nav-report-cta" data-magnetic>Report an Issue</a>
+        <button type="button" class="nav-menu-btn" id="drawerToggle" aria-label="Open navigation menu" aria-expanded="false" aria-controls="cpDrawer">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
+        </button>
       </div>
     </div>
   </header>
 
   <section class="page-header" data-hero-root>
-    <div class="cp-orb-field" aria-hidden="true"><div class="cp-orb cp-orb-1 cp-orb-dark"></div></div>
+    <div class="cp-orb-field" aria-hidden="true">
+      <div class="cp-orb cp-orb-1 cp-orb-dark"></div>
+      <div class="cp-orb cp-orb-2 cp-orb-dark"></div>
+    </div>
     <div class="container">
       <h1 data-split-words>Contact Civic Plus</h1>
       <p data-hero>Have a question, suggestion, or feedback about the platform? Send us a message and our administrative team will review it in the dashboard.</p>
@@ -34,57 +40,59 @@
   </section>
 
   <main class="section">
-    <div class="container grid-2" style="align-items:start;">
-      <div class="form-card" data-reveal>
+    <div class="container contact-editorial-grid">
+      <div class="form-card contact-form-card" data-reveal>
         <h2 class="section-title-sm">Send Us a Message</h2>
-        <p class="field-hint mb-3">All submitted inquiries are saved securely to the database for admin review.</p>
+        <p class="field-hint mb-3">All inquiries are routed straight to the Civic Plus admin inbox.</p>
 
         <div id="contactAlert"></div>
 
         <form id="contactForm" novalidate>
           <div class="form-group mb-2">
             <label for="name">Full Name <span class="required-star">*</span></label>
-            <input type="text" id="name" name="name" class="form-control" maxlength="100" required placeholder="Your full name">
+            <input type="text" id="name" name="name" class="form-control contact-input" maxlength="100" required placeholder="Your full name">
             <span class="field-error" id="nameError"></span>
           </div>
           <div class="form-group mb-2">
             <label for="email">Email Address <span class="required-star">*</span></label>
-            <input type="email" id="email" name="email" class="form-control" maxlength="150" required placeholder="you@example.com">
+            <input type="email" id="email" name="email" class="form-control contact-input" maxlength="150" required placeholder="you@example.com">
             <span class="field-error" id="emailError"></span>
           </div>
           <div class="form-group mb-2">
             <label for="subject">Subject <span class="required-star">*</span></label>
-            <input type="text" id="subject" name="subject" class="form-control" maxlength="200" required placeholder="Brief topic of your inquiry">
+            <input type="text" id="subject" name="subject" class="form-control contact-input" maxlength="200" required placeholder="Brief topic of your inquiry">
             <span class="field-error" id="subjectError"></span>
           </div>
           <div class="form-group mb-3">
             <label for="message">Message <span class="required-star">*</span></label>
-            <textarea id="message" name="message" class="form-control" maxlength="3000" required placeholder="Write your message here..."></textarea>
+            <textarea id="message" name="message" class="form-control contact-input" maxlength="3000" required placeholder="Write your message here..."></textarea>
             <span class="field-error" id="messageError"></span>
           </div>
-          <button type="submit" class="btn btn-primary btn-lg" id="contactSubmitBtn" style="width:100%;">Submit Message</button>
+          <button type="submit" class="btn btn-primary btn-lg contact-submit-btn" id="contactSubmitBtn" data-magnetic>Submit Message</button>
         </form>
       </div>
 
-      <div class="stack-md" data-stagger>
-        <div class="card cp-glass-card">
-          <h3 style="font-size:1.1rem;margin-bottom:0.5rem;">Need to Report an Issue Instead?</h3>
-          <p class="mb-2">For faster action on animal welfare or public infrastructure hazards, please submit a dedicated report with a photograph and map pin.</p>
-          <div class="hero-actions" style="justify-content:flex-start;margin-top:0.85rem;">
+      <aside class="contact-hairline-list" aria-label="Quick help links" data-stagger>
+        <div class="contact-hairline-row">
+          <h3>Need to Report an Issue?</h3>
+          <p>For faster action on animal welfare or public hazards, submit a dedicated report with a photo and map pin.</p>
+          <div class="contact-inline-actions">
             <a href="animal-issues.html" class="btn btn-secondary btn-sm">Animal Issue</a>
             <a href="location-issues.html" class="btn btn-primary btn-sm">Location Issue</a>
           </div>
         </div>
-        <div class="card cp-glass-card">
-          <h3 style="font-size:1.1rem;margin-bottom:0.5rem;">Check an Existing Report</h3>
-          <p class="mb-2">Already submitted a complaint? Track real-time updates using your unique Report ID.</p>
-          <a href="track-report.html" class="btn btn-outline btn-sm">Go to Track Report &rarr;</a>
+
+        <div class="contact-hairline-row">
+          <h3>Check an Existing Report</h3>
+          <p>Already submitted a complaint? Follow live status updates with your unique Report ID.</p>
+          <a href="track-report.html" class="contact-text-link">Track Report <span aria-hidden="true">&rarr;</span></a>
         </div>
-        <div class="card cp-glass-card">
-          <h3 style="font-size:1.1rem;margin-bottom:0.5rem;">Message Storage Notice</h3>
-          <p>Email delivery is not configured for local deployments. Your message is stored directly in the Civic Plus MySQL database (<code>contact_messages</code>) so authorized administrators can read and act on it inside the Admin Dashboard.</p>
+
+        <div class="contact-hairline-row">
+          <h3>Message Privacy</h3>
+          <p>Messages are reviewed directly by authorized Civic Plus administrators inside the dashboard.</p>
         </div>
-      </div>
+      </aside>
     </div>
   </main>
 
