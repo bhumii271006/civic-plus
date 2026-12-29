@@ -325,8 +325,22 @@
       renderRecentSkeletons(recentContainer);
     }
 
+    const onWakeRetry = (nextAttempt, maxAttempts) => {
+      renderAlert(
+        statsNotice,
+        `Waking up the Civic Plus server (attempt ${nextAttempt}/${maxAttempts}) — free tier can take ~50s on idle start...`,
+        "info"
+      );
+    };
+
+    let statsUnreachableError = null;
+
     try {
-      const statsRes = await CivicApi.get("/reports/statistics");
+      const statsRes = await CivicApi.get("/reports/statistics", false, {
+        retries: 2,
+        timeoutMs: 45000,
+        onRetry: onWakeRetry
+      });
       const stats = statsRes.data || {};
       statEls.forEach(el => el.classList.remove("skeleton", "skeleton-stat"));
       animateCountUp(statTotal, stats.totalReports ?? 0);
@@ -335,16 +349,36 @@
       animateCountUp(statResolved, stats.resolvedReports ?? 0);
       if (statsNotice) statsNotice.innerHTML = "";
     } catch (err) {
+      if (err && err.status === 0) statsUnreachableError = err;
       statEls.forEach(el => {
         el.classList.remove("skeleton", "skeleton-stat");
         el.textContent = "—";
       });
-      renderAlert(statsNotice, err.message, "warning");
+      if (statsNotice) {
+        statsNotice.innerHTML = `
+          <div class="alert alert-warning" role="alert" style="justify-content:space-between;align-items:center;flex-wrap:wrap;">
+            <span>${escapeHtml(err.message)}</span>
+            <button type="button" class="btn btn-outline btn-sm" id="retryStatsBtn">Retry Now</button>
+          </div>`;
+        const retryBtn = document.getElementById("retryStatsBtn");
+        if (retryBtn) retryBtn.addEventListener("click", () => loadHomePageData());
+      }
     }
 
     if (recentContainer) {
+      if (statsUnreachableError) {
+        recentContainer.innerHTML = `
+          <div class="empty-state">
+            <h3>Recent reports unavailable</h3>
+            <p>${escapeHtml(statsUnreachableError.message)}</p>
+          </div>`;
+        return;
+      }
       try {
-        const recentRes = await CivicApi.get("/reports/recent?limit=6");
+        const recentRes = await CivicApi.get("/reports/recent?limit=6", false, {
+          retries: 1,
+          timeoutMs: 45000
+        });
         const items = Array.isArray(recentRes.data) ? recentRes.data : [];
         if (items.length === 0) {
           recentContainer.innerHTML = `

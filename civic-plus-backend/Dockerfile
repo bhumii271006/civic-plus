@@ -44,5 +44,5 @@ ENV PORT=8080 \
 
 EXPOSE 8080
 
-# exec forwards SIGTERM cleanly to the JVM; binds dynamically to Render's $PORT
-ENTRYPOINT ["sh", "-c", "exec java ${JAVA_OPTS:-} -Dserver.port=${PORT:-8080} -jar /app/app.jar"]
+# exec forwards SIGTERM cleanly to the JVM; TieredStopAtLevel=1 + SerialGC speed up cold starts on Render free tier
+ENTRYPOINT ["sh", "-c", "exec java -XX:TieredStopAtLevel=1 -XX:+UseSerialGC -Xmx384m ${JAVA_OPTS:-} -Dserver.port=${PORT:-8080} -jar /app/app.jar"]
