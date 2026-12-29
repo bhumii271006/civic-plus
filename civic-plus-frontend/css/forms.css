@@ -959,19 +959,22 @@ body.auth-page .footer {
   }
 
   .auth-flip-card {
+    position: relative;
     display: grid;
     grid-template-columns: minmax(0, 1fr);
     align-items: start;
     padding: 0;
     gap: 0;
     background: transparent;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
     border: none;
     box-shadow: none;
     overflow: visible;
     animation: none;
     transform-style: preserve-3d;
     -webkit-transform-style: preserve-3d;
-    transition: transform 0.68s cubic-bezier(0.22, 1, 0.36, 1);
+    transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
   }
 
   .auth-flip-card.is-flipped {
@@ -987,47 +990,67 @@ body.auth-page .footer {
     border-radius: 26px;
     backface-visibility: hidden;
     -webkit-backface-visibility: hidden;
-    box-shadow:
-      0 2px 8px rgba(18, 60, 58, 0.05),
-      0 24px 54px -18px rgba(18, 60, 58, 0.18);
+    transform-style: flat;
+    -webkit-transform-style: flat;
+    background-clip: padding-box;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+
+  /* Strip backdrop-filter on ALL children inside 3D faces to stop Chromium bleed-through */
+  .auth-face * {
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
   }
 
   .auth-face-front {
-    transform: rotateY(0deg);
+    transform: rotateY(0deg) translateZ(1px);
     padding-top: 4.1rem;
-    background: linear-gradient(145deg, rgba(247, 248, 243, 0.96) 0%, rgba(255, 255, 255, 0.90) 100%);
-    backdrop-filter: blur(24px) saturate(160%);
-    -webkit-backdrop-filter: blur(24px) saturate(160%);
-    border: 1px solid rgba(255, 255, 255, 0.55);
-    box-shadow: 0 28px 70px rgba(4, 18, 17, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+    background: #F9FAF7;
+    border: 1px solid rgba(255, 255, 255, 0.75);
+    box-shadow: 0 28px 70px rgba(4, 18, 17, 0.45), inset 0 1px 0 #FFFFFF;
     pointer-events: auto;
+    visibility: visible;
+    transition: visibility 0s linear 0s;
   }
 
   .auth-face-back {
-    transform: rotateY(180deg);
+    transform: rotateY(180deg) translateZ(1px);
+    background: linear-gradient(155deg, #123C3A 0%, #0F3533 100%);
     border: 1px solid rgba(141, 221, 208, 0.34);
     box-shadow: 0 28px 70px rgba(4, 18, 17, 0.48), inset 0 1px 0 rgba(255, 255, 255, 0.18);
     pointer-events: none;
+    visibility: hidden;
+    transition: visibility 0s linear 0.32s;
     justify-content: space-between;
     padding: clamp(1.85rem, 4vw, 2.5rem) clamp(1.5rem, 3.6vw, 2.2rem);
+  }
+
+  .auth-face-back .auth-feature-pill {
+    background: rgba(255, 255, 255, 0.14);
+    border-color: rgba(255, 255, 255, 0.24);
   }
 
   /* Slightly stronger scrim on mobile back face so Security Guide text stays crisp */
   .auth-face-back .auth-panel-scrim {
     background: linear-gradient(
       180deg,
-      rgba(18, 60, 58, 0.72) 0%,
-      rgba(18, 60, 58, 0.62) 45%,
-      rgba(10, 32, 31, 0.90) 100%
+      rgba(18, 60, 58, 0.76) 0%,
+      rgba(18, 60, 58, 0.66) 45%,
+      rgba(10, 32, 31, 0.92) 100%
     );
   }
 
   .auth-flip-card.is-flipped .auth-face-front {
     pointer-events: none;
+    visibility: hidden;
+    transition: visibility 0s linear 0.32s;
   }
 
   .auth-flip-card.is-flipped .auth-face-back {
     pointer-events: auto;
+    visibility: visible;
+    transition: visibility 0s linear 0s;
   }
 
   .auth-flip-trigger {
