@@ -756,9 +756,9 @@ body.drawer-open {
   position: absolute;
   inset: -4% 0;
   z-index: 0;
-  background-image: url("../assets/images/hero-cityscape.jpg");
+  background-image: url("../assets/images/hero-bg.jpg");
   background-size: cover;
-  background-position: center 42%;
+  background-position: center 32%;
   background-repeat: no-repeat;
   will-change: transform;
 }
@@ -768,8 +768,8 @@ body.drawer-open {
   inset: 0;
   z-index: 1;
   background:
-    radial-gradient(ellipse 85% 65% at 50% 44%, rgba(12, 42, 41, 0.56) 0%, rgba(12, 42, 41, 0.72) 100%),
-    linear-gradient(180deg, rgba(12, 42, 41, 0.52) 0%, rgba(18, 60, 58, 0.42) 48%, rgba(12, 42, 41, 0.62) 100%);
+    radial-gradient(ellipse 80% 65% at 50% 42%, rgba(12, 42, 41, 0.44) 0%, rgba(12, 42, 41, 0.66) 100%),
+    linear-gradient(180deg, rgba(12, 42, 41, 0.56) 0%, rgba(18, 60, 58, 0.36) 46%, rgba(12, 42, 41, 0.62) 100%);
 }
 
 .hero-bottom-fade {
