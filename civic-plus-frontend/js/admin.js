@@ -251,11 +251,11 @@
         try {
           await CivicApi.postJson("/admin/logout", {}, true, true);
         } catch {
-          // Proceed to login screen even if session already expired
+          // Proceed to home page even if session already expired
         } finally {
           CivicApi.clearAuthToken();
         }
-        window.location.replace(loginUrl());
+        window.location.replace("/");
       });
     }
   }
