@@ -463,7 +463,8 @@
       boxPadding: 5
     };
 
-    const gridColor = "rgba(18, 60, 58, 0.07)";
+    const gridColor = "rgba(18, 60, 58, 0.06)";
+    const monoFont = { family: '"JetBrains Mono", ui-monospace, monospace', size: 11 };
 
     if (trendCanvas && Array.isArray(stats.monthlyTrend)) {
       destroyChart("trend");
@@ -476,7 +477,7 @@
               label: "Animal Issues",
               data: stats.monthlyTrend.map(p => p.animalCount),
               backgroundColor: "#187C68",
-              hoverBackgroundColor: "#136252",
+              hoverBackgroundColor: "#1F967E",
               borderRadius: 8,
               borderSkipped: false,
               maxBarThickness: 34,
@@ -487,7 +488,7 @@
               label: "Location Issues",
               data: stats.monthlyTrend.map(p => p.locationCount),
               backgroundColor: "#123C3A",
-              hoverBackgroundColor: "#1A524F",
+              hoverBackgroundColor: "#1D5653",
               borderRadius: 8,
               borderSkipped: false,
               maxBarThickness: 34,
@@ -505,6 +506,7 @@
             legend: {
               position: "bottom",
               labels: {
+                color: "#52636A",
                 usePointStyle: true,
                 pointStyle: "circle",
                 boxWidth: 8,
@@ -518,14 +520,14 @@
             x: {
               grid: { display: false },
               border: { display: false },
-              ticks: { font: { size: 11, weight: 600 } }
+              ticks: { color: "#52636A", font: { size: 11, weight: 600 } }
             },
             y: {
               beginAtZero: true,
               suggestedMax: 3,
               grid: { color: gridColor },
               border: { display: false },
-              ticks: { precision: 0, font: { size: 11 } }
+              ticks: { color: "#52636A", precision: 0, font: monoFont }
             }
           }
         }
@@ -556,7 +558,7 @@
           ctx.fillStyle = "#123C3A";
           ctx.font = '700 28px "JetBrains Mono", ui-monospace, monospace';
           ctx.fillText(String(totalCount), centerX, centerY - 7);
-          ctx.fillStyle = "#6C7C82";
+          ctx.fillStyle = "#52636A";
           ctx.font = '700 10px "Plus Jakarta Sans", sans-serif';
           ctx.fillText("TOTAL", centerX, centerY + 15);
           ctx.restore();
@@ -569,10 +571,10 @@
           labels: ["Pending", "In Progress", "Resolved", "Rejected"],
           datasets: [{
             data: statusValues,
-            backgroundColor: ["#B45309", "#1D4ED8", "#187C68", "#B91C1C"],
+            backgroundColor: ["#8DDDD0", "#2D8C85", "#187C68", "#52636A"],
             borderWidth: 2,
             borderColor: "#FFFFFF",
-            hoverOffset: 5
+            hoverOffset: 6
           }]
         },
         options: {
@@ -584,6 +586,7 @@
             legend: {
               position: "bottom",
               labels: {
+                color: "#52636A",
                 usePointStyle: true,
                 pointStyle: "circle",
                 boxWidth: 8,
@@ -614,7 +617,7 @@
             label: "Reports",
             data: entries.map(([, count]) => count),
             backgroundColor: "#123C3A",
-            hoverBackgroundColor: "#187C68",
+            hoverBackgroundColor: "#1D5653",
             borderRadius: 8,
             borderSkipped: false,
             maxBarThickness: 28,
@@ -637,12 +640,26 @@
               suggestedMax: Math.max(3, ...entries.map(([, c]) => c)),
               grid: { color: gridColor },
               border: { display: false },
-              ticks: { precision: 0, font: { size: 11 } }
+              ticks: { color: "#52636A", precision: 0, font: monoFont }
             },
             y: {
               grid: { display: false },
               border: { display: false },
-              ticks: { font: { size: 12, weight: 600 }, color: "#123C3A" }
+              ticks: {
+                font: { size: 11, weight: 600 },
+                color: "#52636A",
+                callback(val) {
+                  const label = this.getLabelForValue(val) || "";
+                  if (window.innerWidth < 520 && label.length > 18) {
+                    const parts = label.split(" / ");
+                    if (parts.length > 1) return [parts[0] + " /", parts.slice(1).join(" / ")];
+                    const words = label.split(" ");
+                    const mid = Math.ceil(words.length / 2);
+                    return [words.slice(0, mid).join(" "), words.slice(mid).join(" ")];
+                  }
+                  return label;
+                }
+              }
             }
           }
         }

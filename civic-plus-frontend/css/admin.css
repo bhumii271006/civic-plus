@@ -405,10 +405,10 @@ body.admin-body {
   background: rgba(18, 60, 58, 0.28);
 }
 
-.admin-stat.stat-animal::after { background: var(--accent); opacity: 0.72; }
-.admin-stat.stat-pending::after { background: #B45309; opacity: 0.68; }
-.admin-stat.stat-progress::after { background: #1D4ED8; opacity: 0.65; }
-.admin-stat.stat-resolved::after { background: var(--accent); opacity: 0.9; }
+.admin-stat.stat-animal::after { background: #187C68; opacity: 0.75; }
+.admin-stat.stat-pending::after { background: #8DDDD0; opacity: 0.95; }
+.admin-stat.stat-progress::after { background: #2D8C85; opacity: 0.85; }
+.admin-stat.stat-resolved::after { background: #187C68; opacity: 0.95; }
 
 .admin-stat:hover {
   transform: translateY(-2px);
@@ -439,18 +439,18 @@ body.admin-body {
 
 .admin-stat.stat-animal .admin-stat-icon,
 .admin-stat.stat-resolved .admin-stat-icon {
-  background: rgba(24, 124, 104, 0.11);
-  color: var(--accent-dark);
+  background: rgba(24, 124, 104, 0.12);
+  color: #187C68;
 }
 
 .admin-stat.stat-pending .admin-stat-icon {
-  background: rgba(180, 83, 9, 0.10);
-  color: #B45309;
+  background: rgba(141, 221, 208, 0.28);
+  color: #216E64;
 }
 
 .admin-stat.stat-progress .admin-stat-icon {
-  background: rgba(29, 78, 216, 0.10);
-  color: #1D4ED8;
+  background: rgba(45, 140, 133, 0.14);
+  color: #2D8C85;
 }
 
 .admin-stat small {
@@ -473,9 +473,54 @@ body.admin-body {
 }
 
 .admin-stat.stat-animal strong,
-.admin-stat.stat-resolved strong { color: var(--accent-dark); }
-.admin-stat.stat-pending strong { color: #B45309; }
-.admin-stat.stat-progress strong { color: #1D4ED8; }
+.admin-stat.stat-resolved strong { color: #187C68; }
+.admin-stat.stat-pending strong { color: #1F6B61; }
+.admin-stat.stat-progress strong { color: #2D8C85; }
+
+/* Unified Lakeglass Status Pills across all Admin views */
+body.admin-body .badge-pending {
+  background-color: rgba(141, 221, 208, 0.24);
+  color: #1B5E55;
+  border-color: rgba(94, 181, 166, 0.55);
+}
+
+body.admin-body .badge-pending::before {
+  background-color: #5EB5A6;
+  opacity: 1;
+}
+
+body.admin-body .badge-in_progress {
+  background-color: rgba(45, 140, 133, 0.12);
+  color: #1F635E;
+  border-color: rgba(45, 140, 133, 0.32);
+}
+
+body.admin-body .badge-in_progress::before {
+  background-color: #2D8C85;
+  opacity: 1;
+}
+
+body.admin-body .badge-resolved {
+  background-color: rgba(24, 124, 104, 0.12);
+  color: #136252;
+  border-color: rgba(24, 124, 104, 0.30);
+}
+
+body.admin-body .badge-resolved::before {
+  background-color: #187C68;
+  opacity: 1;
+}
+
+body.admin-body .badge-rejected {
+  background-color: rgba(82, 99, 106, 0.11);
+  color: #3E4C52;
+  border-color: rgba(82, 99, 106, 0.28);
+}
+
+body.admin-body .badge-rejected::before {
+  background-color: #52636A;
+  opacity: 1;
+}
 
 /* =====================================================================
    Balanced Chart.js Bento Cards
