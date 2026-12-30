@@ -10,7 +10,7 @@ const API_BASE_URL = IS_LOCAL_HOST
 
 const RETRYABLE_STATUSES = new Set([502, 503, 504, 520, 521, 522, 523, 524]);
 const WAKE_UP_MESSAGE =
-  "Unable to reach the Civic Plus server. The backend may be waking up (free tier can take ~50s) — please wait a moment and try again.";
+  "Unable to reach the Civic Pluse server. The backend may be waking up (free tier can take ~50s) — please wait a moment and try again.";
 
 const AUTH_TOKEN_KEY = "cp_admin_bearer_token";
 const ADMIN_CACHE_PREFIX = "cp_admin_cache_";
@@ -58,7 +58,7 @@ function cacheSet(key, data) {
 function prewarmBackend() {
   try {
     const controller = new AbortController();
-    const timer = setTimeout(() => controller.abort(), 8000);
+    const timer = setTimeout(() => controller.abort(), 60000);
     fetch(`${API_BASE_URL}/health`, {
       method: "GET",
       cache: "no-store",
@@ -218,7 +218,8 @@ async function apiRequest(path, options = {}) {
       if (RETRYABLE_STATUSES.has(response.status) && attempt < maxAttempts) {
         lastError = new Error(`HTTP ${response.status}`);
         if (typeof onRetry === "function") onRetry(attempt + 1, maxAttempts, lastError);
-        await sleep(2500 * attempt);
+        const delayMs = Math.min(6000, 1500 * Math.pow(2, attempt - 1));
+        await sleep(delayMs);
         continue;
       }
       break;
@@ -226,7 +227,8 @@ async function apiRequest(path, options = {}) {
       lastError = networkErr;
       if (attempt < maxAttempts) {
         if (typeof onRetry === "function") onRetry(attempt + 1, maxAttempts, networkErr);
-        await sleep(2500 * attempt);
+        const delayMs = Math.min(6000, 1500 * Math.pow(2, attempt - 1));
+        await sleep(delayMs);
         continue;
       }
       console.error(`[CivicApi] ${method} ${path} failed after ${maxAttempts} attempt(s):`, networkErr);
@@ -283,8 +285,8 @@ window.CivicApi = {
   request: apiRequest,
   get: (path, includeCredentials = false, extraOptions = {}) =>
     apiRequest(path, { method: "GET", includeCredentials, ...extraOptions }),
-  postJson: (path, data, includeCredentials = false, requireCsrf = false) =>
-    apiRequest(path, { method: "POST", body: data, includeCredentials, requireCsrf }),
+  postJson: (path, data, includeCredentials = false, requireCsrf = false, extraOptions = {}) =>
+    apiRequest(path, { method: "POST", body: data, includeCredentials, requireCsrf, ...extraOptions }),
   postForm: (path, formData) =>
     apiRequest(path, { method: "POST", body: formData, isFormData: true }),
   patchJson: (path, data) =>

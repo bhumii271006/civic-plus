@@ -408,7 +408,7 @@
 
       btn.disabled = true;
       const origHtml = btn.innerHTML;
-      btn.innerHTML = `<span class="spinner"></span> Signing In...`;
+      btn.innerHTML = `<span class="spinner"></span> Connecting to server...`;
 
       try {
         CivicApi.clearAuthToken();
@@ -416,7 +416,14 @@
           "/admin/login",
           { email: email.trim(), password },
           true,
-          false
+          false,
+          {
+            retries: 3,
+            timeoutMs: 25000,
+            onRetry: (nextAttempt, maxAttempts) => {
+              btn.innerHTML = `<span class="spinner"></span> Waking up server, retrying (${nextAttempt}/${maxAttempts})...`;
+            }
+          }
         );
         if (res && res.data && res.data.token) {
           CivicApi.setAuthToken(res.data.token);
