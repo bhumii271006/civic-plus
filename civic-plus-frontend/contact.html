@@ -29,40 +29,52 @@
   </header>
 
   <main class="contact-main">
-    <div class="container contact-editorial-grid">
-      <div class="form-card contact-form-card" data-reveal>
-        <h1 class="contact-card-heading">Get in touch</h1>
-        <p class="field-hint mb-3">All inquiries are routed straight to the Civic Plus admin inbox.</p>
+    <div class="container">
+      <!-- Split-Panel Showcase (Left Sharp Image + Right Lakeglass Form on >= 1024px) -->
+      <section class="contact-split-shell" data-reveal aria-label="Contact form">
+        <aside class="contact-visual-panel" aria-hidden="true">
+          <div class="contact-visual-scrim"></div>
+          <div class="contact-visual-caption">
+            <span class="contact-visual-eyebrow">Civic Plus Support</span>
+            <p>We&rsquo;re here to help your community.</p>
+          </div>
+        </aside>
 
-        <div id="contactAlert"></div>
+        <div class="contact-form-panel">
+          <h1 class="contact-card-heading">Get in touch</h1>
+          <p class="contact-card-subtitle">All inquiries are routed straight to the Civic Plus admin inbox.</p>
 
-        <form id="contactForm" novalidate>
-          <div class="form-group mb-2">
-            <label for="name">Full Name <span class="required-star">*</span></label>
-            <input type="text" id="name" name="name" class="form-control contact-input" maxlength="100" required placeholder="Your full name">
-            <span class="field-error" id="nameError"></span>
-          </div>
-          <div class="form-group mb-2">
-            <label for="email">Email Address <span class="required-star">*</span></label>
-            <input type="email" id="email" name="email" class="form-control contact-input" maxlength="150" required placeholder="you@example.com">
-            <span class="field-error" id="emailError"></span>
-          </div>
-          <div class="form-group mb-2">
-            <label for="subject">Subject <span class="required-star">*</span></label>
-            <input type="text" id="subject" name="subject" class="form-control contact-input" maxlength="200" required placeholder="Brief topic of your inquiry">
-            <span class="field-error" id="subjectError"></span>
-          </div>
-          <div class="form-group mb-3">
-            <label for="message">Message <span class="required-star">*</span></label>
-            <textarea id="message" name="message" class="form-control contact-input" maxlength="3000" required placeholder="Write your message here..."></textarea>
-            <span class="field-error" id="messageError"></span>
-          </div>
-          <button type="submit" class="btn btn-primary btn-lg contact-submit-btn" id="contactSubmitBtn" data-magnetic>Submit Message</button>
-        </form>
-      </div>
+          <div id="contactAlert"></div>
 
-      <aside class="contact-hairline-list" aria-label="Quick help links" data-stagger>
-        <div class="contact-hairline-row">
+          <form id="contactForm" novalidate>
+            <div class="form-group mb-2">
+              <label for="name">Full Name <span class="required-star">*</span></label>
+              <input type="text" id="name" name="name" class="form-control contact-input" maxlength="100" required placeholder="Your full name">
+              <span class="field-error" id="nameError"></span>
+            </div>
+            <div class="form-group mb-2">
+              <label for="email">Email Address <span class="required-star">*</span></label>
+              <input type="email" id="email" name="email" class="form-control contact-input" maxlength="150" required placeholder="you@example.com">
+              <span class="field-error" id="emailError"></span>
+            </div>
+            <div class="form-group mb-2">
+              <label for="subject">Subject <span class="required-star">*</span></label>
+              <input type="text" id="subject" name="subject" class="form-control contact-input" maxlength="200" required placeholder="Brief topic of your inquiry">
+              <span class="field-error" id="subjectError"></span>
+            </div>
+            <div class="form-group mb-3">
+              <label for="message">Message <span class="required-star">*</span></label>
+              <textarea id="message" name="message" class="form-control contact-input" maxlength="3000" required placeholder="Write your message here..."></textarea>
+              <span class="field-error" id="messageError"></span>
+            </div>
+            <button type="submit" class="btn btn-lg contact-submit-btn" id="contactSubmitBtn" data-magnetic>Submit Message</button>
+          </form>
+        </div>
+      </section>
+
+      <!-- Responsive 3-Column Hairline Helper Strip Below Shell -->
+      <aside class="contact-helper-strip" aria-label="Quick help links" data-stagger>
+        <div class="contact-helper-col">
           <h3>Need to Report an Issue?</h3>
           <p>For faster action on animal welfare or public hazards, submit a dedicated report with a photo and map pin.</p>
           <div class="contact-inline-actions">
@@ -71,13 +83,13 @@
           </div>
         </div>
 
-        <div class="contact-hairline-row">
+        <div class="contact-helper-col">
           <h3>Check an Existing Report</h3>
           <p>Already submitted a complaint? Follow live status updates with your unique Report ID.</p>
           <a href="/track-report" class="contact-text-link">Track Report <span aria-hidden="true">&rarr;</span></a>
         </div>
 
-        <div class="contact-hairline-row">
+        <div class="contact-helper-col">
           <h3>Message Privacy</h3>
           <p>Messages are reviewed directly by authorized Civic Plus administrators inside the dashboard.</p>
         </div>
