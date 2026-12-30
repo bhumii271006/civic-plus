@@ -139,14 +139,45 @@ class BackendApiExtendedTest {
                 .andExpect(jsonPath("$.data.items", hasSize(0)))
                 .andExpect(jsonPath("$.data.totalItems", is(0)));
 
-        // Contact messages endpoint returns saved message newest-first
-        mockMvc.perform(get("/api/admin/contact-messages")
+        // Contact messages endpoint returns saved message newest-first (initially unread)
+        MvcResult msgListRes = mockMvc.perform(get("/api/admin/contact-messages")
                         .session(session)
                         .param("page", "0")
                         .param("size", "10"))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.data.items[0].subject", is("Park cleanup inquiry")))
-                .andExpect(jsonPath("$.data.items[0].name", is("Ananya Roy")));
+                .andExpect(jsonPath("$.data.items[0].name", is("Ananya Roy")))
+                .andExpect(jsonPath("$.data.items[0].isRead", is(false)))
+                .andReturn();
+
+        long msgId = objectMapper.readTree(msgListRes.getResponse().getContentAsString())
+                .path("data").path("items").get(0).path("id").asLong();
+
+        // Unread count endpoint & dashboard unreadContactMessages reflect 1 unread message
+        mockMvc.perform(get("/api/admin/contact-messages/unread-count").session(session))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.data.unreadCount", is(1)));
+
+        mockMvc.perform(get("/api/admin/dashboard/stats").session(session))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.data.unreadContactMessages", is(1)));
+
+        // PATCH mark as read succeeds with CSRF and persists isRead=true
+        mockMvc.perform(patch("/api/admin/contact-messages/{id}/read", msgId)
+                        .session(session)
+                        .with(csrf()))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.data.isRead", is(true)));
+
+        // Unread count drops to 0 and non-existent message returns 404
+        mockMvc.perform(get("/api/admin/contact-messages/unread-count").session(session))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.data.unreadCount", is(0)));
+
+        mockMvc.perform(patch("/api/admin/contact-messages/999999/read")
+                        .session(session)
+                        .with(csrf()))
+                .andExpect(status().isNotFound());
     }
 
     @Test

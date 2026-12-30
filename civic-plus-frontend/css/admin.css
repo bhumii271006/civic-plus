@@ -1093,7 +1093,100 @@ table.data-table tbody tr:hover {
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.95),
     0 10px 26px -12px rgba(18, 60, 58, 0.11);
-  transition: transform 0.24s var(--ease), box-shadow 0.24s var(--ease), border-color 0.24s var(--ease);
+  transition: transform 0.24s var(--ease), box-shadow 0.24s var(--ease), border-color 0.24s var(--ease), background 0.24s var(--ease), opacity 0.24s var(--ease);
+}
+
+.message-card.is-unread {
+  border-left: 3px solid #187C68;
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.92) 0%, rgba(230, 245, 240, 0.62) 100%);
+}
+
+.message-card.is-read {
+  border-left: 3px solid transparent;
+  background: linear-gradient(145deg, rgba(255, 255, 255, 0.72) 0%, rgba(247, 248, 243, 0.54) 100%);
+  opacity: 0.9;
+}
+
+.message-card.is-read .message-sender-meta h3 {
+  font-weight: 600;
+  color: #52636A;
+}
+
+.message-head-right {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.msg-badge-unread {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.22rem 0.62rem;
+  border-radius: 9999px;
+  background: #8DDDD0;
+  color: #123C3A;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.msg-badge-read {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.22rem 0.58rem;
+  border-radius: 9999px;
+  background: rgba(82, 99, 106, 0.10);
+  color: #52636A;
+  font-size: 0.7rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.btn-mark-read {
+  min-height: 36px;
+  padding: 0.38rem 0.85rem;
+  border-radius: 9999px;
+  border: 1px solid rgba(24, 124, 104, 0.45);
+  background: rgba(24, 124, 104, 0.08);
+  color: #136252;
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  transition: background-color 0.2s var(--ease), color 0.2s var(--ease), border-color 0.2s var(--ease);
+}
+
+.btn-mark-read:hover:not(:disabled) {
+  background: #187C68;
+  border-color: #187C68;
+  color: #FFFFFF;
+}
+
+.btn-mark-read:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
+}
+
+.message-card-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+@media (max-width: 767px) {
+  .btn-mark-read {
+    min-height: 44px;
+    padding: 0.45rem 0.95rem;
+  }
 }
 
 .message-card:hover {

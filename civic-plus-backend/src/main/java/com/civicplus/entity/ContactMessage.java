@@ -14,7 +14,8 @@ import java.time.LocalDateTime;
 @Table(
     name = "contact_messages",
     indexes = {
-        @Index(name = "idx_contact_messages_created_at", columnList = "created_at")
+        @Index(name = "idx_contact_messages_created_at", columnList = "created_at"),
+        @Index(name = "idx_contact_messages_is_read", columnList = "is_read")
     }
 )
 public class ContactMessage {
@@ -34,6 +35,9 @@ public class ContactMessage {
 
     @Column(name = "message", nullable = false, columnDefinition = "TEXT")
     private String message;
+
+    @Column(name = "is_read", nullable = false)
+    private boolean isRead = false;
 
     @Column(name = "created_at", nullable = false, updatable = false)
     private LocalDateTime createdAt;
@@ -57,6 +61,9 @@ public class ContactMessage {
 
     public String getMessage() { return message; }
     public void setMessage(String message) { this.message = message; }
+
+    public boolean isRead() { return isRead; }
+    public void setRead(boolean isRead) { this.isRead = isRead; }
 
     public LocalDateTime getCreatedAt() { return createdAt; }
     public void setCreatedAt(LocalDateTime createdAt) { this.createdAt = createdAt; }

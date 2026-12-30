@@ -98,6 +98,7 @@ public class AdminService {
         }
 
         long contactMessages = contactMessageRepository.count();
+        long unreadContactMessages = contactMessageRepository.countByIsReadFalse();
 
         Map<String, Long> categoryCounts = new LinkedHashMap<>();
         for (Object[] row : animalReportRepository.countGroupedByCategory()) {
@@ -138,6 +139,7 @@ public class AdminService {
                 resolved,
                 rejected,
                 contactMessages,
+                unreadContactMessages,
                 categoryCounts,
                 statusCounts,
                 monthlyTrend,
@@ -335,6 +337,7 @@ public class AdminService {
                         m.getEmail(),
                         m.getSubject(),
                         m.getMessage(),
+                        m.isRead(),
                         m.getCreatedAt()
                 ))
                 .toList();

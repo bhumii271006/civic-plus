@@ -82,9 +82,9 @@
 
   async function fetchSidebarMessageCount() {
     try {
-      const res = await CivicApi.get("/admin/contact-messages?page=0&size=1", true, { retries: 0, timeoutMs: 20000 });
-      if (res && res.data && typeof res.data.totalItems === "number") {
-        syncMessageCount(res.data.totalItems);
+      const res = await CivicApi.get("/admin/contact-messages/unread-count", true, { retries: 0, timeoutMs: 20000 });
+      if (res && res.data && typeof res.data.unreadCount === "number") {
+        syncMessageCount(res.data.unreadCount);
       }
     } catch {
       // Silent best-effort badge sync
@@ -462,7 +462,7 @@
       setStat("dashPending", stats.pendingReports);
       setStat("dashProgress", stats.inProgressReports);
       setStat("dashResolved", stats.resolvedReports);
-      syncMessageCount(stats.contactMessages ?? 0);
+      syncMessageCount(stats.unreadContactMessages ?? stats.contactMessages ?? 0);
 
       renderDashboardCharts(stats, fromCache);
       renderDashboardRecent(stats.recentReports || [], fromCache);
@@ -1407,6 +1407,13 @@
     const modalBodyEl = document.getElementById("messageModalBody");
 
     let currentPage = 0;
+    let currentPageData = null;
+
+    function statusChipHtml(isRead) {
+      return isRead
+        ? `<span class="msg-badge-read" aria-label="Read">&check; Read</span>`
+        : `<span class="msg-badge-unread" aria-label="Unread">Unread</span>`;
+    }
 
     function openMessageModal(m) {
       if (!modalCtrl || !modalBodyEl) return;
@@ -1414,37 +1421,93 @@
       modalTitleEl.textContent = m.subject || "Contact Message";
       modalBodyEl.innerHTML = `
         <div class="stack-md">
-          <div class="message-sender-row">
-            <span class="message-avatar" aria-hidden="true">${esc(initialsFor(m.name))}</span>
-            <div class="message-sender-meta">
-              <h3>${esc(m.name)}</h3>
-              <div class="message-sender-sub">
-                <a class="message-mailto" href="mailto:${encodeURIComponent(m.email)}?subject=${encodeURIComponent("Re: " + (m.subject || "Civic Pluse inquiry"))}">${esc(m.email)}</a>
+          <div class="message-sender-row" style="justify-content:space-between;align-items:center;flex-wrap:wrap;">
+            <div style="display:flex;align-items:flex-start;gap:0.75rem;min-width:0;">
+              <span class="message-avatar" aria-hidden="true">${esc(initialsFor(m.name))}</span>
+              <div class="message-sender-meta">
+                <h3>${esc(m.name)}</h3>
+                <div class="message-sender-sub">
+                  <a class="message-mailto" href="mailto:${encodeURIComponent(m.email)}?subject=${encodeURIComponent("Re: " + (m.subject || "Civic Pluse inquiry"))}">${esc(m.email)}</a>
+                </div>
               </div>
             </div>
+            <span id="modalReadBadgeSlot">${statusChipHtml(Boolean(m.isRead))}</span>
           </div>
           <div style="padding:1rem 1.15rem;border-radius:14px;background:rgba(244,247,245,0.8);border:1px solid rgba(18,60,58,0.08);">
             <p class="message-body-text">${esc(m.message)}</p>
           </div>
-          <div style="display:flex;justify-content:flex-end;">
+          <div style="display:flex;justify-content:flex-end;gap:0.55rem;flex-wrap:wrap;align-items:center;">
+            ${!m.isRead ? `<button type="button" class="btn-mark-read" id="modalMarkReadBtn">&check; Mark as Read</button>` : ""}
             <a class="btn btn-primary btn-sm" href="mailto:${encodeURIComponent(m.email)}?subject=${encodeURIComponent("Re: " + (m.subject || "Civic Pluse inquiry"))}">Reply via Email</a>
           </div>
         </div>
       `;
+      const modalReadBtn = document.getElementById("modalMarkReadBtn");
+      if (modalReadBtn) {
+        modalReadBtn.addEventListener("click", () => handleMarkAsRead(m, true));
+      }
       modalCtrl.open();
     }
 
+    async function handleMarkAsRead(message, fromModal = false) {
+      if (!message || message.isRead) return;
+      const cacheKey = `messages_p${currentPage}`;
+      const prevUnread = CivicApi.cacheGet("msg_count", 600000);
+      const nextUnread = typeof prevUnread === "number" ? Math.max(0, prevUnread - 1) : null;
+
+      // Optimistic update
+      message.isRead = true;
+      if (currentPageData) {
+        CivicApi.cacheSet(cacheKey, currentPageData);
+        renderMessagesData(currentPageData, true);
+      }
+      if (nextUnread !== null) {
+        syncMessageCount(nextUnread);
+      }
+      if (fromModal) {
+        const slot = document.getElementById("modalReadBadgeSlot");
+        if (slot) slot.innerHTML = statusChipHtml(true);
+        const modalReadBtn = document.getElementById("modalMarkReadBtn");
+        if (modalReadBtn) modalReadBtn.remove();
+      }
+
+      try {
+        const res = await CivicApi.patchJson(`/admin/contact-messages/${encodeURIComponent(message.id)}/read`, {});
+        if (res && res.data) {
+          message.isRead = Boolean(res.data.isRead);
+        }
+        // Invalidate dashboard cache so Overview picks up the updated unread count
+        try { window.sessionStorage.removeItem("cp_admin_cache_dashboard_stats"); } catch {}
+        CivicUI.showToast("Message marked as read.", "success");
+      } catch (err) {
+        // Revert optimistic UI state on failure
+        message.isRead = false;
+        if (currentPageData) {
+          CivicApi.cacheSet(cacheKey, currentPageData);
+          renderMessagesData(currentPageData, true);
+        }
+        if (typeof prevUnread === "number") {
+          syncMessageCount(prevUnread);
+        }
+        if (fromModal) {
+          openMessageModal(message);
+        }
+        CivicUI.showToast(err?.message || "Could not mark message as read. Please try again.", "error");
+      }
+    }
+
     function renderMessagesData(pageData, skipAnim = false) {
+      currentPageData = pageData;
       const items = pageData.items || [];
-      syncMessageCount(pageData.totalItems ?? 0);
 
       if (!items.length) {
         listEl.innerHTML = `<div class="table-card">${emptyStateHtml("No contact messages yet", "Messages submitted via the public Contact page will appear here.")}</div>`;
       } else {
         listEl.innerHTML = items.map((m, idx) => {
           const isLong = String(m.message || "").length > 220;
+          const isRead = Boolean(m.isRead);
           return `
-            <article class="message-card" data-row-anim>
+            <article class="message-card ${isRead ? "is-read" : "is-unread"}" data-row-anim data-msg-id="${esc(m.id)}">
               <div class="message-card-head">
                 <div class="message-sender-row">
                   <span class="message-avatar" aria-hidden="true">${esc(initialsFor(m.name))}</span>
@@ -1457,12 +1520,16 @@
                     </div>
                   </div>
                 </div>
-                <span class="message-date-pill" title="${esc(CivicUI.formatDate(m.createdAt))}">${esc(formatRelativeDate(m.createdAt))}</span>
+                <div class="message-head-right">
+                  ${statusChipHtml(isRead)}
+                  <span class="message-date-pill" title="${esc(CivicUI.formatDate(m.createdAt))}">${esc(formatRelativeDate(m.createdAt))}</span>
+                </div>
               </div>
               <p class="message-body-text ${isLong ? "message-body-clamped" : ""}">${esc(m.message)}</p>
               <div class="message-card-footer">
                 <span class="field-hint">${esc(CivicUI.formatDate(m.createdAt))}</span>
-                <div style="display:flex;gap:0.45rem;flex-wrap:wrap;">
+                <div class="message-card-actions">
+                  ${!isRead ? `<button type="button" class="btn-mark-read" data-mark-read="${idx}">&check; Mark as Read</button>` : ""}
                   ${isLong ? `<button type="button" class="btn btn-outline btn-sm" data-read-msg="${idx}">Read full message</button>` : ""}
                   <a class="btn btn-ghost btn-sm" href="mailto:${encodeURIComponent(m.email)}?subject=${encodeURIComponent("Re: " + (m.subject || "Civic Pluse inquiry"))}">Reply &rarr;</a>
                 </div>
@@ -1476,6 +1543,12 @@
           btn.addEventListener("click", () => {
             const item = items[Number(btn.dataset.readMsg)];
             if (item) openMessageModal(item);
+          });
+        });
+        listEl.querySelectorAll("[data-mark-read]").forEach(btn => {
+          btn.addEventListener("click", () => {
+            const item = items[Number(btn.dataset.markRead)];
+            if (item) handleMarkAsRead(item, false);
           });
         });
       }
@@ -1498,7 +1571,7 @@
 
       const tasks = [CivicApi.get(`/admin/contact-messages?page=${currentPage}&size=10`, true)];
       if (isInitial) {
-        tasks.push(fetchAdminMe());
+        tasks.push(fetchAdminMe(), fetchSidebarMessageCount());
       }
       const results = await Promise.allSettled(tasks);
       const msgRes = results[0];

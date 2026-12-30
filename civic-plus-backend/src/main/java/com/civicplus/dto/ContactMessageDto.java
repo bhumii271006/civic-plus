@@ -8,5 +8,6 @@ public record ContactMessageDto(
         String email,
         String subject,
         String message,
+        boolean isRead,
         LocalDateTime createdAt
 ) {}

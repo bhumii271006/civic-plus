@@ -10,9 +10,11 @@ import com.civicplus.dto.StatusUpdateRequest;
 import com.civicplus.entity.Admin;
 import com.civicplus.service.AdminService;
 import com.civicplus.service.AuthService;
+import com.civicplus.service.ContactService;
 import com.civicplus.service.FileStorageService;
 import jakarta.validation.Valid;
 import java.time.LocalDate;
+import java.util.Map;
 import org.springframework.core.io.Resource;
 import org.springframework.format.annotation.DateTimeFormat;
 import org.springframework.http.CacheControl;
@@ -33,10 +35,12 @@ public class AdminController {
 
     private final AdminService adminService;
     private final AuthService authService;
+    private final ContactService contactService;
 
-    public AdminController(AdminService adminService, AuthService authService) {
+    public AdminController(AdminService adminService, AuthService authService, ContactService contactService) {
         this.adminService = adminService;
         this.authService = authService;
+        this.contactService = contactService;
     }
 
     @GetMapping("/dashboard/stats")
@@ -118,5 +122,17 @@ public class AdminController {
             @RequestParam(defaultValue = "0") int page,
             @RequestParam(defaultValue = "10") int size) {
         return ResponseEntity.ok(ApiResponse.ok("Contact messages retrieved.", adminService.listContactMessages(page, size)));
+    }
+
+    @GetMapping("/contact-messages/unread-count")
+    public ResponseEntity<ApiResponse<Map<String, Long>>> unreadContactMessageCount() {
+        return ResponseEntity.ok(ApiResponse.ok(
+                "Unread contact message count retrieved.",
+                Map.of("unreadCount", contactService.countUnread())));
+    }
+
+    @PatchMapping("/contact-messages/{id}/read")
+    public ResponseEntity<ApiResponse<ContactMessageDto>> markContactMessageAsRead(@PathVariable Long id) {
+        return ResponseEntity.ok(ApiResponse.ok("Message marked as read.", contactService.markAsRead(id)));
     }
 }

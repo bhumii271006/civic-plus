@@ -12,6 +12,7 @@ public record DashboardStatsResponse(
         long resolvedReports,
         long rejectedReports,
         long contactMessages,
+        long unreadContactMessages,
         Map<String, Long> categoryCounts,
         Map<String, Long> statusCounts,
         List<TrendPoint> monthlyTrend,

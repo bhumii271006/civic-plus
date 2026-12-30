@@ -101,6 +101,8 @@ CREATE TABLE IF NOT EXISTS report_status_history (
 -- ---------------------------------------------------------------------
 -- TABLE 5: contact_messages
 -- Stores messages submitted via the Contact Us page
+-- Migration for existing DB:
+--   ALTER TABLE contact_messages ADD COLUMN is_read BOOLEAN NOT NULL DEFAULT FALSE;
 -- ---------------------------------------------------------------------
 CREATE TABLE IF NOT EXISTS contact_messages (
   id BIGINT AUTO_INCREMENT PRIMARY KEY,
@@ -108,6 +110,8 @@ CREATE TABLE IF NOT EXISTS contact_messages (
   email VARCHAR(150) NOT NULL,
   subject VARCHAR(200) NOT NULL,
   message TEXT NOT NULL,
+  is_read BOOLEAN NOT NULL DEFAULT FALSE,
   created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
-  INDEX idx_contact_messages_created_at (created_at)
+  INDEX idx_contact_messages_created_at (created_at),
+  INDEX idx_contact_messages_is_read (is_read)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
