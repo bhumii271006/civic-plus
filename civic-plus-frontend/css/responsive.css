@@ -2,13 +2,20 @@
    Civic Plus — Responsive Breakpoints (320px–1920px, Zero Overflow)
    ===================================================================== */
 
+@media (min-width: 1024px) and (max-width: 1439px) {
+  .about-split,
+  .about-overview-split {
+    gap: clamp(1.5rem, 3vw, 2.5rem);
+  }
+}
+
 @media (max-width: 1280px) {
   .filters-bar {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
 
-@media (max-width: 1024px) {
+@media (max-width: 1023px) {
   .about-split,
   .about-overview-split,
   .admin-charts-grid,
@@ -16,8 +23,16 @@
     grid-template-columns: 1fr;
   }
 
+  .about-split,
+  .about-overview-split {
+    max-width: 680px;
+    margin-inline: auto;
+  }
+
   .grid-4,
-  .steps-rail {
+  .steps-rail,
+  .steps-rail-3,
+  .track-steps-rail {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
@@ -27,6 +42,10 @@
 
   .footer-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .map-container {
+    height: clamp(260px, 38vw, 340px);
   }
 }
 
@@ -75,17 +94,38 @@
   }
 }
 
-@media (max-width: 768px) {
-  /* Enforce 44px touch targets across mobile interactions */
+@media (max-width: 767px) {
+  /* Enforce 46px touch targets and 16px inputs (prevents iOS Safari auto-zoom) */
+  input.form-control,
+  select.form-control,
+  textarea.form-control,
+  .form-control,
+  .contact-input,
+  .report-input,
+  .auth-input,
+  .track-id-input {
+    font-size: 16px;
+    min-height: 46px;
+  }
+
+  textarea.form-control {
+    min-height: 120px;
+  }
+
   .btn,
   .btn-sm,
+  .btn-lg,
+  .report-submit-btn,
+  .contact-submit-btn,
+  .track-submit-btn,
+  .auth-submit-btn,
   .filter-pill,
   .cp-sidebar-fab,
   .sidebar-toggle,
   .sidebar-collapse-btn,
   .password-toggle,
   .cp-drawer-close {
-    min-height: 44px;
+    min-height: 46px;
   }
 
   .sidebar-toggle,
@@ -107,8 +147,8 @@
   }
 
   .navbar {
-    top: clamp(12px, 2vw, 18px);
-    top: max(clamp(12px, 2vw, 18px), env(safe-area-inset-top));
+    top: clamp(12px, 1.8vw, 18px);
+    top: max(clamp(12px, 1.8vw, 18px), env(safe-area-inset-top));
     left: 62px;
     right: 10px;
     width: auto;
@@ -120,14 +160,14 @@
 
   /* Homepage & public pill-nav pages: ONE floating pill navbar with logo + hamburger on mobile */
   .home-page .navbar {
-    top: clamp(12px, 2vw, 18px);
-    top: max(clamp(12px, 2vw, 18px), env(safe-area-inset-top));
-    left: 16px;
-    right: 16px;
+    top: clamp(12px, 1.8vw, 18px);
+    top: max(clamp(12px, 1.8vw, 18px), env(safe-area-inset-top));
+    left: 14px;
+    right: 14px;
     width: auto;
     max-width: none;
     min-height: 52px;
-    padding: 0.35rem 0.4rem 0.35rem 0.85rem;
+    padding: 0.45rem 0.65rem;
   }
 
   .home-page .navbar .nav-login-link,
@@ -136,8 +176,8 @@
   }
 
   .home-page .brand {
-    font-size: 1rem;
-    gap: 0.52rem;
+    font-size: 0.98rem;
+    gap: 0.5rem;
   }
 
   .home-page .brand img {
@@ -152,8 +192,8 @@
 
   .navbar.is-scrolled,
   .home-page .navbar.is-scrolled {
-    top: clamp(10px, 1.8vw, 14px);
-    top: max(clamp(10px, 1.8vw, 14px), env(safe-area-inset-top));
+    top: clamp(10px, 1.5vw, 14px);
+    top: max(clamp(10px, 1.5vw, 14px), env(safe-area-inset-top));
   }
 
   .nav-actions {
@@ -211,18 +251,23 @@
   }
 
   .container {
-    padding: 0 1rem;
+    padding-inline: 1rem;
   }
 
   .grid-2,
   .grid-3,
   .steps-rail-3,
+  .track-steps-rail,
   .form-grid,
   .detail-grid,
   .coords-row,
   .report-type-list,
   .filters-bar {
     grid-template-columns: 1fr;
+  }
+
+  .map-container {
+    height: 255px;
   }
 
   .admin-stats-grid {
@@ -237,7 +282,7 @@
   .form-card,
   .track-result-card,
   .report-type-card {
-    padding: 1.35rem;
+    padding: clamp(1.25rem, 3vw, 1.75rem);
   }
 
   .track-search-form {
@@ -255,12 +300,52 @@
 
   .footer-grid {
     grid-template-columns: 1fr;
+    text-align: center;
+    justify-items: center;
+    gap: 1.75rem;
+  }
+
+  .footer-links {
+    align-items: center;
+  }
+
+  .footer-bottom {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 0.85rem;
+  }
+
+  .footer-inline-links {
+    justify-content: center;
   }
 
   .toast-container {
     left: 1rem;
     right: 1rem;
     max-width: none;
+  }
+}
+
+@media (max-width: 639px) {
+  .form-grid,
+  .coords-row,
+  .detail-grid,
+  .steps-rail-3,
+  .track-steps-rail {
+    grid-template-columns: 1fr;
+  }
+
+  .track-lookup-form {
+    flex-direction: column;
+  }
+
+  .track-id-input,
+  .track-submit-btn,
+  .report-submit-btn,
+  .contact-submit-btn,
+  .auth-submit-btn {
+    width: 100%;
   }
 }
 
@@ -344,18 +429,37 @@
   }
 
   .home-page .navbar {
-    left: 12px;
-    right: 12px;
-    padding: 0.32rem 0.36rem 0.32rem 0.76rem;
+    left: 10px;
+    right: 10px;
+    padding: 0.4rem 0.55rem;
   }
 
   .home-page .brand {
-    font-size: 0.96rem;
+    font-size: 0.94rem;
+    min-width: 0;
   }
 
   .home-page .brand img {
     width: 28px;
     height: 28px;
+  }
+
+  .container {
+    padding-inline: 0.9rem;
+  }
+
+  .recent-reports-flex > .recent-report-card {
+    flex: 1 1 100%;
+  }
+
+  .category-chip-picker .category-card {
+    max-width: 100%;
+  }
+
+  .report-id-box {
+    padding: 0.7rem 0.85rem;
+    font-size: 0.92rem;
+    max-width: 100%;
   }
 
   .brand {
