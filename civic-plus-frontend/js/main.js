@@ -136,35 +136,35 @@
   const PANEL_LEFT_ICON = `<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="3"/><path d="M9 3v18"/></svg>`;
 
   function buildDrawerHtml() {
-    const current = (window.location.pathname.split("/").pop() || "index.html").toLowerCase();
+    const current = window.location.pathname.replace(/\.html$/i, "").replace(/\/index$/i, "/").replace(/\/+$/, "") || "/";
     const links = [
       {
-        href: "index.html",
+        href: "/",
         label: "Home",
         icon: `<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>`
       },
       {
-        href: "animal-issues.html",
+        href: "/animal-issues",
         label: "Report Animal Issue",
         icon: `<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="4" r="2"/><circle cx="18" cy="8" r="2"/><circle cx="20" cy="16" r="2"/><path d="M9 10a5 5 0 0 1 5 5v3.5a3.5 3.5 0 0 1-6.84 1.045Q6.52 17.48 4.46 16.84A3.5 3.5 0 0 1 5.5 10Z"/></svg>`
       },
       {
-        href: "location-issues.html",
+        href: "/location-issues",
         label: "Report Location Issue",
         icon: `<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>`
       },
       {
-        href: "track-report.html",
+        href: "/track-report",
         label: "Track Report",
         icon: `<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>`
       },
       {
-        href: "about.html",
+        href: "/about",
         label: "About",
         icon: `<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>`
       },
       {
-        href: "contact.html",
+        href: "/contact",
         label: "Contact",
         icon: `<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>`
       }
@@ -174,11 +174,11 @@
     const closeIcon = isHomePage
       ? `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>`
       : PANEL_LEFT_ICON;
-    const reportHref = current === "index.html" ? "#report-categories" : "index.html#report-categories";
+    const reportHref = current === "/" ? "#report-categories" : "/#report-categories";
     const footerHtml = isHomePage
       ? `
         <div class="cp-drawer-footer">
-          <a href="admin-login.html" class="btn btn-outline">Admin Login</a>
+          <a href="/admin-login" class="btn btn-outline">Admin Login</a>
           <a href="${reportHref}" class="btn btn-secondary" data-drawer-close-link>Report an Issue &rarr;</a>
         </div>`
       : "";
@@ -187,7 +187,7 @@
       <div class="cp-drawer-backdrop" id="cpDrawerBackdrop" aria-hidden="true"></div>
       <aside class="cp-drawer" id="cpDrawer" role="dialog" aria-modal="true" aria-label="Site navigation" aria-hidden="true">
         <div class="cp-drawer-header">
-          <a href="index.html" class="brand">
+          <a href="/" class="brand">
             <img src="assets/images/logo-mark.svg" alt="Civic Plus logo">
             <span>Civic Plus<small>Community Portal</small></span>
           </a>
@@ -415,7 +415,7 @@
             <p class="report-id-mono">${escapeHtml(item.reportId)}</p>
             <div class="recent-report-meta">
               <span>${escapeHtml(formatShortDate(item.createdAt))}</span>
-              <a href="track-report.html?id=${encodeURIComponent(item.reportId)}">Track Status &rarr;</a>
+              <a href="/track-report?id=${encodeURIComponent(item.reportId)}">Track Status &rarr;</a>
             </div>
           </article>
         `).join("");
@@ -505,10 +505,11 @@
   }
 
   function markActiveNavLink() {
-    const current = (window.location.pathname.split("/").pop() || "index.html").toLowerCase();
+    const current = window.location.pathname.replace(/\.html$/i, "").replace(/\/index$/i, "/").replace(/\/+$/, "") || "/";
     document.querySelectorAll(".nav-login-link").forEach(link => {
       const href = (link.getAttribute("href") || "").toLowerCase();
-      const isMatch = href === current;
+      const normHref = href.replace(/\.html$/i, "").replace(/\/+$/, "") || "/";
+      const isMatch = normHref === current;
       link.classList.toggle("active", isMatch);
       if (isMatch) link.setAttribute("aria-current", "page");
       else link.removeAttribute("aria-current");

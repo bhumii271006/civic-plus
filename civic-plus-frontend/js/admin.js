@@ -27,11 +27,11 @@
   }
 
   function loginUrl() {
-    return isInsideAdminDir() ? "../admin-login.html" : "admin-login.html";
+    return "/admin-login";
   }
 
   function dashboardUrl() {
-    return isInsideAdminDir() ? "dashboard.html" : "admin/dashboard.html";
+    return "/admin/dashboard";
   }
 
   async function requireAdminAuth() {
@@ -382,7 +382,7 @@
         <td>${CivicUI.typeBadgeHtml(r.reportType)}</td>
         <td>${esc(CivicUI.formatShortDate(r.createdAt))}</td>
         <td>${CivicUI.statusBadgeHtml(r.status)}</td>
-        <td><a href="report-details.html?id=${encodeURIComponent(r.reportId)}" class="btn btn-outline btn-sm">View</a></td>
+        <td><a href="/admin/report-details?id=${encodeURIComponent(r.reportId)}" class="btn btn-outline btn-sm">View</a></td>
       </tr>
     `).join("");
   }
@@ -493,7 +493,7 @@
               <td style="max-width:220px;">${esc(r.location)}</td>
               <td>${esc(CivicUI.formatShortDate(r.createdAt))}</td>
               <td>${CivicUI.statusBadgeHtml(r.status)}</td>
-              <td><a href="report-details.html?id=${encodeURIComponent(r.reportId)}" class="btn btn-primary btn-sm">Manage</a></td>
+              <td><a href="/admin/report-details?id=${encodeURIComponent(r.reportId)}" class="btn btn-primary btn-sm">Manage</a></td>
             </tr>
           `).join("");
         }

@@ -114,7 +114,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
       document.getElementById("successReportId").textContent = data.reportId;
       document.getElementById("successDate").textContent = CivicUI.formatDate(data.createdAt);
-      document.getElementById("trackNowBtn").href = `track-report.html?id=${encodeURIComponent(data.reportId)}`;
+      document.getElementById("trackNowBtn").href = `/track-report?id=${encodeURIComponent(data.reportId)}`;
 
       formWrapper.classList.add("hidden");
       successCard.classList.remove("hidden");
