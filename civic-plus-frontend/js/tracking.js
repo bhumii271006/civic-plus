@@ -1,14 +1,122 @@
 /**
- * Civic Plus - Public Report Tracking Page Logic
+ * Civic Plus — Public Report Tracking Page Logic & Motion Choreography
  */
 document.addEventListener("DOMContentLoaded", () => {
   const form = document.getElementById("trackForm");
   const input = document.getElementById("reportIdInput");
   const trackBtn = document.getElementById("trackBtn");
+  const trackCard = document.getElementById("trackCard");
   const alertBox = document.getElementById("trackAlert");
   const resultContainer = document.getElementById("trackResult");
 
   if (!form) return;
+
+  const prefersReduced = () =>
+    window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const hasGsap = () => typeof window.gsap !== "undefined" && !prefersReduced();
+
+  // Choreographed entrance on page load
+  if (hasGsap()) {
+    const introItems = document.querySelectorAll("[data-track-intro]");
+    const stepItems = document.querySelectorAll("[data-track-steps] .track-step-item");
+    gsap.fromTo(
+      introItems,
+      { y: 22, opacity: 0 },
+      { y: 0, opacity: 1, duration: 0.62, stagger: 0.08, ease: "power3.out", clearProps: "transform" }
+    );
+    if (stepItems.length) {
+      gsap.fromTo(
+        stepItems,
+        { y: 20, opacity: 0 },
+        { y: 0, opacity: 1, duration: 0.58, stagger: 0.09, delay: 0.28, ease: "power3.out", clearProps: "transform" }
+      );
+    }
+  }
+
+  // Clickable format hint chips prefill the ID prefix cleanly
+  document.querySelectorAll(".track-sample-chip[data-prefix]").forEach(chip => {
+    chip.addEventListener("click", () => {
+      const prefix = chip.getAttribute("data-prefix") || "";
+      input.value = prefix;
+      input.focus({ preventScroll: true });
+    });
+  });
+
+  function showDismissibleAlert(message, type = "error") {
+    if (!alertBox) return;
+    if (!message) {
+      alertBox.innerHTML = "";
+      return;
+    }
+    const esc = CivicUI.escapeHtml;
+    alertBox.innerHTML = `
+      <div class="alert alert-${esc(type)} track-dismiss-alert" role="alert">
+        <span>${esc(message)}</span>
+        <button type="button" class="track-alert-close" aria-label="Dismiss message">&times;</button>
+      </div>`;
+    const closeBtn = alertBox.querySelector(".track-alert-close");
+    if (closeBtn) {
+      closeBtn.addEventListener("click", () => {
+        alertBox.innerHTML = "";
+      });
+    }
+  }
+
+  function shakeLookupCard() {
+    if (!trackCard || prefersReduced()) return;
+    if (hasGsap()) {
+      gsap.fromTo(
+        trackCard,
+        { x: 0 },
+        {
+          keyframes: [
+            { x: -6, duration: 0.06 },
+            { x: 6, duration: 0.07 },
+            { x: -5, duration: 0.07 },
+            { x: 4, duration: 0.06 },
+            { x: 0, duration: 0.06 }
+          ],
+          ease: "power2.out",
+          clearProps: "transform"
+        }
+      );
+    } else {
+      trackCard.classList.remove("is-shaking");
+      void trackCard.offsetWidth;
+      trackCard.classList.add("is-shaking");
+    }
+  }
+
+  function renderLoadingSkeleton() {
+    resultContainer.innerHTML = `
+      <div class="card track-result-card track-skeleton-card" aria-hidden="true">
+        <div style="display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;">
+          <div style="flex:1;min-width:200px;">
+            <div class="skeleton skeleton-line short"></div>
+            <div class="skeleton skeleton-line mid" style="height:26px;"></div>
+          </div>
+          <div style="display:flex;gap:0.5rem;">
+            <span class="skeleton skeleton-pill"></span>
+            <span class="skeleton skeleton-pill"></span>
+          </div>
+        </div>
+        <div class="progress-stepper">
+          ${[1, 2, 3, 4].map(() => `
+            <div class="stepper-step">
+              <div class="skeleton" style="width:36px;height:36px;border-radius:50%;"></div>
+              <span class="skeleton skeleton-line short" style="width:62px;height:12px;margin:0;"></span>
+            </div>`).join("")}
+        </div>
+        <div class="detail-grid">
+          ${[1, 2, 3, 4].map(() => `
+            <div class="detail-item">
+              <div class="skeleton skeleton-line short"></div>
+              <div class="skeleton skeleton-line mid" style="margin:0;"></div>
+            </div>`).join("")}
+        </div>
+      </div>`;
+    resultContainer.classList.remove("hidden");
+  }
 
   function renderStepper(status) {
     const upper = (status || "").toUpperCase();
@@ -48,6 +156,35 @@ document.addEventListener("DOMContentLoaded", () => {
             </div>`;
         }).join("")}
       </div>`;
+  }
+
+  function animateResultEntrance() {
+    if (!hasGsap()) return;
+    const card = resultContainer.querySelector(".track-result-card");
+    const steps = resultContainer.querySelectorAll(".stepper-step");
+    const historyItems = resultContainer.querySelectorAll(".history-item");
+
+    if (card) {
+      gsap.fromTo(
+        card,
+        { opacity: 0, scale: 0.97, y: 18 },
+        { opacity: 1, scale: 1, y: 0, duration: 0.52, ease: "power3.out", clearProps: "transform" }
+      );
+    }
+    if (steps.length) {
+      gsap.fromTo(
+        steps,
+        { opacity: 0, y: 12, scale: 0.92 },
+        { opacity: 1, y: 0, scale: 1, duration: 0.44, stagger: 0.09, delay: 0.14, ease: "power3.out", clearProps: "transform" }
+      );
+    }
+    if (historyItems.length) {
+      gsap.fromTo(
+        historyItems,
+        { opacity: 0, x: -10 },
+        { opacity: 1, x: 0, duration: 0.38, stagger: 0.07, delay: 0.24, ease: "power2.out", clearProps: "transform" }
+      );
+    }
   }
 
   function renderReport(data) {
@@ -125,22 +262,26 @@ document.addEventListener("DOMContentLoaded", () => {
         <p class="field-hint mt-3">For citizen privacy, personal contact details (name, phone number, email) are never displayed publicly.</p>
       </div>`;
     resultContainer.classList.remove("hidden");
+    animateResultEntrance();
   }
 
   async function performLookup(rawId) {
     const id = (rawId || "").trim().toUpperCase();
-    CivicUI.renderAlert(alertBox, "");
+    showDismissibleAlert("");
     resultContainer.classList.add("hidden");
     resultContainer.innerHTML = "";
 
     if (!id) {
-      CivicUI.renderAlert(alertBox, "Please enter your Report ID (e.g., CP-ANM-XXXXXXXX or CP-LOC-XXXXXXXX).", "error");
+      showDismissibleAlert("Please enter your Report ID (e.g., CP-ANM-XXXXXXXX or CP-LOC-XXXXXXXX).", "error");
+      shakeLookupCard();
+      input.focus({ preventScroll: true });
       return;
     }
 
     trackBtn.disabled = true;
     const origHtml = trackBtn.innerHTML;
-    trackBtn.innerHTML = `<span class="spinner"></span> Searching...`;
+    trackBtn.innerHTML = `<span class="spinner"></span> <span>Searching...</span>`;
+    renderLoadingSkeleton();
 
     try {
       const res = await CivicApi.get(`/reports/track/${encodeURIComponent(id)}`);
@@ -149,7 +290,10 @@ document.addEventListener("DOMContentLoaded", () => {
       url.searchParams.set("id", id);
       window.history.replaceState({}, "", url.toString());
     } catch (err) {
-      CivicUI.renderAlert(alertBox, err.message, "error");
+      resultContainer.classList.add("hidden");
+      resultContainer.innerHTML = "";
+      showDismissibleAlert(err.message, "error");
+      shakeLookupCard();
     } finally {
       trackBtn.disabled = false;
       trackBtn.innerHTML = origHtml;

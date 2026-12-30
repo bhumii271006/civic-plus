@@ -11,7 +11,7 @@
   <link rel="stylesheet" href="css/forms.css">
   <link rel="stylesheet" href="css/responsive.css">
 </head>
-<body>
+<body class="home-page track-page">
   <header class="navbar">
     <div class="navbar-inner">
       <a href="/" class="brand">
@@ -21,37 +21,76 @@
       <div class="nav-actions">
         <a href="/admin-login" class="nav-login-link">Admin Login</a>
         <a href="/#report-categories" class="nav-report-cta" data-magnetic>Report an Issue</a>
+        <button type="button" class="nav-menu-btn" id="drawerToggle" aria-label="Open navigation menu" aria-expanded="false" aria-controls="cpDrawer">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
+        </button>
       </div>
     </div>
   </header>
 
-  <section class="page-header" data-hero-root>
-    <div class="cp-orb-field" aria-hidden="true"><div class="cp-orb cp-orb-1 cp-orb-dark"></div></div>
-    <div class="container">
-      <h1 data-split-words>Track Your Report</h1>
-      <p data-hero>Enter your unique Report ID (for example, CP-ANM-XXXXXXXX or CP-LOC-XXXXXXXX) to check live status and resolution updates.</p>
+  <main class="track-main">
+    <div class="cp-orb-field track-ambient-orbs" aria-hidden="true">
+      <div class="cp-orb cp-orb-1"></div>
+      <div class="cp-orb cp-orb-2"></div>
     </div>
-  </section>
 
-  <main class="section">
-    <div class="container">
-      <div class="card cp-glass-card track-search-card" data-reveal>
-        <form id="trackForm" class="track-search-form" novalidate>
+    <div class="container track-container">
+      <section class="track-hero-card" id="trackCard" aria-labelledby="trackHeading">
+        <div class="track-eyebrow-row" data-track-intro>
+          <span class="track-radar-dot" aria-hidden="true"></span>
+          <span class="track-micro-label">Live Report Lookup</span>
+        </div>
+
+        <h1 id="trackHeading" data-track-intro>Track Your Report</h1>
+        <p class="track-subtitle" data-track-intro>Enter your unique Report ID to follow live progress and resolution remarks.</p>
+
+        <form id="trackForm" class="track-search-form track-lookup-form" novalidate data-track-intro>
           <label for="reportIdInput" class="sr-only">Report ID</label>
           <input
             type="text"
             id="reportIdInput"
-            class="form-control"
+            class="form-control track-id-input"
             maxlength="40"
-            placeholder="Enter Report ID (e.g. CP-LOC-AB12CD34)"
+            autocomplete="off"
+            spellcheck="false"
+            placeholder="CP-LOC-AB12CD34"
           >
-          <button type="submit" class="btn btn-primary" id="trackBtn">Track Status</button>
+          <button type="submit" class="btn btn-lg track-submit-btn" id="trackBtn" data-magnetic>
+            <span>Track Status</span> <span class="btn-arrow" aria-hidden="true">&rarr;</span>
+          </button>
         </form>
-        <p class="field-hint mt-1">Our backend searches both animal welfare and public infrastructure report tables automatically.</p>
-      </div>
 
-      <div id="trackAlert" style="max-width:720px;margin:0 auto;"></div>
+        <div class="track-format-hint" data-track-intro>
+          <span>Format:</span>
+          <button type="button" class="track-sample-chip" data-prefix="CP-ANM-">CP-ANM-XXXXXXXX</button>
+          <span>or</span>
+          <button type="button" class="track-sample-chip" data-prefix="CP-LOC-">CP-LOC-XXXXXXXX</button>
+        </div>
+      </section>
+
+      <div id="trackAlert" class="track-alert-slot"></div>
       <div id="trackResult" class="hidden"></div>
+
+      <section class="track-steps-section" aria-labelledby="trackHowTitle">
+        <span class="section-eyebrow" id="trackHowTitle" data-track-intro>How Tracking Works</span>
+        <div class="steps-rail steps-rail-3 track-steps-rail" data-track-steps>
+          <article class="step-item track-step-item">
+            <span class="step-numeral">01</span>
+            <h3>Enter Report ID</h3>
+            <p>Locate the unique ID issued when you submitted your report.</p>
+          </article>
+          <article class="step-item track-step-item">
+            <span class="step-numeral">02</span>
+            <h3>Live Verification</h3>
+            <p>Real-time status synced directly from the administrative workspace.</p>
+          </article>
+          <article class="step-item track-step-item">
+            <span class="step-numeral">03</span>
+            <h3>Resolution Timeline</h3>
+            <p>Follow every stage from initial intake to final action.</p>
+          </article>
+        </div>
+      </section>
     </div>
   </main>
 
