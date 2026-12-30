@@ -1143,7 +1143,7 @@ body.contact-page {
   background-color: #123C3A;
   background-image: url("../assets/images/contact-card-bg.png");
   background-size: cover;
-  background-position: center 42%;
+  background-position: center 48%;
   background-repeat: no-repeat;
   border: 1px solid rgba(255, 255, 255, 0.24);
   box-shadow:
@@ -1158,9 +1158,12 @@ body.contact-page {
   z-index: 0;
   pointer-events: none;
   border-radius: inherit;
-  background: linear-gradient(145deg, rgba(18, 60, 58, 0.56) 0%, rgba(13, 43, 41, 0.68) 100%);
-  backdrop-filter: blur(8px) saturate(135%);
-  -webkit-backdrop-filter: blur(8px) saturate(135%);
+  background: linear-gradient(
+    180deg,
+    rgba(13, 43, 41, 0.42) 0%,
+    rgba(13, 43, 41, 0.24) 48%,
+    rgba(13, 43, 41, 0.48) 100%
+  );
 }
 
 .contact-form-card > * {
@@ -1178,11 +1181,12 @@ body.contact-page {
 }
 
 .contact-form-card .field-hint {
-  color: rgba(247, 248, 243, 0.72);
+  color: rgba(247, 248, 243, 0.78);
 }
 
 .contact-form-card label {
-  color: rgba(247, 248, 243, 0.90);
+  color: rgba(247, 248, 243, 0.94);
+  text-shadow: 0 1px 6px rgba(4, 18, 17, 0.35);
 }
 
 .contact-form-card .required-star {
@@ -1196,27 +1200,27 @@ body.contact-page {
 .contact-input {
   min-height: 46px;
   border-radius: 12px;
-  border: 1px solid rgba(255, 255, 255, 0.22);
-  background: rgba(255, 255, 255, 0.14);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  background: rgba(18, 60, 58, 0.28);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
   color: #FFFFFF;
   transition: border-color var(--transition), background-color var(--transition), box-shadow var(--transition);
 }
 
 .contact-input::placeholder {
-  color: rgba(247, 248, 243, 0.58);
+  color: rgba(247, 248, 243, 0.65);
 }
 
 .contact-input:hover {
-  border-color: rgba(255, 255, 255, 0.34);
-  background: rgba(255, 255, 255, 0.17);
+  border-color: rgba(255, 255, 255, 0.42);
+  background: rgba(18, 60, 58, 0.34);
 }
 
 .contact-input:focus {
   border-color: #8DDDD0;
-  background: rgba(255, 255, 255, 0.18);
-  box-shadow: 0 0 0 3px rgba(141, 221, 208, 0.24);
+  background: rgba(18, 60, 58, 0.40);
+  box-shadow: 0 0 0 3px rgba(141, 221, 208, 0.26);
 }
 
 .contact-input:-webkit-autofill,
