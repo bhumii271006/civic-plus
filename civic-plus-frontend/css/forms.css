@@ -1350,6 +1350,16 @@ body.report-page {
   white-space: nowrap;
 }
 
+.category-chip-picker .category-card.selected {
+  background: var(--primary);
+  border-color: var(--primary);
+  box-shadow: 0 6px 14px -6px rgba(18, 60, 58, 0.48);
+}
+
+.category-chip-picker .category-card.selected strong {
+  color: #FFFFFF;
+}
+
 .category-chip-picker .category-card.animal.selected {
   background: var(--accent);
   border-color: var(--accent);
@@ -1389,6 +1399,21 @@ body.report-page {
   display: inline-flex;
   align-items: center;
   justify-content: center;
+}
+
+.report-dropzone-civic {
+  border-color: rgba(18, 60, 58, 0.25);
+}
+
+.report-dropzone-civic:hover,
+.report-dropzone-civic.is-dragover {
+  border-color: var(--primary);
+  background: var(--primary-light);
+}
+
+.dropzone-icon-civic {
+  background: var(--primary-light);
+  color: var(--primary);
 }
 
 .report-locate-btn {
@@ -1433,6 +1458,16 @@ body.report-page {
   background: var(--primary);
   box-shadow: 0 14px 28px -10px rgba(18, 60, 58, 0.55);
   transform: translateY(-1.5px);
+}
+
+.report-submit-btn-civic {
+  background: var(--primary);
+  box-shadow: 0 10px 24px -10px rgba(18, 60, 58, 0.52), inset 0 1px rgba(255, 255, 255, 0.16);
+}
+
+.report-submit-btn-civic:hover:not(:disabled) {
+  background: var(--accent);
+  box-shadow: 0 14px 28px -10px rgba(24, 124, 104, 0.56);
 }
 
 .report-clear-btn {

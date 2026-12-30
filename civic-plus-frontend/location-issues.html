@@ -12,7 +12,7 @@
   <link rel="stylesheet" href="css/forms.css">
   <link rel="stylesheet" href="css/responsive.css">
 </head>
-<body>
+<body class="home-page report-page">
   <header class="navbar">
     <div class="navbar-inner">
       <a href="/" class="brand">
@@ -22,20 +22,16 @@
       <div class="nav-actions">
         <a href="/admin-login" class="nav-login-link">Admin Login</a>
         <a href="/#report-categories" class="nav-report-cta" data-magnetic>Report an Issue</a>
+        <button type="button" class="nav-menu-btn" id="drawerToggle" aria-label="Open navigation menu" aria-expanded="false" aria-controls="cpDrawer">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>
+        </button>
       </div>
     </div>
   </header>
 
-  <section class="page-header" data-hero-root>
-    <div class="cp-orb-field" aria-hidden="true"><div class="cp-orb cp-orb-1 cp-orb-dark"></div></div>
+  <main class="report-main">
     <div class="container">
-      <h1 data-split-words>Report a Location / Infrastructure Issue</h1>
-      <p data-hero>Report potholes, garbage dumping, broken streetlights, water leaks, drainage problems, or damaged public property in your neighborhood.</p>
-    </div>
-  </section>
-
-  <main class="section">
-    <div class="container">
+      <!-- Success Confirmation Card -->
       <div class="submission-success hidden" id="submissionSuccess" role="status" aria-live="polite">
         <div class="success-icon">
           <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
@@ -53,97 +49,91 @@
         </div>
       </div>
 
-      <div id="formWrapper">
-        <h2 style="font-size:1.15rem;margin-bottom:0.85rem;">1. Select an Infrastructure Category</h2>
-        <div class="category-grid" role="group" aria-label="Infrastructure issue categories" data-stagger>
-          <button type="button" class="category-card" data-category="POTHOLES" aria-pressed="false">
-            <strong>Potholes / Damaged Roads</strong>
-            <span>Cracks, craters, broken pavement</span>
-          </button>
-          <button type="button" class="category-card" data-category="GARBAGE_DUMPING" aria-pressed="false">
-            <strong>Garbage Dumping</strong>
-            <span>Illegal dumping or overflowing bins</span>
-          </button>
-          <button type="button" class="category-card" data-category="BROKEN_STREETLIGHTS" aria-pressed="false">
-            <strong>Broken Streetlights</strong>
-            <span>Dark stretches or flickering poles</span>
-          </button>
-          <button type="button" class="category-card" data-category="WATER_LEAKAGE" aria-pressed="false">
-            <strong>Water Leakage</strong>
-            <span>Burst pipes or constant leaks</span>
-          </button>
-          <button type="button" class="category-card" data-category="DRAINAGE_PROBLEMS" aria-pressed="false">
-            <strong>Drainage Problems</strong>
-            <span>Blocked drains or waterlogging</span>
-          </button>
-          <button type="button" class="category-card" data-category="DAMAGED_PUBLIC_PROPERTY" aria-pressed="false">
-            <strong>Damaged Public Property</strong>
-            <span>Broken benches, signage, railings</span>
-          </button>
-          <button type="button" class="category-card" data-category="OTHER_ISSUES" aria-pressed="false">
-            <strong>Other Issues</strong>
-            <span>Other civic maintenance issues</span>
-          </button>
-        </div>
-
-        <div class="form-card" data-reveal>
-          <h2 style="font-size:1.35rem;margin-bottom:0.3rem;">2. Location Issue Details</h2>
-          <p class="field-hint mb-3">Fields marked with <span class="required-star">*</span> are required. Your contact information is strictly private.</p>
+      <div id="formWrapper" class="report-editorial-grid">
+        <div class="form-card report-form-card" data-reveal>
+          <header class="report-card-head">
+            <span class="section-eyebrow">Infrastructure &amp; Civic</span>
+            <h1>Report a Location Issue</h1>
+            <p>Flag potholes, garbage dumping, broken streetlights, water leaks, or damaged public property with photo proof and a map pin.</p>
+          </header>
 
           <div id="formAlert"></div>
 
           <form id="locationReportForm" novalidate>
-            <h3 class="form-section-title">Reporter Information</h3>
-            <div class="form-grid">
-              <div class="form-group">
-                <label for="citizenName">Full Name <span class="required-star">*</span></label>
-                <input type="text" id="citizenName" name="citizenName" class="form-control" maxlength="100" required placeholder="Enter your full name">
-                <span class="field-error" id="citizenNameError"></span>
+            <!-- 01 Issue Details -->
+            <section class="report-step-section report-step-first" aria-labelledby="step-issue">
+              <div class="report-step-heading" id="step-issue">
+                <span class="report-step-num">01</span>
+                <h2>Issue Details</h2>
               </div>
-              <div class="form-group">
-                <label for="mobileNumber">Mobile Number <span class="required-star">*</span></label>
-                <input type="tel" id="mobileNumber" name="mobileNumber" class="form-control" maxlength="15" required placeholder="e.g. 9876543210">
-                <span class="field-error" id="mobileNumberError"></span>
-              </div>
-              <div class="form-group full">
-                <label for="email">Email Address <span class="field-hint">(Optional)</span></label>
-                <input type="email" id="email" name="email" class="form-control" maxlength="150" placeholder="you@example.com">
-                <span class="field-error" id="emailError"></span>
-              </div>
-            </div>
 
-            <h3 class="form-section-title">Issue Details</h3>
-            <div class="form-grid">
+              <div class="category-chip-picker" role="group" aria-label="Quick infrastructure issue category selection">
+                <button type="button" class="category-card" data-category="POTHOLES" aria-pressed="false">
+                  <strong>Potholes / Roads</strong>
+                </button>
+                <button type="button" class="category-card" data-category="GARBAGE_DUMPING" aria-pressed="false">
+                  <strong>Garbage Dumping</strong>
+                </button>
+                <button type="button" class="category-card" data-category="BROKEN_STREETLIGHTS" aria-pressed="false">
+                  <strong>Broken Streetlights</strong>
+                </button>
+                <button type="button" class="category-card" data-category="WATER_LEAKAGE" aria-pressed="false">
+                  <strong>Water Leakage</strong>
+                </button>
+                <button type="button" class="category-card" data-category="DRAINAGE_PROBLEMS" aria-pressed="false">
+                  <strong>Drainage Problems</strong>
+                </button>
+                <button type="button" class="category-card" data-category="DAMAGED_PUBLIC_PROPERTY" aria-pressed="false">
+                  <strong>Public Property</strong>
+                </button>
+                <button type="button" class="category-card" data-category="OTHER_ISSUES" aria-pressed="false">
+                  <strong>Other Issues</strong>
+                </button>
+              </div>
+
+              <div class="form-grid">
+                <div class="form-group">
+                  <label for="issueCategory">Issue Category <span class="required-star">*</span></label>
+                  <select id="issueCategory" name="issueCategory" class="form-control report-input" required>
+                    <option value="">-- Select category --</option>
+                    <option value="POTHOLES">Potholes / Damaged Roads</option>
+                    <option value="GARBAGE_DUMPING">Garbage Dumping</option>
+                    <option value="BROKEN_STREETLIGHTS">Broken Streetlights</option>
+                    <option value="WATER_LEAKAGE">Water Leakage</option>
+                    <option value="DRAINAGE_PROBLEMS">Drainage Problems</option>
+                    <option value="DAMAGED_PUBLIC_PROPERTY">Damaged Public Property</option>
+                    <option value="OTHER_ISSUES">Other Issues</option>
+                  </select>
+                  <span class="field-error" id="issueCategoryError"></span>
+                </div>
+                <div class="form-group">
+                  <label for="issueTitle">Issue Title <span class="required-star">*</span></label>
+                  <input type="text" id="issueTitle" name="issueTitle" class="form-control report-input" maxlength="150" required placeholder="e.g. Deep pothole near school gate">
+                  <span class="field-error" id="issueTitleError"></span>
+                </div>
+                <div class="form-group full">
+                  <label for="description">Detailed Description <span class="required-star">*</span></label>
+                  <textarea id="description" name="description" class="form-control report-input" maxlength="2000" required placeholder="Explain the issue, how long it has existed, and any safety risks..."></textarea>
+                  <span class="field-error" id="descriptionError"></span>
+                </div>
+              </div>
+            </section>
+
+            <!-- 02 Photo Evidence -->
+            <section class="report-step-section" aria-labelledby="step-photo">
+              <div class="report-step-heading" id="step-photo">
+                <span class="report-step-num">02</span>
+                <h2>Photo Evidence</h2>
+              </div>
+
               <div class="form-group">
-                <label for="issueCategory">Issue Category <span class="required-star">*</span></label>
-                <select id="issueCategory" name="issueCategory" class="form-control" required>
-                  <option value="">-- Select category --</option>
-                  <option value="POTHOLES">Potholes / Damaged Roads</option>
-                  <option value="GARBAGE_DUMPING">Garbage Dumping</option>
-                  <option value="BROKEN_STREETLIGHTS">Broken Streetlights</option>
-                  <option value="WATER_LEAKAGE">Water Leakage</option>
-                  <option value="DRAINAGE_PROBLEMS">Drainage Problems</option>
-                  <option value="DAMAGED_PUBLIC_PROPERTY">Damaged Public Property</option>
-                  <option value="OTHER_ISSUES">Other Issues</option>
-                </select>
-                <span class="field-error" id="issueCategoryError"></span>
-              </div>
-              <div class="form-group">
-                <label for="issueTitle">Issue Title <span class="required-star">*</span></label>
-                <input type="text" id="issueTitle" name="issueTitle" class="form-control" maxlength="150" required placeholder="e.g. Deep pothole near school gate">
-                <span class="field-error" id="issueTitleError"></span>
-              </div>
-              <div class="form-group full">
-                <label for="description">Detailed Description <span class="required-star">*</span></label>
-                <textarea id="description" name="description" class="form-control" maxlength="2000" required placeholder="Explain the issue, how long it has existed, and any safety risks..."></textarea>
-                <span class="field-error" id="descriptionError"></span>
-              </div>
-              <div class="form-group full">
                 <label for="image">Upload Photograph <span class="required-star">*</span></label>
-                <div class="upload-box" id="uploadDropzone">
-                  <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#187C68" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+                <div class="upload-box report-dropzone report-dropzone-civic" id="uploadDropzone">
+                  <span class="dropzone-icon dropzone-icon-civic" aria-hidden="true">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+                  </span>
                   <input type="file" id="image" name="image" accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp" required>
-                  <span class="field-hint">Drag &amp; drop a photo here or browse. JPG, JPEG, PNG, or WEBP only (max 5 MB).</span>
+                  <span class="field-hint">Drag &amp; drop a photo here or choose a file. JPG, PNG, or WEBP (max 5 MB).</span>
                 </div>
                 <div class="image-preview-wrap hidden" id="imagePreviewWrap">
                   <img id="imagePreviewImg" alt="Selected location issue preview">
@@ -154,45 +144,96 @@
                 </div>
                 <span class="field-error" id="imageError"></span>
               </div>
-            </div>
+            </section>
 
-            <h3 class="form-section-title">Location Details</h3>
-            <div class="form-grid">
-              <div class="form-group">
-                <label for="address">Full Address <span class="required-star">*</span></label>
-                <input type="text" id="address" name="address" class="form-control" maxlength="500" required placeholder="Building/street, landmark, city">
-                <span class="field-error" id="addressError"></span>
+            <!-- 03 Pin Location -->
+            <section class="report-step-section" aria-labelledby="step-location">
+              <div class="report-step-heading" id="step-location">
+                <span class="report-step-num">03</span>
+                <h2>Pin Location</h2>
               </div>
-              <div class="form-group">
-                <label for="locality">Area / Locality <span class="field-hint">(Optional)</span></label>
-                <input type="text" id="locality" name="locality" class="form-control" maxlength="150" placeholder="e.g. Sector 14, Green Avenue">
-                <span class="field-error" id="localityError"></span>
-              </div>
-              <div class="form-group full">
-                <div class="map-toolbar">
-                  <span class="field-hint"><strong>Interactive Map (Optional):</strong> Click the map to drop a pin or use your current location.</span>
-                  <button type="button" class="btn btn-outline btn-sm" id="locateMeBtn">Use My Location</button>
-                </div>
-                <div id="locationMap" class="map-container" aria-label="Interactive OpenStreetMap location picker"></div>
-                <div class="coords-row">
-                  <div class="form-group">
-                    <label for="latitude">Latitude <span class="field-hint">(Optional)</span></label>
-                    <input type="text" id="latitude" name="latitude" class="form-control" readonly placeholder="Pinned from map">
-                  </div>
-                  <div class="form-group">
-                    <label for="longitude">Longitude <span class="field-hint">(Optional)</span></label>
-                    <input type="text" id="longitude" name="longitude" class="form-control" readonly placeholder="Pinned from map">
-                  </div>
-                </div>
-              </div>
-            </div>
 
-            <div class="mt-4" style="display:flex;flex-wrap:wrap;gap:0.75rem;justify-content:flex-end;">
-              <button type="reset" class="btn btn-outline">Clear Form</button>
-              <button type="submit" class="btn btn-primary btn-lg" id="submitBtn">Submit Location Report</button>
+              <div class="form-grid">
+                <div class="form-group">
+                  <label for="address">Full Address <span class="required-star">*</span></label>
+                  <input type="text" id="address" name="address" class="form-control report-input" maxlength="500" required placeholder="Building/street, landmark, city">
+                  <span class="field-error" id="addressError"></span>
+                </div>
+                <div class="form-group">
+                  <label for="locality">Area / Locality <span class="field-hint">(Optional)</span></label>
+                  <input type="text" id="locality" name="locality" class="form-control report-input" maxlength="150" placeholder="e.g. Sector 14, Green Avenue">
+                  <span class="field-error" id="localityError"></span>
+                </div>
+                <div class="form-group full">
+                  <div class="map-toolbar">
+                    <span class="field-hint">Click the map to drop a pin or use your current location (optional).</span>
+                    <button type="button" class="btn btn-outline btn-sm report-locate-btn" id="locateMeBtn">Use My Location</button>
+                  </div>
+                  <div id="locationMap" class="map-container report-map-frame" aria-label="Interactive OpenStreetMap location picker"></div>
+                  <div class="coords-row">
+                    <div class="form-group">
+                      <label for="latitude">Latitude</label>
+                      <input type="text" id="latitude" name="latitude" class="form-control report-input report-coord-input" readonly placeholder="Pinned from map">
+                    </div>
+                    <div class="form-group">
+                      <label for="longitude">Longitude</label>
+                      <input type="text" id="longitude" name="longitude" class="form-control report-input report-coord-input" readonly placeholder="Pinned from map">
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <!-- 04 Reporter Contact -->
+            <section class="report-step-section" aria-labelledby="step-contact">
+              <div class="report-step-heading" id="step-contact">
+                <span class="report-step-num">04</span>
+                <h2>Reporter Contact</h2>
+              </div>
+              <p class="field-hint mb-2">Contact details stay private and are visible only to authorized administrators.</p>
+
+              <div class="form-grid">
+                <div class="form-group">
+                  <label for="citizenName">Full Name <span class="required-star">*</span></label>
+                  <input type="text" id="citizenName" name="citizenName" class="form-control report-input" maxlength="100" required placeholder="Enter your full name">
+                  <span class="field-error" id="citizenNameError"></span>
+                </div>
+                <div class="form-group">
+                  <label for="mobileNumber">Mobile Number <span class="required-star">*</span></label>
+                  <input type="tel" id="mobileNumber" name="mobileNumber" class="form-control report-input" maxlength="15" required placeholder="e.g. 9876543210">
+                  <span class="field-error" id="mobileNumberError"></span>
+                </div>
+                <div class="form-group full">
+                  <label for="email">Email Address <span class="field-hint">(Optional)</span></label>
+                  <input type="email" id="email" name="email" class="form-control report-input" maxlength="150" placeholder="you@example.com">
+                  <span class="field-error" id="emailError"></span>
+                </div>
+              </div>
+            </section>
+
+            <div class="report-submit-row">
+              <button type="submit" class="btn btn-lg report-submit-btn report-submit-btn-civic" id="submitBtn" data-magnetic>Submit Location Report</button>
+              <button type="reset" class="btn btn-ghost report-clear-btn">Clear Form</button>
             </div>
           </form>
         </div>
+
+        <aside class="report-helper-aside" aria-label="Reporting guidance" data-stagger>
+          <div class="report-helper-row">
+            <h3>What happens next?</h3>
+            <p>After submitting, you receive a unique Tracking ID right away. Authorized administrators review the photo and pin, then update progress live.</p>
+          </div>
+          <div class="report-helper-row">
+            <h3>Injured or stray animal instead?</h3>
+            <p>Report animal welfare, rescue, or cruelty concerns directly on the dedicated animal form.</p>
+            <a href="/animal-issues" class="contact-text-link">Report Animal Issue <span aria-hidden="true">&rarr;</span></a>
+          </div>
+          <div class="report-helper-row">
+            <h3>Already have a Report ID?</h3>
+            <p>Check the live status timeline and administrator remarks anytime.</p>
+            <a href="/track-report" class="contact-text-link">Track Report <span aria-hidden="true">&rarr;</span></a>
+          </div>
+        </aside>
       </div>
     </div>
   </main>
