@@ -1,5 +1,5 @@
 /**
- * Civic Plus — Shared UI Utilities, Navigation, Scroll Reveal & Home Data
+ * Civic Pluse — Shared UI Utilities, Navigation, Scroll Reveal & Home Data
  */
 (function () {
   const prefersReducedMotion = () =>
@@ -188,8 +188,8 @@
       <aside class="cp-drawer" id="cpDrawer" role="dialog" aria-modal="true" aria-label="Site navigation" aria-hidden="true">
         <div class="cp-drawer-header">
           <a href="/" class="brand">
-            <img src="assets/images/logo-mark.svg" alt="Civic Plus logo">
-            <span>Civic Plus<small>Community Portal</small></span>
+            <img src="assets/images/logo-mark.svg" alt="Civic Pluse logo">
+            <span>Civic Pluse<small>Community Portal</small></span>
           </a>
           <button type="button" class="cp-drawer-close" id="cpDrawerClose" aria-label="Collapse navigation sidebar">
             ${closeIcon}
@@ -345,7 +345,7 @@
     const onWakeRetry = (nextAttempt, maxAttempts) => {
       renderAlert(
         statsNotice,
-        `Waking up the Civic Plus server (attempt ${nextAttempt}/${maxAttempts}) — free tier can take ~50s on idle start...`,
+        `Waking up the Civic Pluse server (attempt ${nextAttempt}/${maxAttempts}) — free tier can take ~50s on idle start...`,
         "info"
       );
     };
