@@ -1482,18 +1482,22 @@ body.drawer-open {
 body.about-page .page-header {
   margin-top: 0;
   top: 0;
+  min-height: clamp(290px, 34vw, 390px);
+  display: flex;
+  align-items: flex-end;
   background-color: #0D2B29;
   background-image:
     linear-gradient(
       180deg,
-      rgba(13, 43, 41, 0.58) 0%,
-      rgba(18, 60, 58, 0.48) 55%,
-      rgba(13, 43, 41, 0.72) 100%
+      rgba(13, 43, 41, 0.42) 0%,
+      rgba(18, 60, 58, 0.36) 52%,
+      rgba(13, 43, 41, 0.58) 100%
     ),
     url("../assets/images/about-hero-bg.jpg");
   background-size: cover;
-  background-position: center 45%;
+  background-position: center 62%;
   background-repeat: no-repeat;
+  image-rendering: -webkit-optimize-contrast;
 }
 
 body.about-page .page-header .cp-orb-field {
