@@ -1510,10 +1510,19 @@ body.about-page .page-header-inner {
   text-align: center;
 }
 
+body.about-page .page-header h1 {
+  font-size: clamp(2.6rem, 5.5vw, 4.25rem);
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+  margin-bottom: 0.75rem;
+}
+
 body.about-page .page-header p,
 body.about-page .page-subtitle {
   margin-inline: auto;
-  max-width: 60ch;
+  font-size: clamp(1.05rem, 1.8vw, 1.3rem);
+  line-height: 1.55;
+  max-width: 62ch;
 }
 
 body.about-page .page-header .cp-orb-field {
