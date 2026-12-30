@@ -1,5 +1,5 @@
 /**
- * Civic Plus - Admin Authentication, Dashboard, Report Management & Messages
+ * Civic Pluse — Admin Authentication, Lakeglass Dashboard, Report Management & Messages
  */
 (function () {
   const esc = (v) => CivicUI.escapeHtml(v);
@@ -22,8 +22,13 @@
     ["OTHER_ISSUES", "Other Issues"]
   ];
 
-  function isInsideAdminDir() {
-    return window.location.pathname.includes("/admin/");
+  const chartInstances = {};
+
+  const prefersReducedMotion = () =>
+    window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  function normalizeBrandText(str) {
+    return String(str || "").replace(/\bCivic\s+Plus\b/gi, "Civic Pluse");
   }
 
   function loginUrl() {
@@ -34,13 +39,127 @@
     return "/admin/dashboard";
   }
 
+  function syncMessageCount(count) {
+    const label = (count === null || count === undefined || Number.isNaN(Number(count))) ? "—" : String(count);
+    document.querySelectorAll("[data-msg-count]").forEach(el => {
+      el.textContent = label;
+    });
+  }
+
+  async function fetchSidebarMessageCount() {
+    try {
+      const res = await CivicApi.get("/admin/contact-messages?page=0&size=1", true);
+      if (res && res.data && typeof res.data.totalItems === "number") {
+        syncMessageCount(res.data.totalItems);
+      }
+    } catch {
+      // Silent best-effort badge sync
+    }
+  }
+
+  function animateAdminEntrance() {
+    const targets = document.querySelectorAll("[data-admin-anim]");
+    if (!targets.length) return;
+    if (prefersReducedMotion() || typeof window.gsap === "undefined") {
+      targets.forEach(el => { el.style.opacity = ""; el.style.transform = ""; });
+      return;
+    }
+    gsap.fromTo(
+      targets,
+      { y: 16, opacity: 0 },
+      {
+        y: 0,
+        opacity: 1,
+        duration: 0.56,
+        stagger: 0.06,
+        ease: "power3.out",
+        clearProps: "transform,opacity"
+      }
+    );
+  }
+
+  function animateDynamicRows(container, selector) {
+    if (!container || prefersReducedMotion() || typeof window.gsap === "undefined") return;
+    const nodes = container.querySelectorAll(selector);
+    if (!nodes.length) return;
+    gsap.fromTo(
+      nodes,
+      { y: 10, opacity: 0 },
+      {
+        y: 0,
+        opacity: 1,
+        duration: 0.36,
+        stagger: 0.035,
+        ease: "power2.out",
+        clearProps: "transform,opacity"
+      }
+    );
+  }
+
+  function animateCountUp(el, rawTarget) {
+    if (!el) return;
+    const target = Number(rawTarget ?? 0);
+    el.classList.remove("skeleton", "skeleton-stat");
+    if (Number.isNaN(target) || prefersReducedMotion() || target === 0) {
+      el.textContent = Number.isNaN(target) ? String(rawTarget ?? 0) : String(target);
+      return;
+    }
+    const duration = 560;
+    const start = performance.now();
+    const tick = (now) => {
+      const progress = Math.min(1, (now - start) / duration);
+      const eased = 1 - Math.pow(1 - progress, 3);
+      el.textContent = String(Math.round(target * eased));
+      if (progress < 1) {
+        requestAnimationFrame(tick);
+      } else {
+        el.textContent = String(target);
+      }
+    };
+    requestAnimationFrame(tick);
+  }
+
+  function formatRelativeDate(value) {
+    if (!value) return "";
+    const d = new Date(value);
+    if (Number.isNaN(d.getTime())) return CivicUI.formatDate(value);
+    const diffSec = Math.floor((Date.now() - d.getTime()) / 1000);
+    if (diffSec < 60) return "Just now";
+    const diffMin = Math.floor(diffSec / 60);
+    if (diffMin < 60) return `${diffMin}m ago`;
+    const diffHr = Math.floor(diffMin / 60);
+    if (diffHr < 24) return `${diffHr}h ago`;
+    const diffDay = Math.floor(diffHr / 24);
+    if (diffDay < 7) return `${diffDay}d ago`;
+    return CivicUI.formatShortDate(value);
+  }
+
+  function initialsFor(name) {
+    const parts = String(name || "?").trim().split(/\s+/).filter(Boolean);
+    if (!parts.length) return "?";
+    return parts.slice(0, 2).map(p => p[0].toUpperCase()).join("");
+  }
+
+  function emptyStateHtml(title, subtitle) {
+    return `
+      <div class="admin-empty-state">
+        <span class="admin-empty-icon" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M3 10h18"/></svg>
+        </span>
+        <h3>${esc(title)}</h3>
+        <p>${esc(subtitle)}</p>
+      </div>
+    `;
+  }
+
   async function requireAdminAuth() {
     try {
       const res = await CivicApi.get("/admin/me", true);
       const admin = res.data;
       const userNameEl = document.getElementById("adminUserName");
       if (userNameEl && admin) {
-        userNameEl.textContent = admin.name || admin.email;
+        const display = normalizeBrandText(admin.name || admin.email || "Civic Pluse Admin");
+        userNameEl.textContent = display;
       }
       return admin;
     } catch {
@@ -73,7 +192,7 @@
     }
     if (collapseBtn && shell) {
       collapseBtn.addEventListener("click", () => {
-        if (window.innerWidth <= 920 && sidebar && backdrop) {
+        if (window.innerWidth <= 1023 && sidebar && backdrop) {
           sidebar.classList.remove("open");
           backdrop.classList.remove("open");
           if (toggle) toggle.setAttribute("aria-expanded", "false");
@@ -105,6 +224,19 @@
           <td><span class="skeleton skeleton-line ${i === 0 ? "mid" : i === cols - 1 ? "short" : ""}" style="display:block;margin:0;height:${i === cols - 1 ? "28px" : "14px"};border-radius:${i === cols - 1 ? "999px" : "6px"};"></span></td>
         `).join("")}
       </tr>
+    `).join("");
+  }
+
+  function renderCardsSkeleton(count = 3) {
+    return Array.from({ length: count }, () => `
+      <article class="admin-report-card" aria-hidden="true">
+        <div class="admin-report-card-top">
+          <span class="skeleton skeleton-line short" style="margin:0;width:110px;"></span>
+          <span class="skeleton skeleton-pill"></span>
+        </div>
+        <div class="skeleton skeleton-line mid"></div>
+        <div class="skeleton skeleton-line short"></div>
+      </article>
     `).join("");
   }
 
@@ -156,6 +288,33 @@
       </div>`;
   }
 
+  function createModalController(overlayId, closeBtnId) {
+    const overlay = document.getElementById(overlayId);
+    const closeBtn = document.getElementById(closeBtnId);
+    if (!overlay) return null;
+
+    const close = () => {
+      overlay.classList.remove("open");
+      overlay.setAttribute("aria-hidden", "true");
+      document.body.style.overflow = "";
+    };
+    const open = () => {
+      overlay.classList.add("open");
+      overlay.setAttribute("aria-hidden", "false");
+      document.body.style.overflow = "hidden";
+    };
+
+    if (closeBtn) closeBtn.addEventListener("click", close);
+    overlay.addEventListener("click", (e) => {
+      if (e.target === overlay) close();
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && overlay.classList.contains("open")) close();
+    });
+
+    return { overlay, open, close };
+  }
+
   /* =====================================================================
      1. Admin Login Page
      ===================================================================== */
@@ -166,7 +325,6 @@
     const alertBox = document.getElementById("loginAlert");
     const btn = document.getElementById("loginBtn");
 
-    // If already authenticated, go directly to dashboard
     try {
       await CivicApi.get("/admin/me", true);
       window.location.replace(dashboardUrl());
@@ -220,34 +378,30 @@
     const admin = await requireAdminAuth();
     if (!admin) return;
 
+    animateAdminEntrance();
+
     const alertBox = document.getElementById("dashboardAlert");
     const recentTbody = document.getElementById("recentReportsTbody");
+    const recentCards = document.getElementById("recentReportsCards");
     const statIds = ["dashTotal", "dashAnimal", "dashLocation", "dashPending", "dashProgress", "dashResolved"];
     statIds.forEach(id => {
       const el = document.getElementById(id);
       if (el) el.classList.add("skeleton", "skeleton-stat");
     });
     if (recentTbody) recentTbody.innerHTML = renderTableSkeletonRows(7, 4);
+    if (recentCards) recentCards.innerHTML = renderCardsSkeleton(3);
 
     try {
       const res = await CivicApi.get("/admin/dashboard/stats", true);
       const stats = res.data || {};
 
-      const setText = (id, value) => {
-        const el = document.getElementById(id);
-        if (el) {
-          el.classList.remove("skeleton", "skeleton-stat");
-          el.textContent = value ?? 0;
-        }
-      };
-
-      setText("dashTotal", stats.totalReports);
-      setText("dashAnimal", stats.animalReports);
-      setText("dashLocation", stats.locationReports);
-      setText("dashPending", stats.pendingReports);
-      setText("dashProgress", stats.inProgressReports);
-      setText("dashResolved", stats.resolvedReports);
-      setText("dashMessagesCount", stats.contactMessages);
+      animateCountUp(document.getElementById("dashTotal"), stats.totalReports);
+      animateCountUp(document.getElementById("dashAnimal"), stats.animalReports);
+      animateCountUp(document.getElementById("dashLocation"), stats.locationReports);
+      animateCountUp(document.getElementById("dashPending"), stats.pendingReports);
+      animateCountUp(document.getElementById("dashProgress"), stats.inProgressReports);
+      animateCountUp(document.getElementById("dashResolved"), stats.resolvedReports);
+      syncMessageCount(stats.contactMessages ?? 0);
 
       renderDashboardCharts(stats);
       renderDashboardRecent(stats.recentReports || []);
@@ -263,30 +417,57 @@
     }
   }
 
+  function destroyChart(key) {
+    if (chartInstances[key]) {
+      chartInstances[key].destroy();
+      delete chartInstances[key];
+    }
+  }
+
   function renderDashboardCharts(stats) {
     const hasReports = (stats.totalReports || 0) > 0;
     const trendCanvas = document.getElementById("trendChart");
     const statusCanvas = document.getElementById("statusChart");
     const categoryCanvas = document.getElementById("categoryChart");
+    const categoryWrap = document.getElementById("categoryChartWrap");
 
     if (typeof Chart === "undefined") {
       document.querySelectorAll(".chart-wrap").forEach(el => {
-        el.innerHTML = `<p class="field-hint" style="padding:1rem;text-align:center;">Chart library unavailable offline.</p>`;
+        el.innerHTML = emptyStateHtml("Charts unavailable", "Unable to load Chart.js offline.");
       });
       return;
     }
 
+    Chart.defaults.font.family = '"Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif';
+    Chart.defaults.color = "#52636A";
+
     if (!hasReports) {
       [trendCanvas, statusCanvas, categoryCanvas].forEach(canvas => {
         if (canvas && canvas.parentElement) {
-          canvas.parentElement.innerHTML = `<div style="display:flex;align-items:center;justify-content:center;height:100%;color:#64748b;font-size:0.9rem;text-align:center;">No report data yet. Submit reports to view live charts.</div>`;
+          canvas.parentElement.innerHTML = emptyStateHtml(
+            "No report data yet",
+            "Submitted community reports will populate these charts live."
+          );
         }
       });
       return;
     }
 
+    const commonTooltip = {
+      backgroundColor: "#123C3A",
+      titleColor: "#FFFFFF",
+      bodyColor: "#EAF5F2",
+      padding: 10,
+      cornerRadius: 10,
+      displayColors: true,
+      boxPadding: 5
+    };
+
+    const gridColor = "rgba(18, 60, 58, 0.07)";
+
     if (trendCanvas && Array.isArray(stats.monthlyTrend)) {
-      new Chart(trendCanvas, {
+      destroyChart("trend");
+      chartInstances.trend = new Chart(trendCanvas, {
         type: "bar",
         data: {
           labels: stats.monthlyTrend.map(p => p.label),
@@ -295,55 +476,137 @@
               label: "Animal Issues",
               data: stats.monthlyTrend.map(p => p.animalCount),
               backgroundColor: "#187C68",
-              borderRadius: 6
+              hoverBackgroundColor: "#136252",
+              borderRadius: 8,
+              borderSkipped: false,
+              maxBarThickness: 34,
+              barPercentage: 0.55,
+              categoryPercentage: 0.72
             },
             {
               label: "Location Issues",
               data: stats.monthlyTrend.map(p => p.locationCount),
               backgroundColor: "#123C3A",
-              borderRadius: 6
+              hoverBackgroundColor: "#1A524F",
+              borderRadius: 8,
+              borderSkipped: false,
+              maxBarThickness: 34,
+              barPercentage: 0.55,
+              categoryPercentage: 0.72
             }
           ]
         },
         options: {
           responsive: true,
           maintainAspectRatio: false,
-          plugins: { legend: { position: "bottom" } },
+          animation: { duration: prefersReducedMotion() ? 0 : 650 },
+          interaction: { mode: "index", intersect: false },
+          plugins: {
+            legend: {
+              position: "bottom",
+              labels: {
+                usePointStyle: true,
+                pointStyle: "circle",
+                boxWidth: 8,
+                padding: 16,
+                font: { size: 12, weight: 600 }
+              }
+            },
+            tooltip: commonTooltip
+          },
           scales: {
-            y: { beginAtZero: true, ticks: { precision: 0 } }
+            x: {
+              grid: { display: false },
+              border: { display: false },
+              ticks: { font: { size: 11, weight: 600 } }
+            },
+            y: {
+              beginAtZero: true,
+              suggestedMax: 3,
+              grid: { color: gridColor },
+              border: { display: false },
+              ticks: { precision: 0, font: { size: 11 } }
+            }
           }
         }
       });
     }
 
     if (statusCanvas && stats.statusCounts) {
-      new Chart(statusCanvas, {
+      destroyChart("status");
+      const statusValues = [
+        stats.statusCounts.PENDING || 0,
+        stats.statusCounts.IN_PROGRESS || 0,
+        stats.statusCounts.RESOLVED || 0,
+        stats.statusCounts.REJECTED || 0
+      ];
+      const totalCount = statusValues.reduce((a, b) => a + b, 0);
+
+      const centerTotalPlugin = {
+        id: "centerTotalPlugin",
+        afterDraw(chart) {
+          const meta = chart.getDatasetMeta(0);
+          if (!meta || !meta.data || !meta.data.length) return;
+          const { ctx } = chart;
+          const centerX = meta.data[0].x;
+          const centerY = meta.data[0].y;
+          ctx.save();
+          ctx.textAlign = "center";
+          ctx.textBaseline = "middle";
+          ctx.fillStyle = "#123C3A";
+          ctx.font = '700 28px "JetBrains Mono", ui-monospace, monospace';
+          ctx.fillText(String(totalCount), centerX, centerY - 7);
+          ctx.fillStyle = "#6C7C82";
+          ctx.font = '700 10px "Plus Jakarta Sans", sans-serif';
+          ctx.fillText("TOTAL", centerX, centerY + 15);
+          ctx.restore();
+        }
+      };
+
+      chartInstances.status = new Chart(statusCanvas, {
         type: "doughnut",
         data: {
           labels: ["Pending", "In Progress", "Resolved", "Rejected"],
           datasets: [{
-            data: [
-              stats.statusCounts.PENDING || 0,
-              stats.statusCounts.IN_PROGRESS || 0,
-              stats.statusCounts.RESOLVED || 0,
-              stats.statusCounts.REJECTED || 0
-            ],
-            backgroundColor: ["#9A5B13", "#0E6BA8", "#187C68", "#B42318"],
+            data: statusValues,
+            backgroundColor: ["#B45309", "#1D4ED8", "#187C68", "#B91C1C"],
             borderWidth: 2,
-            borderColor: "#ffffff"
+            borderColor: "#FFFFFF",
+            hoverOffset: 5
           }]
         },
         options: {
           responsive: true,
           maintainAspectRatio: false,
-          plugins: { legend: { position: "bottom" } }
-        }
+          cutout: "72%",
+          animation: { duration: prefersReducedMotion() ? 0 : 700 },
+          plugins: {
+            legend: {
+              position: "bottom",
+              labels: {
+                usePointStyle: true,
+                pointStyle: "circle",
+                boxWidth: 8,
+                padding: 12,
+                font: { size: 11, weight: 600 }
+              }
+            },
+            tooltip: commonTooltip
+          }
+        },
+        plugins: [centerTotalPlugin]
       });
     }
 
     if (categoryCanvas && stats.categoryCounts) {
-      const entries = Object.entries(stats.categoryCounts);
-      new Chart(categoryCanvas, {
+      destroyChart("category");
+      const entries = Object.entries(stats.categoryCounts).sort((a, b) => b[1] - a[1]);
+      if (categoryWrap) {
+        const balancedHeight = Math.min(280, Math.max(220, entries.length * 44 + 68));
+        categoryWrap.style.height = `${balancedHeight}px`;
+      }
+
+      chartInstances.category = new Chart(categoryCanvas, {
         type: "bar",
         data: {
           labels: entries.map(([label]) => label),
@@ -351,16 +614,36 @@
             label: "Reports",
             data: entries.map(([, count]) => count),
             backgroundColor: "#123C3A",
-            borderRadius: 6
+            hoverBackgroundColor: "#187C68",
+            borderRadius: 8,
+            borderSkipped: false,
+            maxBarThickness: 28,
+            barPercentage: 0.62,
+            categoryPercentage: 0.72
           }]
         },
         options: {
           indexAxis: "y",
           responsive: true,
           maintainAspectRatio: false,
-          plugins: { legend: { display: false } },
+          animation: { duration: prefersReducedMotion() ? 0 : 650 },
+          plugins: {
+            legend: { display: false },
+            tooltip: commonTooltip
+          },
           scales: {
-            x: { beginAtZero: true, ticks: { precision: 0 } }
+            x: {
+              beginAtZero: true,
+              suggestedMax: Math.max(3, ...entries.map(([, c]) => c)),
+              grid: { color: gridColor },
+              border: { display: false },
+              ticks: { precision: 0, font: { size: 11 } }
+            },
+            y: {
+              grid: { display: false },
+              border: { display: false },
+              ticks: { font: { size: 12, weight: 600 }, color: "#123C3A" }
+            }
           }
         }
       });
@@ -369,22 +652,50 @@
 
   function renderDashboardRecent(items) {
     const tbody = document.getElementById("recentReportsTbody");
-    if (!tbody) return;
+    const cardsEl = document.getElementById("recentReportsCards");
+    if (!tbody && !cardsEl) return;
+
     if (!items.length) {
-      tbody.innerHTML = `<tr><td colspan="7" style="text-align:center;color:var(--text-secondary);padding:2rem;">No reports submitted yet.</td></tr>`;
+      if (tbody) tbody.innerHTML = `<tr><td colspan="7">${emptyStateHtml("No reports submitted yet", "New citizen reports will appear here automatically.")}</td></tr>`;
+      if (cardsEl) cardsEl.innerHTML = emptyStateHtml("No reports submitted yet", "New citizen reports will appear here automatically.");
       return;
     }
-    tbody.innerHTML = items.map(r => `
-      <tr>
-        <td><span class="report-id-mono">${esc(r.reportId)}</span></td>
-        <td>${esc(r.citizenName)}</td>
-        <td>${esc(r.categoryLabel)}</td>
-        <td>${CivicUI.typeBadgeHtml(r.reportType)}</td>
-        <td>${esc(CivicUI.formatShortDate(r.createdAt))}</td>
-        <td>${CivicUI.statusBadgeHtml(r.status)}</td>
-        <td><a href="/admin/report-details?id=${encodeURIComponent(r.reportId)}" class="btn btn-outline btn-sm">View</a></td>
-      </tr>
-    `).join("");
+
+    if (tbody) {
+      tbody.innerHTML = items.map(r => `
+        <tr data-row-anim>
+          <td class="table-nowrap"><span class="report-id-mono">${esc(r.reportId)}</span></td>
+          <td>${esc(r.citizenName)}</td>
+          <td>${esc(r.categoryLabel)}</td>
+          <td class="table-nowrap">${CivicUI.typeBadgeHtml(r.reportType)}</td>
+          <td class="table-nowrap">${esc(CivicUI.formatShortDate(r.createdAt))}</td>
+          <td class="table-nowrap">${CivicUI.statusBadgeHtml(r.status)}</td>
+          <td><a href="/admin/report-details?id=${encodeURIComponent(r.reportId)}" class="btn btn-outline btn-sm">View</a></td>
+        </tr>
+      `).join("");
+      animateDynamicRows(tbody, "[data-row-anim]");
+    }
+
+    if (cardsEl) {
+      cardsEl.innerHTML = items.map(r => `
+        <article class="admin-report-card" data-row-anim>
+          <div class="admin-report-card-top">
+            <span class="report-id-mono">${esc(r.reportId)}</span>
+            ${CivicUI.statusBadgeHtml(r.status)}
+          </div>
+          <div class="admin-report-card-meta">
+            <div><span>Citizen</span><p>${esc(r.citizenName)}</p></div>
+            <div><span>Category</span><p>${esc(r.categoryLabel)}</p></div>
+            <div><span>Type</span><p>${CivicUI.typeBadgeHtml(r.reportType)}</p></div>
+            <div><span>Submitted</span><p>${esc(CivicUI.formatShortDate(r.createdAt))}</p></div>
+          </div>
+          <div class="admin-report-card-actions">
+            <a href="/admin/report-details?id=${encodeURIComponent(r.reportId)}" class="btn btn-outline btn-sm">View Details</a>
+          </div>
+        </article>
+      `).join("");
+      animateDynamicRows(cardsEl, "[data-row-anim]");
+    }
   }
 
   /* =====================================================================
@@ -396,6 +707,9 @@
 
     const admin = await requireAdminAuth();
     if (!admin) return;
+
+    animateAdminEntrance();
+    fetchSidebarMessageCount();
 
     const params = new URLSearchParams(window.location.search);
     const initialType = (params.get("type") || "ALL").toUpperCase();
@@ -409,11 +723,18 @@
     const filterForm = document.getElementById("filtersForm");
     const clearBtn = document.getElementById("clearFiltersBtn");
     const tbody = document.getElementById("reportsTbody");
+    const cardsEl = document.getElementById("reportsCards");
     const paginationInfo = document.getElementById("paginationInfo");
     const prevBtn = document.getElementById("prevPageBtn");
     const nextBtn = document.getElementById("nextPageBtn");
     const alertBox = document.getElementById("reportsAlert");
     const heading = document.getElementById("reportsPageTitle");
+
+    const modalCtrl = createModalController("reportModalOverlay", "reportModalClose");
+    const modalIdEl = document.getElementById("reportModalId");
+    const modalTitleEl = document.getElementById("reportModalTitle");
+    const modalBodyEl = document.getElementById("reportModalBody");
+    let modalPhotoUrl = null;
 
     let currentPage = 0;
     const pageSize = 10;
@@ -447,6 +768,122 @@
       }
     }
 
+    async function openQuickModal(reportId) {
+      if (!modalCtrl || !modalBodyEl) return;
+      modalIdEl.textContent = reportId;
+      modalTitleEl.textContent = "Loading Report...";
+      modalBodyEl.innerHTML = `<div class="stack-sm" aria-hidden="true"><div class="skeleton skeleton-line mid"></div><div class="skeleton skeleton-block" style="height:180px;"></div><div class="skeleton skeleton-line"></div></div>`;
+      modalCtrl.open();
+
+      try {
+        const res = await CivicApi.get(`/admin/reports/${encodeURIComponent(reportId)}`, true);
+        const r = res.data;
+        modalTitleEl.textContent = r.title || "Update Report Status";
+
+        const isFinalized = r.status === "RESOLVED" || r.status === "REJECTED";
+        const statusOptions = [
+          ["PENDING", "Pending"],
+          ["IN_PROGRESS", "In Progress"],
+          ["RESOLVED", "Resolved"],
+          ["REJECTED", "Rejected"]
+        ].filter(([val]) => val !== r.status);
+
+        const coordsHtml = (r.latitude !== null && r.longitude !== null)
+          ? `<a href="https://www.openstreetmap.org/?mlat=${encodeURIComponent(r.latitude)}&mlon=${encodeURIComponent(r.longitude)}#map=17/${encodeURIComponent(r.latitude)}/${encodeURIComponent(r.longitude)}" target="_blank" rel="noopener noreferrer" class="message-mailto">${esc(r.latitude)}, ${esc(r.longitude)} &nearr;</a>`
+          : "Not pinned";
+
+        modalBodyEl.innerHTML = `
+          <div class="stack-md">
+            <div style="display:flex;flex-wrap:wrap;gap:0.45rem;align-items:center;">
+              ${CivicUI.typeBadgeHtml(r.reportType)}
+              ${CivicUI.statusBadgeHtml(r.status)}
+              <span class="message-date-pill">${esc(CivicUI.formatDate(r.createdAt))}</span>
+            </div>
+            <div class="report-photo-box" id="modalPhotoBox" style="min-height:160px;">
+              <div class="skeleton skeleton-block" style="height:180px;"></div>
+            </div>
+            <div class="detail-grid" style="margin-top:0;">
+              <div class="detail-item"><small>Citizen</small><p>${esc(r.citizenName)}</p></div>
+              <div class="detail-item"><small>Category</small><p>${esc(r.categoryLabel)}</p></div>
+              <div class="detail-item full"><small>Location</small><p>${esc(r.address)}</p></div>
+              <div class="detail-item full"><small>Coordinates</small><p>${coordsHtml}</p></div>
+              <div class="detail-item full"><small>Description</small><p>${esc(r.description)}</p></div>
+            </div>
+            ${isFinalized
+              ? `<div class="alert alert-info" style="margin-bottom:0;"><span>Finalized as <strong>${esc(CivicUI.statusLabel(r.status))}</strong>. Status cannot be changed.</span></div>`
+              : `<form id="modalStatusForm" novalidate style="padding-top:0.75rem;border-top:1px solid rgba(18,60,58,0.08);">
+                  <div id="modalStatusAlert"></div>
+                  <div class="form-group mb-2">
+                    <label for="modalNewStatus">New Status</label>
+                    <select id="modalNewStatus" class="form-control" required>
+                      <option value="">-- Select next status --</option>
+                      ${statusOptions.map(([val, label]) => `<option value="${val}">${esc(label)}</option>`).join("")}
+                    </select>
+                  </div>
+                  <div class="form-group mb-3">
+                    <label for="modalRemarks">Admin Remarks</label>
+                    <textarea id="modalRemarks" class="form-control" maxlength="1000" style="min-height:84px;" placeholder="Add action taken or reason (visible on public tracking)..."></textarea>
+                  </div>
+                  <div style="display:flex;flex-wrap:wrap;gap:0.55rem;justify-content:flex-end;">
+                    <a href="/admin/report-details?id=${encodeURIComponent(r.reportId)}" class="btn btn-outline btn-sm">Open Full Page</a>
+                    <button type="submit" class="btn btn-primary btn-sm" id="modalSaveStatusBtn">Save Status Update</button>
+                  </div>
+                </form>`}
+          </div>
+        `;
+
+        // Fetch protected image with session cookie
+        const photoBox = document.getElementById("modalPhotoBox");
+        if (photoBox && r.imageUrl) {
+          try {
+            const origin = CivicApi.BASE_URL.replace(/\/api\/?$/, "");
+            const imgRes = await fetch(`${origin}${r.imageUrl}`, { method: "GET", credentials: "include" });
+            if (!imgRes.ok) throw new Error("Unavailable");
+            const blob = await imgRes.blob();
+            if (modalPhotoUrl) URL.revokeObjectURL(modalPhotoUrl);
+            modalPhotoUrl = URL.createObjectURL(blob);
+            photoBox.innerHTML = `<img src="${modalPhotoUrl}" alt="Report photo for ${esc(reportId)}" style="max-height:240px;">`;
+          } catch {
+            photoBox.innerHTML = `<p class="field-hint" style="padding:1rem;text-align:center;">Image unavailable.</p>`;
+          }
+        }
+
+        const modalForm = document.getElementById("modalStatusForm");
+        if (modalForm) {
+          modalForm.addEventListener("submit", async (e) => {
+            e.preventDefault();
+            const statusAlert = document.getElementById("modalStatusAlert");
+            const newStatus = document.getElementById("modalNewStatus").value;
+            const remarks = document.getElementById("modalRemarks").value;
+            const saveBtn = document.getElementById("modalSaveStatusBtn");
+            CivicUI.renderAlert(statusAlert, "");
+            if (!newStatus) {
+              CivicUI.renderAlert(statusAlert, "Please select a new status.", "error");
+              return;
+            }
+            saveBtn.disabled = true;
+            const orig = saveBtn.innerHTML;
+            saveBtn.innerHTML = `<span class="spinner"></span> Saving...`;
+            try {
+              await CivicApi.patchJson(`/admin/reports/${encodeURIComponent(reportId)}/status`, {
+                status: newStatus,
+                remarks: remarks.trim()
+              });
+              CivicUI.showToast("Report status updated successfully!", "success");
+              modalCtrl.close();
+              await loadReports();
+            } catch (err) {
+              CivicUI.renderAlert(statusAlert, err.message, "error");
+              saveBtn.disabled = false;
+              saveBtn.innerHTML = orig;
+            }
+          });
+        }
+      } catch (err) {
+        modalBodyEl.innerHTML = `<div class="alert alert-error">${esc(err.message)}</div>`;
+      }
+    }
+
     typeFilter.value = ["ALL", "ANIMAL", "LOCATION"].includes(initialType) ? initialType : "ALL";
     highlightNav(typeFilter.value);
     populateCategories(typeFilter.value);
@@ -459,6 +896,7 @@
     async function loadReports() {
       CivicUI.renderAlert(alertBox, "");
       tbody.innerHTML = renderTableSkeletonRows(8, 5);
+      if (cardsEl) cardsEl.innerHTML = renderCardsSkeleton(3);
 
       const qs = new URLSearchParams();
       const type = typeFilter.value || "ALL";
@@ -482,26 +920,60 @@
         const items = pageData.items || [];
 
         if (!items.length) {
-          tbody.innerHTML = `<tr><td colspan="8" style="text-align:center;padding:2.2rem;color:var(--text-secondary);">No reports match the current filters.</td></tr>`;
+          tbody.innerHTML = `<tr><td colspan="8">${emptyStateHtml("No matching reports", "Try adjusting your search, category, status, or date filters.")}</td></tr>`;
+          if (cardsEl) cardsEl.innerHTML = emptyStateHtml("No matching reports", "Try adjusting your search, category, status, or date filters.");
         } else {
           tbody.innerHTML = items.map(r => `
-            <tr>
-              <td><span class="report-id-mono">${esc(r.reportId)}</span></td>
+            <tr data-row-anim>
+              <td class="table-nowrap"><span class="report-id-mono">${esc(r.reportId)}</span></td>
               <td>${esc(r.citizenName)}</td>
               <td>${esc(r.categoryLabel)}</td>
-              <td>${CivicUI.typeBadgeHtml(r.reportType)}</td>
-              <td style="max-width:220px;">${esc(r.location)}</td>
-              <td>${esc(CivicUI.formatShortDate(r.createdAt))}</td>
-              <td>${CivicUI.statusBadgeHtml(r.status)}</td>
-              <td><a href="/admin/report-details?id=${encodeURIComponent(r.reportId)}" class="btn btn-primary btn-sm">Manage</a></td>
+              <td class="table-nowrap">${CivicUI.typeBadgeHtml(r.reportType)}</td>
+              <td class="table-location-cell" title="${esc(r.location)}">${esc(r.location)}</td>
+              <td class="table-nowrap">${esc(CivicUI.formatShortDate(r.createdAt))}</td>
+              <td class="table-nowrap">${CivicUI.statusBadgeHtml(r.status)}</td>
+              <td>
+                <div class="table-actions">
+                  <a href="/admin/report-details?id=${encodeURIComponent(r.reportId)}" class="btn btn-outline btn-sm">View</a>
+                  <button type="button" class="btn btn-primary btn-sm" data-quick-report="${esc(r.reportId)}" aria-label="Update status for ${esc(r.reportId)}">Update</button>
+                </div>
+              </td>
             </tr>
           `).join("");
+          animateDynamicRows(tbody, "[data-row-anim]");
+
+          if (cardsEl) {
+            cardsEl.innerHTML = items.map(r => `
+              <article class="admin-report-card" data-row-anim>
+                <div class="admin-report-card-top">
+                  <span class="report-id-mono">${esc(r.reportId)}</span>
+                  ${CivicUI.statusBadgeHtml(r.status)}
+                </div>
+                <div class="admin-report-card-meta">
+                  <div><span>Citizen</span><p>${esc(r.citizenName)}</p></div>
+                  <div><span>Category</span><p>${esc(r.categoryLabel)}</p></div>
+                  <div><span>Type</span><p>${CivicUI.typeBadgeHtml(r.reportType)}</p></div>
+                  <div><span>Submitted</span><p>${esc(CivicUI.formatShortDate(r.createdAt))}</p></div>
+                  <div class="meta-full"><span>Location</span><p>${esc(r.location)}</p></div>
+                </div>
+                <div class="admin-report-card-actions">
+                  <a href="/admin/report-details?id=${encodeURIComponent(r.reportId)}" class="btn btn-outline btn-sm">View</a>
+                  <button type="button" class="btn btn-primary btn-sm" data-quick-report="${esc(r.reportId)}">Update Status</button>
+                </div>
+              </article>
+            `).join("");
+            animateDynamicRows(cardsEl, "[data-row-anim]");
+          }
+
+          root.querySelectorAll("[data-quick-report]").forEach(btn => {
+            btn.addEventListener("click", () => openQuickModal(btn.dataset.quickReport));
+          });
         }
 
         const totalPages = Math.max(1, pageData.totalPages || 0);
         const shownStart = pageData.totalItems === 0 ? 0 : (pageData.page * pageData.size) + 1;
         const shownEnd = Math.min((pageData.page + 1) * pageData.size, pageData.totalItems);
-        paginationInfo.textContent = `Showing ${shownStart}–${shownEnd} of ${pageData.totalItems} report(s) (Page ${pageData.page + 1} of ${totalPages})`;
+        paginationInfo.textContent = `Showing ${shownStart}–${shownEnd} of ${pageData.totalItems} report(s) · Page ${pageData.page + 1} of ${totalPages}`;
         prevBtn.disabled = pageData.page <= 0;
         nextBtn.disabled = (pageData.page + 1) >= totalPages;
       } catch (err) {
@@ -511,6 +983,7 @@
         }
         CivicUI.renderAlert(alertBox, err.message, "error");
         tbody.innerHTML = `<tr><td colspan="8" style="text-align:center;padding:2rem;color:var(--danger);">Failed to load reports.</td></tr>`;
+        if (cardsEl) cardsEl.innerHTML = `<div class="alert alert-error">Failed to load reports.</div>`;
       }
     }
 
@@ -573,6 +1046,8 @@
     const admin = await requireAdminAuth();
     if (!admin) return;
 
+    fetchSidebarMessageCount();
+
     const params = new URLSearchParams(window.location.search);
     const reportId = (params.get("id") || "").trim().toUpperCase();
     const alertBox = document.getElementById("detailAlert");
@@ -626,7 +1101,7 @@
         ].filter(([val]) => val !== r.status);
 
         const coordsHtml = (r.latitude !== null && r.longitude !== null)
-          ? `<a href="https://www.openstreetmap.org/?mlat=${encodeURIComponent(r.latitude)}&mlon=${encodeURIComponent(r.longitude)}#map=17/${encodeURIComponent(r.latitude)}/${encodeURIComponent(r.longitude)}" target="_blank" rel="noopener noreferrer" style="color:var(--primary);font-weight:600;">${esc(r.latitude)}, ${esc(r.longitude)} (Open Map &nearr;)</a>`
+          ? `<a href="https://www.openstreetmap.org/?mlat=${encodeURIComponent(r.latitude)}&mlon=${encodeURIComponent(r.longitude)}#map=17/${encodeURIComponent(r.latitude)}/${encodeURIComponent(r.longitude)}" target="_blank" rel="noopener noreferrer" style="color:var(--accent-dark);font-weight:600;">${esc(r.latitude)}, ${esc(r.longitude)} (Open Map &nearr;)</a>`
           : "Not pinned";
 
         const historyHtml = Array.isArray(r.statusHistory) && r.statusHistory.length
@@ -646,11 +1121,11 @@
         content.innerHTML = `
           <div class="report-detail-layout">
             <div style="display:flex;flex-direction:column;gap:1.25rem;">
-              <div class="card">
+              <div class="card" data-admin-anim>
                 <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:start;gap:0.75rem;margin-bottom:1rem;">
                   <div>
                     <p class="report-id-mono">${esc(r.reportId)}</p>
-                    <h2 style="font-size:1.35rem;margin-top:0.2rem;">${esc(r.title)}</h2>
+                    <h2 style="font-size:1.4rem;margin-top:0.2rem;">${esc(r.title)}</h2>
                   </div>
                   <div style="display:flex;gap:0.5rem;flex-wrap:wrap;">
                     ${CivicUI.typeBadgeHtml(r.reportType)}
@@ -673,7 +1148,7 @@
                 </div>
               </div>
 
-              <div class="card">
+              <div class="card" data-admin-anim>
                 <h3 style="font-size:1.05rem;margin-bottom:0.85rem;">Submitted Photograph</h3>
                 <div class="report-photo-box" id="reportPhotoBox">
                   <div class="skeleton skeleton-block" style="height:260px;"></div>
@@ -682,7 +1157,7 @@
             </div>
 
             <div style="display:flex;flex-direction:column;gap:1.25rem;">
-              <div class="card">
+              <div class="card" data-admin-anim>
                 <h3 style="font-size:1.05rem;margin-bottom:0.5rem;">Update Report Status</h3>
                 ${isFinalized
                   ? `<div class="alert alert-info" style="margin-bottom:0;"><span>This report is finalized as <strong>${esc(CivicUI.statusLabel(r.status))}</strong> and can no longer be changed.</span></div>`
@@ -703,7 +1178,7 @@
                     </form>`}
               </div>
 
-              <div class="card">
+              <div class="card" data-admin-anim>
                 <h3 style="font-size:1.05rem;">Status Audit History</h3>
                 ${historyHtml}
               </div>
@@ -711,6 +1186,7 @@
           </div>
         `;
 
+        animateAdminEntrance();
         loadImageWithCredentials(r.imageUrl);
 
         const statusForm = document.getElementById("statusUpdateForm");
@@ -759,7 +1235,7 @@
   }
 
   /* =====================================================================
-     5. Contact Messages Page
+     5. Contact Messages Inbox Page
      ===================================================================== */
   async function initMessagesPage() {
     const root = document.getElementById("messagesPage");
@@ -768,13 +1244,46 @@
     const admin = await requireAdminAuth();
     if (!admin) return;
 
+    animateAdminEntrance();
+
     const listEl = document.getElementById("messagesList");
     const alertBox = document.getElementById("messagesAlert");
     const paginationInfo = document.getElementById("msgPaginationInfo");
     const prevBtn = document.getElementById("msgPrevBtn");
     const nextBtn = document.getElementById("msgNextBtn");
 
+    const modalCtrl = createModalController("messageModalOverlay", "messageModalClose");
+    const modalDateEl = document.getElementById("messageModalDate");
+    const modalTitleEl = document.getElementById("messageModalTitle");
+    const modalBodyEl = document.getElementById("messageModalBody");
+
     let currentPage = 0;
+
+    function openMessageModal(m) {
+      if (!modalCtrl || !modalBodyEl) return;
+      modalDateEl.textContent = CivicUI.formatDate(m.createdAt);
+      modalTitleEl.textContent = m.subject || "Contact Message";
+      modalBodyEl.innerHTML = `
+        <div class="stack-md">
+          <div class="message-sender-row">
+            <span class="message-avatar" aria-hidden="true">${esc(initialsFor(m.name))}</span>
+            <div class="message-sender-meta">
+              <h3>${esc(m.name)}</h3>
+              <div class="message-sender-sub">
+                <a class="message-mailto" href="mailto:${encodeURIComponent(m.email)}?subject=${encodeURIComponent("Re: " + (m.subject || "Civic Pluse inquiry"))}">${esc(m.email)}</a>
+              </div>
+            </div>
+          </div>
+          <div style="padding:1rem 1.15rem;border-radius:14px;background:rgba(244,247,245,0.8);border:1px solid rgba(18,60,58,0.08);">
+            <p class="message-body-text">${esc(m.message)}</p>
+          </div>
+          <div style="display:flex;justify-content:flex-end;">
+            <a class="btn btn-primary btn-sm" href="mailto:${encodeURIComponent(m.email)}?subject=${encodeURIComponent("Re: " + (m.subject || "Civic Pluse inquiry"))}">Reply via Email</a>
+          </div>
+        </div>
+      `;
+      modalCtrl.open();
+    }
 
     async function loadMessages() {
       CivicUI.renderAlert(alertBox, "");
@@ -783,26 +1292,52 @@
         const res = await CivicApi.get(`/admin/contact-messages?page=${currentPage}&size=10`, true);
         const pageData = res.data;
         const items = pageData.items || [];
+        syncMessageCount(pageData.totalItems ?? 0);
 
         if (!items.length) {
-          listEl.innerHTML = `<div class="empty-state"><h3>No contact messages yet</h3><p>Messages submitted via the public Contact Us form will appear here.</p></div>`;
+          listEl.innerHTML = `<div class="table-card">${emptyStateHtml("No contact messages yet", "Messages submitted via the public Contact page will appear here.")}</div>`;
         } else {
-          listEl.innerHTML = items.map(m => `
-            <article class="message-card">
-              <div class="message-card-head">
-                <div>
-                  <h3 style="font-size:1.05rem;">${esc(m.subject)}</h3>
-                  <p class="field-hint">From <strong>${esc(m.name)}</strong> &lt;${esc(m.email)}&gt;</p>
+          listEl.innerHTML = items.map((m, idx) => {
+            const isLong = String(m.message || "").length > 220;
+            return `
+              <article class="message-card" data-row-anim>
+                <div class="message-card-head">
+                  <div class="message-sender-row">
+                    <span class="message-avatar" aria-hidden="true">${esc(initialsFor(m.name))}</span>
+                    <div class="message-sender-meta">
+                      <h3>${esc(m.subject)}</h3>
+                      <div class="message-sender-sub">
+                        <strong>${esc(m.name)}</strong>
+                        <span class="message-sep">&middot;</span>
+                        <a class="message-mailto" href="mailto:${encodeURIComponent(m.email)}?subject=${encodeURIComponent("Re: " + (m.subject || "Civic Pluse inquiry"))}">${esc(m.email)}</a>
+                      </div>
+                    </div>
+                  </div>
+                  <span class="message-date-pill" title="${esc(CivicUI.formatDate(m.createdAt))}">${esc(formatRelativeDate(m.createdAt))}</span>
                 </div>
-                <span class="field-hint">${esc(CivicUI.formatDate(m.createdAt))}</span>
-              </div>
-              <p style="color:var(--text-primary);white-space:pre-line;">${esc(m.message)}</p>
-            </article>
-          `).join("");
+                <p class="message-body-text ${isLong ? "message-body-clamped" : ""}">${esc(m.message)}</p>
+                <div class="message-card-footer">
+                  <span class="field-hint">${esc(CivicUI.formatDate(m.createdAt))}</span>
+                  <div style="display:flex;gap:0.45rem;flex-wrap:wrap;">
+                    ${isLong ? `<button type="button" class="btn btn-outline btn-sm" data-read-msg="${idx}">Read full message</button>` : ""}
+                    <a class="btn btn-ghost btn-sm" href="mailto:${encodeURIComponent(m.email)}?subject=${encodeURIComponent("Re: " + (m.subject || "Civic Pluse inquiry"))}">Reply &rarr;</a>
+                  </div>
+                </div>
+              </article>
+            `;
+          }).join("");
+
+          animateDynamicRows(listEl, "[data-row-anim]");
+          listEl.querySelectorAll("[data-read-msg]").forEach(btn => {
+            btn.addEventListener("click", () => {
+              const item = items[Number(btn.dataset.readMsg)];
+              if (item) openMessageModal(item);
+            });
+          });
         }
 
         const totalPages = Math.max(1, pageData.totalPages || 0);
-        paginationInfo.textContent = `${pageData.totalItems} message(s) — Page ${pageData.page + 1} of ${totalPages}`;
+        paginationInfo.textContent = `${pageData.totalItems} message(s) · Page ${pageData.page + 1} of ${totalPages}`;
         prevBtn.disabled = pageData.page <= 0;
         nextBtn.disabled = (pageData.page + 1) >= totalPages;
       } catch (err) {
