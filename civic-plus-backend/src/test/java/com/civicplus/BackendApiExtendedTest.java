@@ -166,13 +166,37 @@ class BackendApiExtendedTest {
         String headerName = csrfJson.path("data").path("headerName").asText();
         Cookie xsrfCookie = csrfRes.getResponse().getCookie("XSRF-TOKEN");
 
-        // 2. POST /api/admin/login WITHOUT CSRF header returns 403
-        mockMvc.perform(post("/api/admin/login")
+        // 2. POST /api/admin/login works WITHOUT CSRF cookie (mobile browsers blocking 3rd-party cookies)
+        MvcResult mobileLoginRes = mockMvc.perform(post("/api/admin/login")
                         .contentType(MediaType.APPLICATION_JSON)
                         .content("{\"email\":\"testadmin@civicplus.local\",\"password\":\"TestAdmin#2026!\"}"))
-                .andExpect(status().isForbidden());
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.data.email", is("testadmin@civicplus.local")))
+                .andExpect(jsonPath("$.data.token", notNullValue()))
+                .andReturn();
 
-        // 3. POST /api/admin/login WITH real XSRF-TOKEN cookie + header succeeds (200)
+        String bearerToken = objectMapper.readTree(mobileLoginRes.getResponse().getContentAsString())
+                .path("data").path("token").asText();
+
+        // 2b. Invalid Bearer token is rejected with 401
+        mockMvc.perform(get("/api/admin/me")
+                        .header("Authorization", "Bearer invalid.tampered.token"))
+                .andExpect(status().isUnauthorized());
+
+        // 2c. Valid Bearer token works with NO cookies on GET and PATCH
+        mockMvc.perform(get("/api/admin/me")
+                        .header("Authorization", "Bearer " + bearerToken))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.data.email", is("testadmin@civicplus.local")));
+
+        mockMvc.perform(patch("/api/admin/reports/{id}/status", report.getReportId())
+                        .header("Authorization", "Bearer " + bearerToken)
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("{\"status\":\"IN_PROGRESS\",\"remarks\":\"Mobile bearer verified\"}"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.data.status", is("IN_PROGRESS")));
+
+        // 3. POST /api/admin/login WITH real XSRF-TOKEN cookie + header also succeeds (200)
         MvcResult loginRes = mockMvc.perform(post("/api/admin/login")
                         .cookie(xsrfCookie)
                         .header(headerName, token)
@@ -184,22 +208,22 @@ class BackendApiExtendedTest {
 
         MockHttpSession session = (MockHttpSession) loginRes.getRequest().getSession(false);
 
-        // 4. PATCH /api/admin/reports/{id}/status WITHOUT CSRF token returns 403
+        // 4. Cookie-session PATCH /api/admin/reports/{id}/status WITHOUT CSRF token STILL returns 403
         mockMvc.perform(patch("/api/admin/reports/{id}/status", report.getReportId())
                         .session(session)
                         .contentType(MediaType.APPLICATION_JSON)
-                        .content("{\"status\":\"IN_PROGRESS\",\"remarks\":\"Should be blocked\"}"))
+                        .content("{\"status\":\"RESOLVED\",\"remarks\":\"Should be blocked\"}"))
                 .andExpect(status().isForbidden());
 
-        // 5. PATCH WITH valid CSRF cookie + header succeeds (200)
+        // 5. Cookie-session PATCH WITH valid CSRF cookie + header succeeds (200)
         mockMvc.perform(patch("/api/admin/reports/{id}/status", report.getReportId())
                         .session(session)
                         .cookie(xsrfCookie)
                         .header(headerName, token)
                         .contentType(MediaType.APPLICATION_JSON)
-                        .content("{\"status\":\"IN_PROGRESS\",\"remarks\":\"CSRF verified\"}"))
+                        .content("{\"status\":\"RESOLVED\",\"remarks\":\"CSRF verified\"}"))
                 .andExpect(status().isOk())
-                .andExpect(jsonPath("$.data.status", is("IN_PROGRESS")));
+                .andExpect(jsonPath("$.data.status", is("RESOLVED")));
     }
 
     private MockHttpSession loginAsAdminWithCsrfHelper() throws Exception {

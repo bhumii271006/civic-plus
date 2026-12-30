@@ -3,6 +3,7 @@ package com.civicplus.config;
 import com.civicplus.dto.ApiResponse;
 import com.civicplus.entity.Admin;
 import com.civicplus.repository.AdminRepository;
+import com.civicplus.service.AdminTokenService;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import jakarta.servlet.http.HttpServletResponse;
 import java.io.IOException;
@@ -28,7 +29,9 @@ import org.springframework.security.web.SecurityFilterChain;
 import org.springframework.security.web.context.HttpSessionSecurityContextRepository;
 import org.springframework.security.web.context.SecurityContextRepository;
 import org.springframework.security.web.csrf.CookieCsrfTokenRepository;
+import org.springframework.security.web.csrf.CsrfFilter;
 import org.springframework.security.web.csrf.CsrfTokenRequestAttributeHandler;
+import org.springframework.security.web.util.matcher.RequestMatcher;
 import org.springframework.web.cors.CorsConfiguration;
 import org.springframework.web.cors.CorsConfigurationSource;
 import org.springframework.web.cors.UrlBasedCorsConfigurationSource;
@@ -38,16 +41,19 @@ import org.springframework.web.cors.UrlBasedCorsConfigurationSource;
 public class SecurityConfig {
 
     private final ObjectMapper objectMapper;
+    private final AdminTokenService adminTokenService;
     private final List<String> allowedOrigins;
     private final String cookieSameSite;
     private final boolean cookieSecure;
 
     public SecurityConfig(
             ObjectMapper objectMapper,
+            AdminTokenService adminTokenService,
             @Value("${civicplus.cors.allowed-origins:http://localhost:5500,http://127.0.0.1:5500}") String origins,
             @Value("${server.servlet.session.cookie.same-site:lax}") String cookieSameSite,
             @Value("${server.servlet.session.cookie.secure:false}") boolean cookieSecure) {
         this.objectMapper = objectMapper;
+        this.adminTokenService = adminTokenService;
         this.allowedOrigins = Arrays.stream(origins.split(","))
                 .map(String::trim)
                 .map(s -> s.replaceAll("/+$", ""))
@@ -103,7 +109,7 @@ public class SecurityConfig {
         config.setAllowedOriginPatterns(allowedOrigins);
         config.setAllowedMethods(List.of("GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"));
         config.setAllowedHeaders(List.of("Content-Type", "Accept", "Authorization", "X-XSRF-TOKEN", "X-Requested-With"));
-        config.setExposedHeaders(List.of("X-XSRF-TOKEN"));
+        config.setExposedHeaders(List.of("X-XSRF-TOKEN", "Authorization", "Set-Cookie"));
         config.setAllowCredentials(true);
         config.setMaxAge(3600L);
 
@@ -124,16 +130,27 @@ public class SecurityConfig {
         CsrfTokenRequestAttributeHandler requestHandler = new CsrfTokenRequestAttributeHandler();
         requestHandler.setCsrfRequestAttributeName(null);
 
+        // Skip cookie-based CSRF only when request carries a verified Bearer token
+        // (mobile/cross-site browsers that block third-party cookies).
+        RequestMatcher verifiedBearerMatcher = request ->
+                Boolean.TRUE.equals(request.getAttribute(BearerTokenAuthFilter.BEARER_AUTH_ATTRIBUTE));
+
+        BearerTokenAuthFilter bearerTokenAuthFilter = new BearerTokenAuthFilter(adminTokenService);
+
         http
             .cors(cors -> cors.configurationSource(corsConfigurationSource()))
+            .addFilterBefore(bearerTokenAuthFilter, CsrfFilter.class)
             .csrf(csrf -> csrf
                 .csrfTokenRepository(csrfTokenRepository)
                 .csrfTokenRequestHandler(requestHandler)
                 .ignoringRequestMatchers(
                     "/api/reports/animal",
                     "/api/reports/location",
-                    "/api/contact"
+                    "/api/contact",
+                    "/api/admin/login",
+                    "/api/admin/logout"
                 )
+                .ignoringRequestMatchers(verifiedBearerMatcher)
             )
             .sessionManagement(session -> session
                 .sessionCreationPolicy(SessionCreationPolicy.IF_REQUIRED)

@@ -12,8 +12,50 @@ const RETRYABLE_STATUSES = new Set([502, 503, 504, 520, 521, 522, 523, 524]);
 const WAKE_UP_MESSAGE =
   "Unable to reach the Civic Plus server. The backend may be waking up (free tier can take ~50s) — please wait a moment and try again.";
 
+const AUTH_TOKEN_KEY = "cp_admin_bearer_token";
 let cachedCsrfToken = null;
 let cachedCsrfHeader = "X-XSRF-TOKEN";
+let memoryAuthToken = null;
+
+function getAuthToken() {
+  if (memoryAuthToken) return memoryAuthToken;
+  try {
+    const stored = window.sessionStorage.getItem(AUTH_TOKEN_KEY);
+    if (stored) {
+      memoryAuthToken = stored;
+      return stored;
+    }
+  } catch {
+    // Ignore storage access errors in strict privacy browsers
+  }
+  return null;
+}
+
+function setAuthToken(token) {
+  memoryAuthToken = token || null;
+  try {
+    if (token) {
+      window.sessionStorage.setItem(AUTH_TOKEN_KEY, token);
+    } else {
+      window.sessionStorage.removeItem(AUTH_TOKEN_KEY);
+    }
+  } catch {
+    // Ignore storage access errors in strict privacy browsers
+  }
+}
+
+function clearAuthToken() {
+  setAuthToken(null);
+}
+
+function getAuthHeaders(extra = {}) {
+  const headers = { ...extra };
+  const token = getAuthToken();
+  if (token) {
+    headers["Authorization"] = `Bearer ${token}`;
+  }
+  return headers;
+}
 
 function sleep(ms) {
   return new Promise(resolve => setTimeout(resolve, ms));
@@ -92,7 +134,12 @@ async function apiRequest(path, options = {}) {
     headers["Content-Type"] = "application/json";
   }
 
-  if (requireCsrf) {
+  const bearerToken = includeCredentials ? getAuthToken() : null;
+  if (bearerToken) {
+    headers["Authorization"] = `Bearer ${bearerToken}`;
+  }
+
+  if (requireCsrf && !bearerToken) {
     const csrf = await ensureCsrfToken(false);
     if (csrf.token) {
       headers[csrf.headerName] = csrf.token;
@@ -135,8 +182,9 @@ async function apiRequest(path, options = {}) {
     }
   }
 
-  // Retry once on stale CSRF token if needed
-  if (response && response.status === 403 && requireCsrf) {
+  // Retry once on stale CSRF token only for cookie-based requests
+  if (response && response.status === 403 && requireCsrf && !bearerToken) {
+    cachedCsrfToken = null;
     const csrf = await ensureCsrfToken(true);
     if (csrf.token) {
       headers[csrf.headerName] = csrf.token;
@@ -146,6 +194,10 @@ async function apiRequest(path, options = {}) {
         timeoutMs
       );
     }
+  }
+
+  if (response && response.status === 401 && bearerToken) {
+    clearAuthToken();
   }
 
   const payload = await safeParseJson(response);
@@ -165,6 +217,10 @@ async function apiRequest(path, options = {}) {
 window.CivicApi = {
   BASE_URL: API_BASE_URL,
   ensureCsrfToken,
+  getAuthToken,
+  setAuthToken,
+  clearAuthToken,
+  getAuthHeaders,
   request: apiRequest,
   get: (path, includeCredentials = false, extraOptions = {}) =>
     apiRequest(path, { method: "GET", includeCredentials, ...extraOptions }),

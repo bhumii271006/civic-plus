@@ -211,6 +211,8 @@
           await CivicApi.postJson("/admin/logout", {}, true, true);
         } catch {
           // Proceed to login screen even if session already expired
+        } finally {
+          CivicApi.clearAuthToken();
         }
         window.location.replace(loginUrl());
       });
@@ -333,6 +335,16 @@
       // Not logged in — continue showing login form
     }
 
+    // Clear stale security-token error banner as soon as the user retries typing
+    ["email", "password"].forEach(id => {
+      const inputEl = document.getElementById(id);
+      if (inputEl) {
+        inputEl.addEventListener("input", () => {
+          CivicUI.renderAlert(alertBox, "");
+        });
+      }
+    });
+
     form.addEventListener("submit", async (e) => {
       e.preventDefault();
       CivicValidation.clearErrors(["email", "password"]);
@@ -352,13 +364,16 @@
       btn.innerHTML = `<span class="spinner"></span> Signing In...`;
 
       try {
-        await CivicApi.ensureCsrfToken(true);
-        await CivicApi.postJson(
+        CivicApi.clearAuthToken();
+        const res = await CivicApi.postJson(
           "/admin/login",
           { email: email.trim(), password },
           true,
-          true
+          false
         );
+        if (res && res.data && res.data.token) {
+          CivicApi.setAuthToken(res.data.token);
+        }
         window.location.replace(dashboardUrl());
       } catch (err) {
         CivicUI.renderAlert(alertBox, err.message, "error");
@@ -849,12 +864,16 @@
           </div>
         `;
 
-        // Fetch protected image with session cookie
+        // Fetch protected image with Bearer token (mobile-safe) and session cookie fallback
         const photoBox = document.getElementById("modalPhotoBox");
         if (photoBox && r.imageUrl) {
           try {
             const origin = CivicApi.BASE_URL.replace(/\/api\/?$/, "");
-            const imgRes = await fetch(`${origin}${r.imageUrl}`, { method: "GET", credentials: "include" });
+            const imgRes = await fetch(`${origin}${r.imageUrl}`, {
+              method: "GET",
+              credentials: "include",
+              headers: CivicApi.getAuthHeaders()
+            });
             if (!imgRes.ok) throw new Error("Unavailable");
             const blob = await imgRes.blob();
             if (modalPhotoUrl) URL.revokeObjectURL(modalPhotoUrl);
@@ -1084,7 +1103,8 @@
         const origin = CivicApi.BASE_URL.replace(/\/api\/?$/, "");
         const res = await fetch(`${origin}${imageUrl}`, {
           method: "GET",
-          credentials: "include"
+          credentials: "include",
+          headers: CivicApi.getAuthHeaders()
         });
         if (!res.ok) {
           throw new Error("Image unavailable");
