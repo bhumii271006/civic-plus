@@ -446,11 +446,48 @@
       return null;
     }
 
-    const map = L.map(mapElementId).setView([defaultLat, defaultLng], 12);
-    L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
-      attribution: "&copy; OpenStreetMap contributors",
-      maxZoom: 19
+    const map = L.map(mapElementId, {
+      center: [defaultLat, defaultLng],
+      zoom: 12,
+      minZoom: 5,
+      maxZoom: 19,
+      scrollWheelZoom: false,
+      wheelPxPerZoomLevel: 120,
+      wheelDebounceTime: 100,
+      zoomSnap: 0.5,
+      zoomDelta: 0.5,
+      tap: true,
+      bounceAtZoomLimits: false
+    });
+
+    // Enable smooth throttled wheel zoom only after user intentionally clicks/focuses the map
+    map.on("focus click", () => {
+      if (!map.scrollWheelZoom.enabled()) map.scrollWheelZoom.enable();
+    });
+    map.on("blur mouseout", () => {
+      if (map.scrollWheelZoom.enabled()) map.scrollWheelZoom.disable();
+    });
+
+    mapEl.classList.add("is-map-loading");
+    const clearLoading = () => mapEl.classList.remove("is-map-loading");
+
+    const tiles = L.tileLayer("https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png", {
+      attribution: "&copy; OpenStreetMap contributors &copy; CARTO",
+      subdomains: "abcd",
+      maxZoom: 20,
+      keepBuffer: 4,
+      updateWhenZooming: false,
+      updateWhenIdle: true,
+      crossOrigin: true
     }).addTo(map);
+
+    tiles.once("tileload", clearLoading);
+    tiles.once("load", clearLoading);
+    setTimeout(clearLoading, 4000);
+
+    // Ensure tiles are never clipped after GSAP/CSS reveal transitions
+    setTimeout(() => map.invalidateSize(), 350);
+    window.addEventListener("load", () => map.invalidateSize(), { once: true });
 
     let marker = null;
 
@@ -487,7 +524,11 @@
         navigator.geolocation.getCurrentPosition(
           (pos) => {
             const { latitude, longitude } = pos.coords;
-            map.setView([latitude, longitude], 16);
+            if (prefersReducedMotion()) {
+              map.setView([latitude, longitude], 16);
+            } else {
+              map.flyTo([latitude, longitude], 16, { duration: 0.8 });
+            }
             placeMarker(latitude, longitude);
             showToast("Current location pinned on map.", "success");
             locateBtn.disabled = false;

@@ -292,13 +292,25 @@ textarea.form-control {
 }
 
 .map-container {
+  position: relative;
   width: 100%;
   height: 320px;
   border-radius: 16px;
   border: 1px solid var(--border);
   overflow: hidden;
-  background: var(--surface-muted);
+  background-color: #EAF5F2;
   z-index: 1;
+}
+
+.map-container.is-map-loading::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 500;
+  pointer-events: none;
+  background: linear-gradient(90deg, rgba(234, 245, 242, 0.25) 0%, rgba(255, 255, 255, 0.58) 50%, rgba(234, 245, 242, 0.25) 100%);
+  transform: translateX(-100%);
+  animation: shimmer 1.4s ease-in-out infinite;
 }
 
 .coords-row {
