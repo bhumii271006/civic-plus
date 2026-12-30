@@ -107,7 +107,8 @@
   }
 
   .navbar {
-    top: 12px;
+    top: clamp(12px, 2vw, 18px);
+    top: max(clamp(12px, 2vw, 18px), env(safe-area-inset-top));
     left: 62px;
     right: 10px;
     width: auto;
@@ -117,11 +118,12 @@
     padding: 0.25rem 0.38rem 0.25rem 0.72rem;
   }
 
-  /* Homepage uses ONE full-width pill navbar with only logo + hamburger on mobile */
+  /* Homepage & public pill-nav pages: ONE floating pill navbar with logo + hamburger on mobile */
   .home-page .navbar {
-    top: 14px;
-    left: 14px;
-    right: 14px;
+    top: clamp(12px, 2vw, 18px);
+    top: max(clamp(12px, 2vw, 18px), env(safe-area-inset-top));
+    left: 16px;
+    right: 16px;
     width: auto;
     max-width: none;
     min-height: 52px;
@@ -148,8 +150,10 @@
     min-height: 40px;
   }
 
-  .navbar.is-scrolled {
-    top: 8px;
+  .navbar.is-scrolled,
+  .home-page .navbar.is-scrolled {
+    top: clamp(10px, 1.8vw, 14px);
+    top: max(clamp(10px, 1.8vw, 14px), env(safe-area-inset-top));
   }
 
   .nav-actions {

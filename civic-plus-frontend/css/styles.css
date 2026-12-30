@@ -106,6 +106,8 @@
 }
 
 html {
+  margin: 0;
+  padding: 0;
   scroll-behavior: smooth;
   font-size: 16px;
   overflow-x: hidden;
@@ -113,6 +115,7 @@ html {
 
 body {
   margin: 0;
+  padding: 0;
   font-family: var(--font-sans);
   background-color: var(--background);
   color: var(--text-primary);
@@ -133,6 +136,8 @@ body.cp-is-leaving {
 main {
   flex: 1;
   position: relative;
+  margin: 0;
+  padding: 0;
 }
 
 img,
@@ -362,7 +367,8 @@ code {
    ===================================================================== */
 .navbar {
   position: fixed;
-  top: 14px;
+  top: clamp(12px, 2vw, 18px);
+  top: max(clamp(12px, 2vw, 18px), env(safe-area-inset-top));
   left: 50%;
   transform: translateX(-50%);
   z-index: 1000;
@@ -381,7 +387,8 @@ code {
 }
 
 .navbar.is-scrolled {
-  top: 10px;
+  top: clamp(10px, 1.5vw, 14px);
+  top: max(clamp(10px, 1.5vw, 14px), env(safe-area-inset-top));
   background: rgba(255, 255, 255, 0.94);
   border-color: rgba(18, 60, 58, 0.12);
   box-shadow: 0 14px 38px rgba(18, 60, 58, 0.16), inset 0 1px #FFFFFF;
@@ -539,6 +546,8 @@ code {
 
 /* Single-Pill Homepage Navbar (JheelRakshak Style) */
 .home-page .navbar {
+  top: clamp(12px, 2vw, 18px);
+  top: max(clamp(12px, 2vw, 18px), env(safe-area-inset-top));
   width: calc(100% - 2rem);
   max-width: 960px;
   background: rgba(255, 255, 255, 0.88);
@@ -546,6 +555,11 @@ code {
   -webkit-backdrop-filter: blur(12px) saturate(135%);
   border: 1px solid rgba(18, 60, 58, 0.08);
   box-shadow: 0 10px 30px -8px rgba(18, 60, 58, 0.14), inset 0 1px rgba(255, 255, 255, 0.92);
+}
+
+.home-page .navbar.is-scrolled {
+  top: clamp(10px, 1.5vw, 14px);
+  top: max(clamp(10px, 1.5vw, 14px), env(safe-area-inset-top));
 }
 
 .nav-menu-btn {
@@ -866,6 +880,8 @@ body.drawer-open {
    ===================================================================== */
 .hero-fullbleed {
   position: relative;
+  top: 0;
+  margin-top: 0;
   min-height: 100svh;
   min-height: 100dvh;
   display: flex;
@@ -873,16 +889,19 @@ body.drawer-open {
   align-items: center;
   justify-content: center;
   text-align: center;
-  padding: clamp(5.5rem, 12vh, 8rem) 1.5rem clamp(5rem, 11vh, 7.5rem);
-  background-color: var(--background);
+  padding: clamp(6rem, 12vh, 8.25rem) 1.5rem clamp(5rem, 11vh, 7.5rem);
+  background-color: #0D2B29;
   overflow: hidden;
 }
 
 .hero-bg-media {
   position: absolute;
-  inset: 0;
+  top: -6%;
+  bottom: -6%;
+  left: 0;
+  right: 0;
   width: 100%;
-  height: 100%;
+  height: 112%;
   z-index: 0;
   background-image: url("../assets/images/hero-bg.jpg");
   background-size: cover;
