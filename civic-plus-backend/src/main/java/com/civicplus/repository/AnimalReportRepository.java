@@ -18,8 +18,14 @@ public interface AnimalReportRepository extends JpaRepository<AnimalReport, Long
 
     long countByStatus(ReportStatus status);
 
+    @Query("SELECT r.status, COUNT(r) FROM AnimalReport r GROUP BY r.status")
+    List<Object[]> countGroupedByStatus();
+
     @Query("SELECT r.animalCategory, COUNT(r) FROM AnimalReport r GROUP BY r.animalCategory")
     List<Object[]> countGroupedByCategory();
+
+    @Query("SELECT r.createdAt FROM AnimalReport r WHERE r.createdAt >= :fromDate")
+    List<LocalDateTime> findCreatedAtSince(@Param("fromDate") LocalDateTime fromDate);
 
     @Query("SELECT r FROM AnimalReport r WHERE " +
             "(:search IS NULL OR LOWER(r.reportId) LIKE LOWER(CONCAT('%', :search, '%')) OR LOWER(r.citizenName) LIKE LOWER(CONCAT('%', :search, '%'))) " +

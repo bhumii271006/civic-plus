@@ -18,8 +18,14 @@ public interface LocationReportRepository extends JpaRepository<LocationReport, 
 
     long countByStatus(ReportStatus status);
 
+    @Query("SELECT r.status, COUNT(r) FROM LocationReport r GROUP BY r.status")
+    List<Object[]> countGroupedByStatus();
+
     @Query("SELECT r.issueCategory, COUNT(r) FROM LocationReport r GROUP BY r.issueCategory")
     List<Object[]> countGroupedByCategory();
+
+    @Query("SELECT r.createdAt FROM LocationReport r WHERE r.createdAt >= :fromDate")
+    List<LocalDateTime> findCreatedAtSince(@Param("fromDate") LocalDateTime fromDate);
 
     @Query("SELECT r FROM LocationReport r WHERE " +
             "(:search IS NULL OR LOWER(r.reportId) LIKE LOWER(CONCAT('%', :search, '%')) OR LOWER(r.citizenName) LIKE LOWER(CONCAT('%', :search, '%')) OR LOWER(r.issueTitle) LIKE LOWER(CONCAT('%', :search, '%'))) " +

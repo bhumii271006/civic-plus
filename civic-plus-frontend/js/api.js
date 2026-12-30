@@ -13,9 +13,63 @@ const WAKE_UP_MESSAGE =
   "Unable to reach the Civic Plus server. The backend may be waking up (free tier can take ~50s) — please wait a moment and try again.";
 
 const AUTH_TOKEN_KEY = "cp_admin_bearer_token";
+const ADMIN_CACHE_PREFIX = "cp_admin_cache_";
 let cachedCsrfToken = null;
 let cachedCsrfHeader = "X-XSRF-TOKEN";
 let memoryAuthToken = null;
+
+function cacheClearAll() {
+  try {
+    const keysToRemove = [];
+    for (let i = 0; i < window.sessionStorage.length; i++) {
+      const k = window.sessionStorage.key(i);
+      if (k && k.startsWith(ADMIN_CACHE_PREFIX)) keysToRemove.push(k);
+    }
+    keysToRemove.forEach(k => window.sessionStorage.removeItem(k));
+  } catch {
+    // Ignore storage errors in strict privacy browsers
+  }
+}
+
+function cacheGet(key, maxAgeMs = 120000) {
+  try {
+    const raw = window.sessionStorage.getItem(ADMIN_CACHE_PREFIX + key);
+    if (!raw) return null;
+    const entry = JSON.parse(raw);
+    if (!entry || typeof entry.ts !== "number") return null;
+    if (maxAgeMs > 0 && (Date.now() - entry.ts) > maxAgeMs) return null;
+    return entry.data;
+  } catch {
+    return null;
+  }
+}
+
+function cacheSet(key, data) {
+  try {
+    window.sessionStorage.setItem(
+      ADMIN_CACHE_PREFIX + key,
+      JSON.stringify({ ts: Date.now(), data })
+    );
+  } catch {
+    // Ignore quota/storage errors
+  }
+}
+
+function prewarmBackend() {
+  try {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 8000);
+    fetch(`${API_BASE_URL}/health`, {
+      method: "GET",
+      cache: "no-store",
+      signal: controller.signal
+    })
+      .catch(() => {})
+      .finally(() => clearTimeout(timer));
+  } catch {
+    // Never interrupt login flow
+  }
+}
 
 function getAuthToken() {
   if (memoryAuthToken) return memoryAuthToken;
@@ -46,6 +100,7 @@ function setAuthToken(token) {
 
 function clearAuthToken() {
   setAuthToken(null);
+  cacheClearAll();
 }
 
 function getAuthHeaders(extra = {}) {
@@ -217,6 +272,10 @@ async function apiRequest(path, options = {}) {
 window.CivicApi = {
   BASE_URL: API_BASE_URL,
   ensureCsrfToken,
+  prewarmBackend,
+  cacheGet,
+  cacheSet,
+  cacheClearAll,
   getAuthToken,
   setAuthToken,
   clearAuthToken,

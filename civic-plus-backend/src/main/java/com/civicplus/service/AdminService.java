@@ -67,16 +67,36 @@ public class AdminService {
 
     @Transactional(readOnly = true)
     public DashboardStatsResponse getDashboardStats() {
-        long animalTotal = animalReportRepository.count();
-        long locationTotal = locationReportRepository.count();
-        long pending = animalReportRepository.countByStatus(ReportStatus.PENDING)
-                + locationReportRepository.countByStatus(ReportStatus.PENDING);
-        long inProgress = animalReportRepository.countByStatus(ReportStatus.IN_PROGRESS)
-                + locationReportRepository.countByStatus(ReportStatus.IN_PROGRESS);
-        long resolved = animalReportRepository.countByStatus(ReportStatus.RESOLVED)
-                + locationReportRepository.countByStatus(ReportStatus.RESOLVED);
-        long rejected = animalReportRepository.countByStatus(ReportStatus.REJECTED)
-                + locationReportRepository.countByStatus(ReportStatus.REJECTED);
+        long pending = 0L;
+        long inProgress = 0L;
+        long resolved = 0L;
+        long rejected = 0L;
+        long animalTotal = 0L;
+        long locationTotal = 0L;
+
+        for (Object[] row : animalReportRepository.countGroupedByStatus()) {
+            ReportStatus st = (ReportStatus) row[0];
+            long c = ((Number) row[1]).longValue();
+            animalTotal += c;
+            switch (st) {
+                case PENDING -> pending += c;
+                case IN_PROGRESS -> inProgress += c;
+                case RESOLVED -> resolved += c;
+                case REJECTED -> rejected += c;
+            }
+        }
+        for (Object[] row : locationReportRepository.countGroupedByStatus()) {
+            ReportStatus st = (ReportStatus) row[0];
+            long c = ((Number) row[1]).longValue();
+            locationTotal += c;
+            switch (st) {
+                case PENDING -> pending += c;
+                case IN_PROGRESS -> inProgress += c;
+                case RESOLVED -> resolved += c;
+                case REJECTED -> rejected += c;
+            }
+        }
+
         long contactMessages = contactMessageRepository.count();
 
         Map<String, Long> categoryCounts = new LinkedHashMap<>();
@@ -96,7 +116,18 @@ public class AdminService {
         statusCounts.put("REJECTED", rejected);
 
         List<TrendPoint> monthlyTrend = buildMonthlyTrend(6);
-        List<AdminReportSummaryDto> recentReports = listReports("ALL", null, null, null, null, null, 0, 6).items();
+
+        // Fetch at most 10 newest rows per table instead of loading entire tables into memory
+        List<AdminReportSummaryDto> recentCombined = new ArrayList<>();
+        for (AnimalReport r : animalReportRepository.findTop10ByOrderByCreatedAtDesc()) {
+            recentCombined.add(toSummary(r));
+        }
+        for (LocationReport r : locationReportRepository.findTop10ByOrderByCreatedAtDesc()) {
+            recentCombined.add(toSummary(r));
+        }
+        recentCombined.sort(Comparator.comparing(AdminReportSummaryDto::createdAt).reversed());
+        List<AdminReportSummaryDto> recentReports =
+                recentCombined.size() > 6 ? recentCombined.subList(0, 6) : recentCombined;
 
         return new DashboardStatsResponse(
                 animalTotal + locationTotal,
@@ -349,13 +380,16 @@ public class AdminService {
             locationByMonth.put(ym, 0L);
         }
 
-        for (AnimalReport r : animalReportRepository.findByCreatedAtGreaterThanEqualOrderByCreatedAtAsc(fromDateTime)) {
-            YearMonth ym = YearMonth.from(r.getCreatedAt());
-            animalByMonth.computeIfPresent(ym, (k, v) -> v + 1);
+        // Projection query loads only createdAt timestamps instead of full entity rows
+        for (LocalDateTime createdAt : animalReportRepository.findCreatedAtSince(fromDateTime)) {
+            if (createdAt != null) {
+                animalByMonth.computeIfPresent(YearMonth.from(createdAt), (k, v) -> v + 1);
+            }
         }
-        for (LocationReport r : locationReportRepository.findByCreatedAtGreaterThanEqualOrderByCreatedAtAsc(fromDateTime)) {
-            YearMonth ym = YearMonth.from(r.getCreatedAt());
-            locationByMonth.computeIfPresent(ym, (k, v) -> v + 1);
+        for (LocalDateTime createdAt : locationReportRepository.findCreatedAtSince(fromDateTime)) {
+            if (createdAt != null) {
+                locationByMonth.computeIfPresent(YearMonth.from(createdAt), (k, v) -> v + 1);
+            }
         }
 
         List<TrendPoint> points = new ArrayList<>();
